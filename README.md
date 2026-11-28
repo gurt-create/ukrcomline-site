@@ -8,7 +8,7 @@
 |---|---|
 | `src/content/products/*.json` | Товари, по файлу на товар |
 | `src/content/categories/*.json` | Категорії каталогу |
-| `src/content/installs/*.json` | Приклади монтажу |
+| `src/content/installs/*.json` | Фотогалерея (приклади монтажу) |
 | `src/data/site.json` | Контакти, телефони, адреси, соцмережі |
 | `src/data/home.json` | Тексти головної сторінки |
 | `src/data/about.json` | Сторінка «Про компанію» |
@@ -19,7 +19,7 @@
 
 ## Адмінка (/admin)
 
-Адмінка на [Sveltia CMS](https://sveltiacms.app): форми для товарів, категорій, прикладів монтажу, контактів і текстів.
+Адмінка на [Sveltia CMS](https://sveltiacms.app): форми для товарів, категорій, фотогалереї, контактів і текстів.
 Кожне збереження стає комітом у GitHub, після чого Netlify за 1–2 хвилини перезбирає сайт.
 
 Вхід через GitHub-токен (без OAuth):

@@ -5,7 +5,7 @@ export const site = {
   nav: [
     { href: '/catalog/', label: 'Каталог продукції' },
     { href: '/about/', label: 'Про компанію' },
-    { href: '/install-examples/', label: 'Приклади монтажу' },
+    { href: '/install-examples/', label: 'Фотогалерея' },
     { href: '/docs/', label: 'Документація' },
     { href: '/contacts/', label: 'Контакти' },
   ],

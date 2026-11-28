@@ -67,8 +67,8 @@ collections:
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 
   - name: installs
-    label: Приклади монтажу
-    label_singular: Приклад монтажу
+    label: Фотогалерея
+    label_singular: Альбом
     folder: src/content/installs
     format: json
     extension: json

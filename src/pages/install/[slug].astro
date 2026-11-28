@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { i } = Astro.props as { i: Install };
 ---
 <Base title={i.title} description={excerpt(i.text, 155) || `${i.title}: приклад монтажу, фото.`} image={i.cover}>
-  <PageHead title={i.title} crumbs={[{ href: '/install-examples/', label: 'Приклади монтажу' }, { label: i.title }]} />
+  <PageHead title={i.title} crumbs={[{ href: '/install-examples/', label: 'Фотогалерея' }, { label: i.title }]} />
   <section class="band">
     <div class="wrap">
       {i.text && <div class="prose" style="margin-bottom:24px" set:html={md(i.text)} />}

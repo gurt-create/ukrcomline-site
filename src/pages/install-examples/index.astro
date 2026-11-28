@@ -6,8 +6,8 @@ import QuoteForm from '../../components/QuoteForm.astro';
 import { installs } from '../../lib/content';
 import { plain } from '../../lib/md';
 ---
-<Base title="Приклади монтажу" description="Приклади монтажу обладнання CommScope, KRONE, QDF, FIST, Lightrax, FiberGuide в автозалах операторів і на мережах FTTx.">
-  <PageHead title="Приклади монтажу" lead="Реальні об'єкти, де встановлено обладнання, яке ми постачаємо." crumbs={[{ label: 'Приклади монтажу' }]} />
+<Base title="Фотогалерея" description="Фотогалерея: монтаж обладнання CommScope, KRONE, QDF, FIST, Lightrax, FiberGuide в автозалах операторів і на мережах FTTx.">
+  <PageHead title="Фотогалерея" lead="Реальні об'єкти, де встановлено обладнання, яке ми постачаємо." crumbs={[{ label: 'Фотогалерея' }]} />
   <section class="band">
     <div class="wrap grid">
       {installs.map((i) => <Card href={`/install/${i.slug}/`} title={i.title} image={i.cover} text={plain(i.text).slice(0, 120)} meta={`${i.photos.length} фото`} cta="Дивитись →" />)}

@@ -65,16 +65,39 @@ function cleanHtml(html = '') {
   return h;
 }
 
+// "Download after email" plugin blocks: remove from text, keep the documents as direct downloads.
+const stripDae = (h) => {
+  let out = h.replace(/<p>\s*#dae-shortcode[\s\S]*?<i><\/i>\s*<\/p>\s*<\/p>/g, '');
+  const i = out.indexOf('#dae-shortcode');
+  if (i >= 0) out = out.slice(0, out.lastIndexOf('<p>', i) >= 0 ? out.lastIndexOf('<p>', i) : i);
+  return out.trim();
+};
 const products = (await json(`${SRC}/wp-json/wc/store/products?per_page=100`)).map((p) => ({
   id: p.id,
   slug: decodeURIComponent(p.permalink.replace(/\/$/, '').split('/').pop()),
   name: decode(p.name),
   sku: p.sku || null,
-  short: cleanHtml(p.short_description),
-  description: cleanHtml(p.description),
+  short: stripDae(cleanHtml(p.short_description)),
+  description: stripDae(cleanHtml(p.description)),
+  short_raw: undefined,
+  permalink: p.permalink,
   images: p.images.map((i) => ({ src: localize(i.src), alt: decode(i.alt || i.name || p.name) })),
   categories: p.categories.map((c) => c.id),
 }));
+
+for (const p of products) {
+  p.downloads = [];
+  try {
+    const r = await fetch(p.permalink, { headers: { 'User-Agent': UA } });
+    const page = await r.text();
+    for (const m of page.matchAll(/dae-shortcode-download-title">([\s\S]*?)<\/h2>[\s\S]*?name="file" value="([^"]+)"/g)) {
+      const file = m[2].trim();
+      queue.set(`dae-uploads/${file}`, `${SRC}/wp-content/uploads/dae-uploads/${encodeURIComponent(file)}`);
+      p.downloads.push({ title: decode(m[1].trim()), file: `/media/dae-uploads/${encodeURIComponent(file)}` });
+    }
+  } catch (e) { console.log(`downloads for ${p.slug}: ${e.message}`); }
+  delete p.permalink; delete p.short_raw;
+}
 
 const categories = (await json(`${SRC}/wp-json/wc/store/products/categories?per_page=100`))
   .filter((c) => c.slug !== 'uncategorized')

@@ -35,6 +35,12 @@ const ld = {
           <a class="btn red" href="#quote">Запитати ціну</a>
           <a class="tel" href={`tel:${site.phoneHref}`}>{site.phone}</a>
         </div>
+        {p.downloads && p.downloads.length > 0 && (
+          <div class="dl">
+            <h2>Документація</h2>
+            <ul>{p.downloads.map((d) => <li><a href={d.file} target="_blank" rel="noopener">{d.title}</a> <span class="note">PDF</span></li>)}</ul>
+          </div>
+        )}
         <div class="prose" set:html={p.description} />
       </div>
     </div>

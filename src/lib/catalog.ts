@@ -2,7 +2,7 @@ import categoriesRaw from '../data/categories.json';
 import productsRaw from '../data/products.json';
 
 export type Category = { id: number; parent: number; slug: string; name: string; description: string; image: string | null; order: number };
-export type Product = { id: number; slug: string; name: string; sku: string | null; short: string; description: string; images: { src: string; alt: string }[]; categories: number[] };
+export type Product = { id: number; slug: string; name: string; sku: string | null; short: string; description: string; images: { src: string; alt: string }[]; categories: number[]; downloads?: { title: string; file: string }[] };
 
 export const categories = categoriesRaw as Category[];
 export const products = productsRaw as Product[];

@@ -153,3 +153,8 @@ dl.spec dd{margin:0;font-weight:500}
 .doc .ph{aspect-ratio:3/4;background:var(--plane);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:block}
 .doc .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
 .doc:hover span:last-child{color:var(--redink)}
+.dl{margin:0 0 24px}
+.dl h2{font-size:20px;margin-bottom:8px}
+.dl ul{list-style:none;padding:0;margin:0}
+.dl li{padding:9px 0;border-bottom:1px solid var(--line)}
+.dl a{color:var(--redink);font-weight:600}

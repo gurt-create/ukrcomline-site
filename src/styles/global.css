@@ -142,3 +142,14 @@ dl.spec dd{margin:0;font-weight:500}
 .site-f{background:#0a0d10;color:#9aa3ad;font-size:14px;padding:28px var(--gut)}
 .site-f .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 .site-f a{color:#d5dae0}
+
+/* install photos & docs */
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.photos a{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:var(--plane)}
+.photos img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.photos a:hover img{transform:scale(1.03)}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.doc{display:flex;flex-direction:column;gap:10px;text-decoration:none;font-size:15px;line-height:1.4}
+.doc .ph{aspect-ratio:3/4;background:var(--plane);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:block}
+.doc .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.doc:hover span:last-child{color:var(--redink)}

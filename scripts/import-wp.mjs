@@ -12,11 +12,18 @@ const PAGES = ['about-2', 'install_examples', 'tech-docs', 'contact'];
 const UPLOAD_RE = /https?:\/\/(?:www\.)?ukrcomline\.(?:com|org)\.ua\/wp-content\/uploads\/([^"'\s)<>?#]+)/g;
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
-const json = async (u) => {
-  const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
-  const body = await r.text();
-  try { return JSON.parse(body.replace(/^\uFEFF/, '')); }
-  catch { throw new Error(`Not JSON from ${u} (HTTP ${r.status}): ${body.slice(0, 400)}`); }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const json = async (u, tries = 4) => {
+  for (let t = 1; ; t++) {
+    const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+    const body = await r.text();
+    let data;
+    try { data = JSON.parse(body.replace(/^\uFEFF/, '')); } catch {}
+    if (r.ok && data !== undefined) return data;
+    if (t >= tries) throw new Error(`Bad response from ${u} (HTTP ${r.status}): ${body.slice(0, 400)}`);
+    console.log(`retry ${t} for ${u} (HTTP ${r.status})`);
+    await sleep(5000 * t);
+  }
 };
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', hellip: '…' };

@@ -1,28 +1,99 @@
 <div class="fibres" aria-hidden="true"><svg id="fibres" preserveAspectRatio="none"></svg></div>
 <script>
+  // Hero picture: 12 coloured fibres (TIA-598 colour code) plugged into a 1U rack-mount optical patch panel.
   const C = ['#1f6fd1','#f28c28','#2ea44f','#8b5a2b','#7a8590','#f2f2f2','#d71920','#3a3f45','#f5c400','#7d3cc8','#f08fb0','#2ec4c9'];
   const s = document.getElementById('fibres') as unknown as SVGSVGElement;
+  const f = (n: number) => n.toFixed(1);
   const draw = () => {
     const W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
-    const pw = Math.min(W * .34, 420), ph = Math.min(H * .5, 120), px = W - pw - Math.max(W * .05, 16), py = (H - ph) / 2;
-    const n = 12, gap = pw * .84 / n, ax0 = px + pw * .08 + gap / 2, ay = py + ph * .55, sw = W < 520 ? 2.5 : 3.5;
+    const narrow = W < 620;
+    // Panel geometry: 19" faceplate with rack ears, seen slightly from above.
+    const pw = Math.min(W * (narrow ? .62 : .42), 560);
+    const ph = Math.max(pw / 7.2, 30);
+    const px = W - pw - Math.max(W * .05, 16);
+    const py = H * .16;
+    const ew = pw * .05;                 // rack ear width
+    const dx = ph * .55, dy = ph * .32;  // depth of the top face
+    const fx = px + ew, fw = pw - 2 * ew; // front face between ears
+    const n = 12;
+    const portZone = fw * .78, zx = fx + fw * .17;
+    const gap = portZone / n;
+    const aw = Math.min(gap * .66, ph * .48), ah = ph * .56;
+    const ay = py + (ph - ah) / 2;
+    const conW = aw * .72, conH = ph * .42;
+    const bootH = ph * .95;
+    const sw = narrow ? 2.2 : 3.2;
+
+    let o = `<defs>
+      <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset=".45" stop-color="#cdd2d8"/><stop offset="1" stop-color="#aeb5bd"/></linearGradient>
+      <linearGradient id="top" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9dde2"/><stop offset="1" stop-color="#f4f6f8"/></linearGradient>
+      <linearGradient id="ear" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9c0c8"/><stop offset="1" stop-color="#9aa2ab"/></linearGradient>
+      <linearGradient id="adp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d7fe0"/><stop offset="1" stop-color="#1c55b0"/></linearGradient>
+      <linearGradient id="con" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a66c4"/><stop offset=".5" stop-color="#4b8ff0"/><stop offset="1" stop-color="#2459ae"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    </defs>`;
+
+    // Fibres, drawn first so the connectors sit on top of them.
     let paths = '', pulses = '';
+    const ends: number[][] = [];
     for (let i = 0; i < n; i++) {
-      const sy = H * (.08 + .84 * i / (n - 1)), tx = ax0 + i * gap;
-      const d = `M0 ${sy.toFixed(1)} C ${(W*.38).toFixed(1)} ${sy.toFixed(1)}, ${(px-W*.12).toFixed(1)} ${(ay+H*.45).toFixed(1)}, ${tx.toFixed(1)} ${(ay+ph*.1).toFixed(1)}`;
+      const tx = zx + gap * (i + .5);
+      const ey = ay + ah + conH * .55 + bootH;
+      ends.push([tx, ey]);
+      const sy = H * (.18 + .78 * i / (n - 1));
+      const d = `M0 ${f(sy)} C ${f(W * .34)} ${f(sy)}, ${f(tx - W * .04)} ${f(ey + H * .55)}, ${f(tx)} ${f(ey)}`;
       paths += `<path d="${d}" fill="none" stroke="${C[i]}" stroke-width="${sw}" stroke-linecap="round"/>`;
-      pulses += `<path class="pulse" pathLength="600" d="${d}" fill="none" stroke="#fff" stroke-width="${sw - .5}" stroke-linecap="round" style="animation-delay:${(-i * .3).toFixed(1)}s" opacity=".85"/>`;
+      pulses += `<path class="pulse" pathLength="600" d="${d}" fill="none" stroke="#fff" stroke-width="${sw - .6}" stroke-linecap="round" style="animation-delay:${f(-i * .3)}s" opacity=".85"/>`;
     }
-    let out = `<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a414a"/><stop offset="1" stop-color="#1d2228"/></linearGradient></defs>` + paths + pulses;
-    out += `<rect x="${px-10}" y="${py+ph-4}" width="${pw+20}" height="10" rx="3" fill="#000" opacity=".35"/>`;
-    out += `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="5" fill="url(#pg)"/><rect x="${px}" y="${py}" width="${pw}" height="3" fill="#59626d"/>`;
-    out += `<rect x="${px-14}" y="${py}" width="14" height="${ph}" rx="2" fill="#2b3138"/><rect x="${px+pw}" y="${py}" width="14" height="${ph}" rx="2" fill="#2b3138"/>`;
+    o += paths + pulses;
+
+    // Soft shadow under the panel.
+    o += `<rect x="${f(px + 6)}" y="${f(py + ph)}" width="${f(pw - 4)}" height="${f(ph * .5)}" fill="url(#shade)"/>`;
+
+    // Top face (depth) and rear edge.
+    o += `<path d="M${f(fx)} ${f(py)} L${f(fx + dx)} ${f(py - dy)} L${f(fx + fw + dx)} ${f(py - dy)} L${f(fx + fw)} ${f(py)} Z" fill="url(#top)"/>`;
+    o += `<path d="M${f(fx + fw)} ${f(py)} L${f(fx + fw + dx)} ${f(py - dy)} L${f(fx + fw + dx)} ${f(py - dy + ph)} L${f(fx + fw)} ${f(py + ph)} Z" fill="#8f979f"/>`;
+
+    // Rack ears with oval mounting slots and screws.
+    for (const ex of [px, px + pw - ew]) {
+      o += `<rect x="${f(ex)}" y="${f(py - ph * .06)}" width="${f(ew)}" height="${f(ph * 1.12)}" rx="2" fill="url(#ear)"/>`;
+      o += `<rect x="${f(ex + ew * .22)}" y="${f(py + ph * .22)}" width="${f(ew * .56)}" height="${f(ph * .2)}" rx="${f(ph * .1)}" fill="#3b434c"/>`;
+      o += `<circle cx="${f(ex + ew / 2)}" cy="${f(py + ph * .66)}" r="${f(Math.min(ew * .26, ph * .1))}" fill="#6f7882" stroke="#e6e9ec" stroke-width=".8"/>`;
+    }
+
+    // Front faceplate with a light top edge and darker bottom lip.
+    o += `<rect x="${f(fx)}" y="${f(py)}" width="${f(fw)}" height="${f(ph)}" fill="url(#face)"/>`;
+    o += `<rect x="${f(fx)}" y="${f(py)}" width="${f(fw)}" height="1.5" fill="#fff" opacity=".9"/>`;
+    o += `<rect x="${f(fx)}" y="${f(py + ph - 2)}" width="${f(fw)}" height="2" fill="#80888f"/>`;
+
+    // Label area on the left: brand stripe and a write-on label.
+    const lx = fx + fw * .025, lw = fw * .12;
+    o += `<rect x="${f(lx)}" y="${f(py + ph * .2)}" width="${f(lw)}" height="${f(ph * .16)}" rx="1.5" fill="#d71920"/>`;
+    o += `<rect x="${f(lx)}" y="${f(py + ph * .48)}" width="${f(lw)}" height="${f(ph * .3)}" rx="1.5" fill="#f7f8f9" stroke="#9aa2ab" stroke-width=".8"/>`;
+    o += `<path d="M${f(lx + lw * .12)} ${f(py + ph * .6)}h${f(lw * .6)}M${f(lx + lw * .12)} ${f(py + ph * .68)}h${f(lw * .42)}" stroke="#9aa2ab" stroke-width="1"/>`;
+
+    // Adapters (SC, single-mode blue) with flanges, ferrule and plugged connector + boot.
+    ends.forEach(([tx, ey], i) => {
+      const ax = tx - aw / 2;
+      o += `<rect x="${f(ax - aw * .14)}" y="${f(ay + ah * .38)}" width="${f(aw * 1.28)}" height="${f(ah * .24)}" rx="1" fill="#7d858e"/>`;
+      o += `<rect x="${f(ax)}" y="${f(ay)}" width="${f(aw)}" height="${f(ah)}" rx="1.5" fill="url(#adp)"/>`;
+      o += `<rect x="${f(ax + aw * .16)}" y="${f(ay + ah * .14)}" width="${f(aw * .68)}" height="${f(ah * .5)}" rx="1" fill="#0f2f63"/>`;
+      // connector body sticking out of the adapter and down, then the coloured boot
+      const cx = tx - conW / 2, cy = ay + ah * .55;
+      o += `<rect x="${f(cx)}" y="${f(cy)}" width="${f(conW)}" height="${f(conH)}" rx="1.5" fill="url(#con)" stroke="#173f80" stroke-width=".6"/>`;
+      o += `<rect x="${f(cx + conW * .2)}" y="${f(cy + conH * .18)}" width="${f(conW * .6)}" height="${f(conH * .2)}" rx="1" fill="#e8edf3" opacity=".85"/>`;
+      const by = cy + conH, bw = conW * .74, tw = sw * 1.4;
+      o += `<path d="M${f(tx - bw / 2)} ${f(by)} L${f(tx + bw / 2)} ${f(by)} L${f(tx + tw / 2)} ${f(ey)} L${f(tx - tw / 2)} ${f(ey)} Z" fill="${C[i]}" stroke="#0b1a2e" stroke-opacity=".35" stroke-width=".6"/>`;
+      o += `<path d="M${f(tx - bw * .28)} ${f(by + 2)} L${f(tx - tw * .2)} ${f(ey - 2)}" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>`;
+    });
+
+    // Port numbers as small ticks above the adapters.
     for (let i = 0; i < n; i++) {
-      const tx = ax0 + i * gap, w = gap * .62;
-      out += `<rect x="${(tx-w/2).toFixed(1)}" y="${(ay-ph*.22).toFixed(1)}" width="${w.toFixed(1)}" height="${(ph*.38).toFixed(1)}" rx="2" fill="#0f1215"/><rect x="${(tx-w/4).toFixed(1)}" y="${(ay-ph*.12).toFixed(1)}" width="${(w/2).toFixed(1)}" height="${(ph*.18).toFixed(1)}" rx="1" fill="${C[i]}"/>`;
+      const tx = zx + gap * (i + .5);
+      o += `<rect x="${f(tx - .6)}" y="${f(py + ph * .06)}" width="1.2" height="${f(ph * .08)}" fill="#59626d"/>`;
     }
-    out += `<rect x="${px+pw*.08}" y="${py+ph*.12}" width="${pw*.28}" height="${ph*.08}" rx="2" fill="#d71920"/>`;
-    s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = out;
+
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = o;
   };
   const ro = new ResizeObserver(draw); ro.observe(s);
 </script>

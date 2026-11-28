@@ -3,26 +3,27 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Card from '../../components/Card.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
+import { md } from '../../lib/md';
 import { categories, childrenOf, productsIn, trail, catUrl, productUrl, excerpt, type Category } from '../../lib/catalog';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { slug: c.slug }, props: { cat: c } }));
 }
 const { cat } = Astro.props as { cat: Category };
-const kids = childrenOf(cat.id);
-const items = productsIn(cat.id);
-const path = trail(cat.id);
+const kids = childrenOf(cat.slug);
+const items = productsIn(cat.slug);
+const path = trail(cat.slug);
 const crumbs = [{ href: '/catalog/', label: 'Каталог' }, ...path.slice(0, -1).map((c) => ({ href: catUrl(c), label: c.name })), { label: cat.name }];
 const desc = cat.description ? excerpt(cat.description, 155) : `${cat.name}: ${items.length} позицій у каталозі Укрком Лайн. Запит комерційної пропозиції, постачання по Україні.`;
 ---
-<Base title={cat.name} description={desc} image={cat.image ?? undefined}>
+<Base title={cat.name} description={desc} image={cat.image || undefined}>
   <PageHead title={cat.name} crumbs={crumbs} />
   <section class="band">
     <div class="wrap">
-      {cat.description && <div class="prose" style="margin-bottom:28px" set:html={cat.description} />}
-      {kids.length > 0 && <nav class="sub" aria-label="Підкатегорії">{kids.map((k) => <a href={catUrl(k)}>{k.name} ({productsIn(k.id).length})</a>)}</nav>}
+      {cat.description && <div class="prose" style="margin-bottom:28px" set:html={md(cat.description)} />}
+      {kids.length > 0 && <nav class="sub" aria-label="Підкатегорії">{kids.map((k) => <a href={catUrl(k)}>{k.name} ({productsIn(k.slug).length})</a>)}</nav>}
       <div class="grid">
-        {items.map((p) => <Card href={productUrl(p)} title={p.name} image={p.images[0]?.src} text={excerpt(p.short || p.description, 110)} cta="Запит ціни →" />)}
+        {items.map((p) => <Card href={productUrl(p)} title={p.name} image={p.images[0]} text={excerpt(p.short || p.description, 110)} cta="Запит ціни →" />)}
       </div>
       {items.length === 0 && <p class="mute">У цьому розділі поки немає позицій. Напишіть нам, і ми підберемо рішення.</p>}
     </div>

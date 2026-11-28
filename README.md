@@ -2,23 +2,37 @@
 
 Новий сайт ukrcomline.com.ua. Статичний сайт на [Astro](https://astro.build): швидкий, без бази даних і плагінів, які треба оновлювати.
 
-## Структура
+## Де лежить контент
 
 | Шлях | Що там |
 |---|---|
-| `src/data/site.ts` | Контакти, телефони, адреси, меню |
-| `src/data/categories.json` | Категорії каталогу |
-| `src/data/products.json` | Товари (назва, опис, фото, категорії) |
-| `src/data/wp-pages.json` | Сторінки «Приклади монтажу» і «Технічна документація» |
-| `public/media/` | Фото та PDF, перенесені зі старого сайту |
-| `src/pages/` | Сторінки сайту |
-| `src/styles/global.css` | Стилі |
+| `src/content/products/*.json` | Товари, по файлу на товар |
+| `src/content/categories/*.json` | Категорії каталогу |
+| `src/content/installs/*.json` | Приклади монтажу |
+| `src/data/site.json` | Контакти, телефони, адреси, соцмережі |
+| `src/data/home.json` | Тексти головної сторінки |
+| `src/data/about.json` | Сторінка «Про компанію» |
+| `src/data/docs.json` | Технічна документація (сертифікати) |
+| `public/media/` | Фото та PDF (нові завантаження йдуть у `public/media/uploads/`) |
 
-## Перенесення контенту зі старого WordPress
+Тексти пишуться у Markdown. Найпростіше редагувати все через адмінку.
 
-Каталог, сторінки, фото і PDF переносяться скриптом `scripts/import-wp.mjs`.
-Найпростіше запустити його на GitHub: **Actions → Import content from WordPress → Run workflow**.
-Він сам закомітить оновлені дані й файли. Локально: `npm run import`.
+## Адмінка (/admin)
+
+Адмінка на [Decap CMS](https://decapcms.org): форми для товарів, категорій, прикладів монтажу, контактів і текстів.
+Кожне збереження стає комітом у GitHub, після чого Netlify за 1–2 хвилини перезбирає сайт.
+
+Одноразове налаштування входу:
+
+1. GitHub → **Settings → Developer settings → OAuth Apps → New OAuth App**:
+   - Application name: `Укрком Лайн адмінка`
+   - Homepage URL: адреса сайту на Netlify (`https://….netlify.app`)
+   - Authorization callback URL: `https://api.netlify.com/auth/done`
+   - Після створення натисніть **Generate a new client secret** і скопіюйте Client ID та Client secret.
+2. Netlify → сайт → **Site configuration → Access & security → OAuth → Install provider → GitHub**, вставте Client ID і Client secret.
+3. Відкрийте `https://….netlify.app/admin/` і натисніть **Увійти через GitHub**.
+
+Входити можуть лише ті, хто має право запису в репозиторій. Щоб дати доступ колезі, додайте його в **GitHub → репозиторій → Settings → Collaborators**.
 
 ## Локальний запуск
 

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import { site } from '../data/site';
+import { site } from '../lib/site';
 const q = encodeURIComponent(`${site.office.city}, ${site.office.street}`);
 ---
 <Base title="Контакти" description={`Контакти Укрком Лайн: ${site.phone}, ${site.email}. Офіс: м. Київ, ${site.office.street}. Склад: м. Київ, ${site.warehouse.street}.`}>

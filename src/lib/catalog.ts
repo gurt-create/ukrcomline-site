@@ -1,31 +1,29 @@
-import categoriesRaw from '../data/categories.json';
-import productsRaw from '../data/products.json';
+export { plain, excerpt } from './md';
 
-export type Category = { id: number; parent: number; slug: string; name: string; description: string; image: string | null; order: number };
-export type Product = { id: number; slug: string; name: string; sku: string | null; short: string; description: string; images: { src: string; alt: string }[]; categories: number[]; downloads?: { title: string; file: string }[] };
+export type Category = { name: string; slug: string; parent: string; image: string; description: string; order: number };
+export type Product = { name: string; slug: string; sku: string; categories: string[]; short: string; description: string; images: string[]; downloads: { title: string; file: string }[]; order: number };
 
-export const categories = categoriesRaw as Category[];
-export const products = productsRaw as Product[];
+const load = <T,>(mods: Record<string, unknown>) => Object.values(mods).map((m) => (m as { default: T }).default);
+const sorter = <T extends { order: number; name: string }>(a: T, b: T) => (a.order || 0) - (b.order || 0) || a.name.localeCompare(b.name, 'uk');
 
-const byName = (a: Category, b: Category) => a.order - b.order || a.name.localeCompare(b.name, 'uk');
-export const byId = new Map(categories.map((c) => [c.id, c]));
-export const topCategories = categories.filter((c) => c.parent === 0).sort(byName);
-export const childrenOf = (id: number) => categories.filter((c) => c.parent === id).sort(byName);
+export const categories = load<Category>(import.meta.glob('../content/categories/*.json', { eager: true })).sort(sorter);
+export const products = load<Product>(import.meta.glob('../content/products/*.json', { eager: true })).sort(sorter);
 
-export function descendantIds(id: number): number[] {
-  return [id, ...childrenOf(id).flatMap((c) => descendantIds(c.id))];
+export const bySlug = new Map(categories.map((c) => [c.slug, c]));
+export const topCategories = categories.filter((c) => !c.parent);
+export const childrenOf = (slug: string) => categories.filter((c) => c.parent === slug);
+export function descendantSlugs(slug: string): string[] {
+  return [slug, ...childrenOf(slug).flatMap((c) => descendantSlugs(c.slug))];
 }
-export function productsIn(id: number) {
-  const ids = new Set(descendantIds(id));
-  return products.filter((p) => p.categories.some((c) => ids.has(c)));
+export function productsIn(slug: string) {
+  const s = new Set(descendantSlugs(slug));
+  return products.filter((p) => (p.categories || []).some((c) => s.has(c)));
 }
-export function trail(id: number): Category[] {
+export function trail(slug: string): Category[] {
   const out: Category[] = [];
-  let c = byId.get(id);
-  while (c) { out.unshift(c); c = byId.get(c.parent); }
+  let c = bySlug.get(slug);
+  while (c && !out.includes(c)) { out.unshift(c); c = bySlug.get(c.parent); }
   return out;
 }
 export const catUrl = (c: Category) => `/catalog/${c.slug}/`;
 export const productUrl = (p: Product) => `/product/${p.slug}/`;
-export const plain = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-export const excerpt = (html: string, n = 160) => { const t = plain(html); return t.length > n ? t.slice(0, n - 1).replace(/\s\S*$/, '') + '…' : t; };

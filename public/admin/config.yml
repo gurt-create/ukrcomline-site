@@ -1,0 +1,173 @@
+# Адмінка сайту (Decap CMS). Зміни зберігаються комітами в GitHub, Netlify сам перезбирає сайт.
+backend:
+  name: github
+  repo: gurt-create/ukrcomline-site
+  branch: main
+  commit_messages:
+    create: 'Адмінка: створено {{collection}} «{{slug}}»'
+    update: 'Адмінка: оновлено {{collection}} «{{slug}}»'
+    delete: 'Адмінка: видалено {{collection}} «{{slug}}»'
+    uploadMedia: 'Адмінка: завантажено файл «{{path}}»'
+    deleteMedia: 'Адмінка: видалено файл «{{path}}»'
+
+locale: uk
+site_url: https://ukrcomline.com.ua
+display_url: https://ukrcomline.com.ua
+logo_url: /favicon.svg
+media_folder: public/media/uploads
+public_folder: /media/uploads
+
+collections:
+  - name: products
+    label: Товари
+    label_singular: Товар
+    folder: src/content/products
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: '{{fields.slug}}'
+    summary: '{{name}}'
+    sortable_fields: [name, order]
+    fields:
+      - { name: name, label: Назва, widget: string }
+      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /product/<адреса>/. Не змінюйте в існуючих товарах.' }
+      - { name: categories, label: Категорії, widget: relation, collection: categories, value_field: slug, search_fields: [name], display_fields: [name], multiple: true }
+      - { name: images, label: Фото, widget: list, field: { name: image, label: Фото, widget: image }, hint: 'Перше фото є головним.' }
+      - { name: short, label: Короткий опис, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
+      - { name: description, label: Повний опис, widget: markdown, required: false }
+      - name: downloads
+        label: Документи (PDF)
+        widget: list
+        required: false
+        fields:
+          - { name: title, label: Назва, widget: string }
+          - { name: file, label: Файл, widget: file }
+      - { name: sku, label: Артикул, widget: string, required: false }
+      - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
+
+  - name: categories
+    label: Категорії
+    label_singular: Категорію
+    folder: src/content/categories
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: '{{fields.slug}}'
+    summary: '{{name}}'
+    fields:
+      - { name: name, label: Назва, widget: string }
+      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Не змінюйте в існуючих категоріях.' }
+      - { name: parent, label: 'Батьківська категорія (порожньо для головної)', widget: relation, collection: categories, value_field: slug, search_fields: [name], display_fields: [name], required: false }
+      - { name: image, label: Фото, widget: image, required: false }
+      - { name: description, label: Опис, widget: markdown, required: false }
+      - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
+
+  - name: installs
+    label: Приклади монтажу
+    label_singular: Приклад монтажу
+    folder: src/content/installs
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{fields.slug}}'
+    summary: '{{title}}'
+    fields:
+      - { name: title, label: Заголовок, widget: string }
+      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'] }
+      - { name: cover, label: Обкладинка, widget: image }
+      - { name: text, label: Текст, widget: markdown, required: false }
+      - { name: photos, label: Фото, widget: list, field: { name: photo, label: Фото, widget: image } }
+      - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
+
+  - name: pages
+    label: Сторінки та контакти
+    files:
+      - name: site
+        label: Контакти та загальне
+        file: src/data/site.json
+        fields:
+          - { name: name, label: Назва компанії, widget: string }
+          - { name: tagline, label: Підпис під логотипом, widget: string }
+          - { name: description, label: Опис для Google (до 160 символів), widget: text }
+          - { name: phone, label: Основний телефон, widget: string }
+          - { name: email, label: Основний email, widget: string }
+          - name: people
+            label: Менеджери
+            widget: list
+            fields:
+              - { name: name, label: Ім'я, widget: string }
+              - { name: phone, label: Телефон, widget: string }
+              - { name: email, label: Email, widget: string }
+          - name: office
+            label: Офіс
+            widget: object
+            fields:
+              - { name: label, label: Підпис, widget: string }
+              - { name: postal, label: Індекс, widget: string }
+              - { name: city, label: Місто, widget: string }
+              - { name: street, label: Вулиця, widget: string }
+          - name: warehouse
+            label: Склад
+            widget: object
+            fields:
+              - { name: label, label: Підпис, widget: string }
+              - { name: postal, label: Індекс, widget: string }
+              - { name: city, label: Місто, widget: string }
+              - { name: street, label: Вулиця, widget: string }
+          - name: social
+            label: Соцмережі
+            widget: list
+            fields:
+              - { name: name, label: Назва, widget: string }
+              - { name: href, label: Посилання, widget: string }
+          - { name: url, label: Адреса сайту, widget: hidden }
+          - { name: enUrl, label: Англійська версія, widget: string }
+      - name: home
+        label: Головна сторінка
+        file: src/data/home.json
+        fields:
+          - { name: heroTitle, label: Головний заголовок, widget: string }
+          - { name: heroLead, label: Текст під заголовком, widget: text }
+          - { name: audienceTitle, label: 'Блок «Для кого»: заголовок', widget: string }
+          - { name: audienceText, label: 'Блок «Для кого»: текст', widget: text }
+          - { name: audience, label: 'Блок «Для кого»: замовники', widget: list }
+          - { name: catalogNote, label: Підпис біля каталогу, widget: text }
+          - { name: featureTitle, label: 'Товар-акцент: заголовок', widget: string }
+          - { name: featureText, label: 'Товар-акцент: текст', widget: text }
+          - name: featureSpecs
+            label: 'Товар-акцент: характеристики'
+            widget: list
+            fields:
+              - { name: label, label: Параметр, widget: string }
+              - { name: value, label: Значення, widget: string }
+          - { name: featureProduct, label: 'Товар-акцент: товар', widget: relation, collection: products, value_field: slug, search_fields: [name], display_fields: [name] }
+          - { name: whyTitle, label: 'Переваги: заголовок', widget: string }
+          - name: why
+            label: Переваги
+            widget: list
+            fields:
+              - { name: title, label: Заголовок, widget: string }
+              - { name: text, label: Текст, widget: text }
+      - name: about
+        label: Про компанію
+        file: src/data/about.json
+        fields:
+          - { name: text, label: Текст, widget: markdown }
+      - name: docs
+        label: Технічна документація
+        file: src/data/docs.json
+        fields:
+          - name: docs
+            label: Документи
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: title, label: Назва, widget: text }
+              - { name: thumb, label: Мініатюра, widget: image }
+              - { name: file, label: 'Файл (зображення або PDF)', widget: file }

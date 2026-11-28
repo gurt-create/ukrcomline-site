@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import Fibres from '../components/Fibres.astro';
 import Card from '../components/Card.astro';
 import QuoteForm from '../components/QuoteForm.astro';
+import home from '../data/home.json';
 import { topCategories, productsIn, products, catUrl } from '../lib/catalog';
-const odf = products.find((p) => p.slug.startsWith('odf-line-1u'));
+const feature = products.find((p) => p.slug === home.featureProduct);
 const C = ['#1f6fd1','#f28c28','#2ea44f','#8b5a2b','#7a8590','#f2f2f2','#d71920','#3a3f45','#f5c400','#7d3cc8','#f08fb0','#2ec4c9'];
 ---
 <Base>
@@ -12,8 +13,8 @@ const C = ['#1f6fd1','#f28c28','#2ea44f','#8b5a2b','#7a8590','#f2f2f2','#d71920'
     <div class="wrap">
       <div class="top">
         <div>
-          <h1>Обладнання для оптичних і мідних мереж зв'язку</h1>
-          <p class="lead">Виробляємо та постачаємо пасивну оптику, оптичний кабель, кросове обладнання та рішення для ЦОД і FTTH. Офіційний партнер CommScope.</p>
+          <h1>{home.heroTitle}</h1>
+          <p class="lead">{home.heroLead}</p>
         </div>
         <div>
           <div class="cta"><a class="btn red" href="#quote">Запит комерційної пропозиції</a><a class="btn ghost" href="/catalog/">Каталог</a></div>
@@ -30,19 +31,19 @@ const C = ['#1f6fd1','#f28c28','#2ea44f','#8b5a2b','#7a8590','#f2f2f2','#d71920'
 
   <section class="band plane">
     <div class="wrap split">
-      <div><h2>Для кого ми працюємо</h2></div>
+      <div><h2>{home.audienceTitle}</h2></div>
       <div>
-        <p>«Укрком Лайн» виробляє та постачає телекомунікаційне обладнання для будівництва й експлуатації оптичних та мідних мереж. Наша мета: інноваційні рішення для розвитку мереж зв'язку України, доступні за ціною.</p>
-        <div class="chips"><span>Оператори мобільного зв'язку</span><span>Оператори фіксованого зв'язку</span><span>Інтернет-провайдери</span><span>Будівельні та підрядні компанії</span><span>Інтегратори</span><span>Промислові підприємства</span></div>
+        <p>{home.audienceText}</p>
+        <div class="chips">{home.audience.map((a) => <span>{a}</span>)}</div>
       </div>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
-      <div class="head"><h2>Каталог продукції</h2><p>Ціни залежать від обсягу та комплектації, тому кожна позиція має кнопку запиту пропозиції.</p></div>
+      <div class="head"><h2>Каталог продукції</h2><p>{home.catalogNote}</p></div>
       <div class="grid">
-        {topCategories.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
+        {topCategories.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} meta={`${productsIn(c.slug).length} поз.`} cta="Перейти →" />)}
       </div>
     </div>
   </section>
@@ -56,28 +57,18 @@ const C = ['#1f6fd1','#f28c28','#2ea44f','#8b5a2b','#7a8590','#f2f2f2','#d71920'
         </svg>
       </div>
       <div>
-        <h2>ODF Line 1U: власна розробка</h2>
-        <p>Компактна оптична панель фронтального типу для невеликої кількості волокон. Ми розробили її на основі багаторічного досвіду постачання пасивних компонентів операторам і підрядникам.</p>
-        <dl class="spec">
-          <dt>Висота</dt><dd>1U, у телекомунікаційну шафу</dd>
-          <dt>Адаптери</dt><dd>до 24 FC або SC, або до 48 LC</dd>
-          <dt>Комплектуючі</dt><dd>пігтейли та адаптери на вибір</dd>
-          <dt>Сертифікат</dt><dd>УкрСЕПРО</dd>
-        </dl>
-        <div class="cta">{odf && <a class="btn red" href={`/product/${odf.slug}/`}>Детальніше та запит ціни</a>}</div>
+        <h2>{home.featureTitle}</h2>
+        <p>{home.featureText}</p>
+        <dl class="spec">{home.featureSpecs.map((s) => <><dt>{s.label}</dt><dd>{s.value}</dd></>)}</dl>
+        <div class="cta">{feature && <a class="btn red" href={`/product/${feature.slug}/`}>Детальніше та запит ціни</a>}</div>
       </div>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
-      <h2 style="margin-bottom:28px">Чому з нами зручно</h2>
-      <div class="why">
-        <div><h3>Партнер CommScope</h3><p>Офіційно постачаємо рішення FIST, FACT, FGS, FOSC та KRONE.</p></div>
-        <div><h3>Власна розробка</h3><p>Оптичні панелі та бокси ODF Line і CB під брендом Укрком Лайн.</p></div>
-        <div><h3>Склад у Києві</h3><p>Власний склад на вул. В. Хвойки, 14.</p></div>
-        <div><h3>Сертифікація</h3><p>Сертифікати УкрСЕПРО на кабель і обладнання, листи партнерства від виробників. <a href="/docs/">Документи</a></p></div>
-      </div>
+      <h2 style="margin-bottom:28px">{home.whyTitle}</h2>
+      <div class="why">{home.why.map((w) => <div><h3>{w.title}</h3><p>{w.text}</p></div>)}</div>
     </div>
   </section>
 

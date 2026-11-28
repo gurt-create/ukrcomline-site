@@ -14,7 +14,7 @@ export const GET: APIRoute = () => {
     '/cart/ /catalog/ 301',
     '/checkout/ /catalog/ 301',
     '/my-account/ / 301',
-    ...[...categories].sort((a, b) => trail(b.id).length - trail(a.id).length).map((c) => `/product-category/${trail(c.id).map((t) => encodeURI(t.slug)).join('/')}/* /catalog/${encodeURI(c.slug)}/ 301`),
+    ...[...categories].sort((a, b) => trail(b.slug).length - trail(a.slug).length).map((c) => `/product-category/${trail(c.slug).map((t) => encodeURI(t.slug)).join('/')}/* /catalog/${encodeURI(c.slug)}/ 301`),
     '/product-category/* /catalog/ 301',
     '/wp-content/uploads/* /media/:splat 301',
   ];

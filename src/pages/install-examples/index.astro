@@ -4,13 +4,13 @@ import PageHead from '../../components/PageHead.astro';
 import Card from '../../components/Card.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import { installs } from '../../lib/content';
-import { plain } from '../../lib/catalog';
+import { plain } from '../../lib/md';
 ---
 <Base title="Приклади монтажу" description="Приклади монтажу обладнання CommScope, KRONE, QDF, FIST, Lightrax, FiberGuide в автозалах операторів і на мережах FTTx.">
   <PageHead title="Приклади монтажу" lead="Реальні об'єкти, де встановлено обладнання, яке ми постачаємо." crumbs={[{ label: 'Приклади монтажу' }]} />
   <section class="band">
     <div class="wrap grid">
-      {installs.map((i) => <Card href={`/install/${i.slug}/`} title={i.title} image={i.cover} text={plain(i.html).slice(0, 120)} meta={`${i.photos.length} фото`} cta="Дивитись →" />)}
+      {installs.map((i) => <Card href={`/install/${i.slug}/`} title={i.title} image={i.cover} text={plain(i.text).slice(0, 120)} meta={`${i.photos.length} фото`} cta="Дивитись →" />)}
     </div>
   </section>
   <QuoteForm />

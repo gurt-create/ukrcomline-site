@@ -2,23 +2,22 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import QuoteForm from '../components/QuoteForm.astro';
+import about from '../data/about.json';
+import home from '../data/home.json';
+import { md } from '../lib/md';
 ---
 <Base title="Про компанію" description="Укрком Лайн: виробник і дистриб'ютор телекомунікаційного обладнання для оптичних та мідних мереж. Офіційний партнер CommScope.">
   <PageHead title="Про компанію" crumbs={[{ label: 'Про компанію' }]} />
   <section class="band">
     <div class="wrap split">
       <div><h2>Хто ми</h2></div>
-      <div class="prose">
-        <p>«Укрком Лайн» – виробник та дистриб'ютор телекомунікаційного обладнання для будівництва та експлуатації оптичних та мідних телекомунікаційних мереж, пасивних оптичних компонентів, оптичного кабелю, елементів оптичних та мідних СКС, продукції для ЦОД (центрів обробки даних), продукції для мереж FTTH, рішень на основі пасивної оптики для магістральних та міських ВОЛЗ.</p>
-        <p>Офіційний партнер корпорації CommScope – світового лідера у сфері інновацій для побудови сучасних телекомунікаційних мереж.</p>
-        <p>Команда «Укрком Лайн» вірна своїй місії надавати замовникам інноваційні рішення для розвитку телекомунікаційних мереж України. Доступність пропонованих технологій – важливий пріоритет у бізнес-моделі компанії.</p>
-      </div>
+      <div class="prose" set:html={md(about.text)} />
     </div>
   </section>
   <section class="band plane">
     <div class="wrap split">
       <div><h2>Наші замовники</h2></div>
-      <div class="chips"><span>Оператори мобільного зв'язку</span><span>Оператори фіксованого зв'язку</span><span>Інтернет-провайдери</span><span>Будівельні та підрядні компанії</span><span>Інтегратори</span><span>Промислові підприємства</span></div>
+      <div class="chips">{home.audience.map((x) => <span>{x}</span>)}</div>
     </div>
   </section>
   <QuoteForm />

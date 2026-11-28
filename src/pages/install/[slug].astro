@@ -3,17 +3,17 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import { installs, type Install } from '../../lib/content';
-import { excerpt } from '../../lib/catalog';
+import { excerpt, md } from '../../lib/md';
 export function getStaticPaths() {
   return installs.map((i) => ({ params: { slug: i.slug }, props: { i } }));
 }
 const { i } = Astro.props as { i: Install };
 ---
-<Base title={i.title} description={excerpt(i.html, 155) || `${i.title}: приклад монтажу, фото.`} image={i.cover}>
+<Base title={i.title} description={excerpt(i.text, 155) || `${i.title}: приклад монтажу, фото.`} image={i.cover}>
   <PageHead title={i.title} crumbs={[{ href: '/install-examples/', label: 'Приклади монтажу' }, { label: i.title }]} />
   <section class="band">
     <div class="wrap">
-      {i.html && <div class="prose" style="margin-bottom:24px" set:html={i.html} />}
+      {i.text && <div class="prose" style="margin-bottom:24px" set:html={md(i.text)} />}
       <div class="photos">
         {i.photos.map((src, n) => <a href={src}><img src={src} alt={`${i.title}, фото ${n + 1}`} loading="lazy" decoding="async" /></a>)}
       </div>

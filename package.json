@@ -6,11 +6,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "import": "node scripts/import-wp.mjs"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
-    "astro": "7.4.13"
+    "astro": "7.4.13",
+    "marked": "^18.3.0"
   }
 }

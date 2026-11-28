@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site } from '../lib/site';
 
 interface Props { title?: string; description?: string; image?: string; jsonld?: object | object[]; noindex?: boolean }
 const { title, description = site.description, image, jsonld, noindex = false } = Astro.props;

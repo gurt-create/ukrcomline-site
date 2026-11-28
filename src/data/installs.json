@@ -9,7 +9,7 @@
       "/media/2022/06/pm3.jpeg",
       "/media/2022/06/pm4.jpeg"
     ],
-    "html": "<header>\n\t\t\tMFPS Commscope, Технологія PON, FTTx\t\t</header>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\n\t\t\n\t\t\t\t\t\t\t\t\n\n\t\t<footer>\n\t\t\t\t\t</footer>"
+    "html": ""
   },
   {
     "slug": "fiberguide-fiber-management-systems-commscope",
@@ -20,7 +20,7 @@
       "/media/2022/06/pm2_2.jpeg",
       "/media/2022/06/pm2_1.jpeg"
     ],
-    "html": "<header>\n\t\t\tFiberGuide® Fiber Management Systems, Commscope\t\t</header>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\t\t<p>FiberGuide® Fiber Management Systems &#8211; Модульна система коробів та аксесуарів для організації маршрутів прокладання великої кількості оптичних патчкордів між шафами та обладнанням у дата центрах та ЛАЦ-ах операторів зв&#8217;язку.</p>\n<p>Виробництво Commscope</p>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\n\n\t\t<footer>\n\t\t\t\t\t</footer>"
+    "html": "<p>FiberGuide® Fiber Management Systems &#8211; Модульна система коробів та аксесуарів для організації маршрутів прокладання великої кількості оптичних патчкордів між шафами та обладнанням у дата центрах та ЛАЦ-ах операторів зв&#8217;язку.</p><p>Виробництво Commscope</p>"
   },
   {
     "slug": "fist-lightrax-tpsa-poland",
@@ -44,7 +44,7 @@
       "/media/2022/06/p3_2.jpeg",
       "/media/2022/06/p3_1.jpeg"
     ],
-    "html": "<header>\n\t\t\tFIST та Lightrax в автозалі оператора TPSA (Польща)\t\t</header>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\n\t\t\n\t\t\t\t\t\t\t\t\n\n\t\t<footer>\n\t\t\t\t\t</footer>"
+    "html": ""
   },
   {
     "slug": "lightrax-example_install-under-floor",
@@ -55,7 +55,7 @@
       "/media/2022/06/p5-2.jpeg",
       "/media/2022/06/p5-1.jpeg"
     ],
-    "html": "<header>\n\t\t\tLightrax. Приклад прокладки під фальшпідлогою\t\t</header>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\t\t<p>Приклад установки коробів для організації кабелів Lightrax під фальшпідлогою</p>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\n\n\t\t<footer>\n\t\t\t\t\t</footer>"
+    "html": "<p>Приклад установки коробів для організації кабелів Lightrax під фальшпідлогою</p>"
   },
   {
     "slug": "active-cabinet-on-web-belgacom",
@@ -64,7 +64,7 @@
     "photos": [
       "/media/2022/06/p6-1.jpeg"
     ],
-    "html": "<header>\n\t\t\tАктивна шафа на мережі Belgacom\t\t</header>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\t\t<p>Конфігурація активної шафи FIST-CAB3 бельгійського національного оператора Belgacom</p>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\n\n\t\t<footer>\n\t\t\t\t\t</footer>"
+    "html": "<p>Конфігурація активної шафи FIST-CAB3 бельгійського національного оператора Belgacom</p>"
   },
   {
     "slug": "fist-ur-in-car-room-of-ukrainian-mobile-operator",
@@ -84,7 +84,7 @@
       "/media/2022/06/p7-3.jpeg",
       "/media/2022/06/p7-2.jpeg"
     ],
-    "html": "<header>\n\t\t\tFIST-UR в автозалі українського мобільного оператора\t\t</header>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\t\t<p>Приклад використання шафи FIST-UR та панелей FIST-FPS. Ідеальне рішення для передньої комутації великої кількості волокон.</p>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\n\n\t\t<footer>\n\t\t\t\t\t</footer>"
+    "html": "<p>Приклад використання шафи FIST-UR та панелей FIST-FPS. Ідеальне рішення для передньої комутації великої кількості волокон.</p>"
   },
   {
     "slug": "lightrax-in-car-dealership-of-ukrainian-mobile-operator",
@@ -104,7 +104,7 @@
       "/media/2022/06/p8-2.jpeg",
       "/media/2022/06/p8-1.jpeg"
     ],
-    "html": "<header>\n\t\t\tLightrax в автозалі українського мобільного оператора\t\t</header>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\t\t<p>Lightrax дозволяє організувати оптичні патчкорди у автозалах будь-якої конфігурації.</p>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\n\n\t\t<footer>\n\t\t\t\t\t</footer>"
+    "html": "<p>Lightrax дозволяє організувати оптичні патчкорди у автозалах будь-якої конфігурації.</p>"
   },
   {
     "slug": "gel-filled-plinths-qdf-e1p-f",
@@ -122,7 +122,7 @@
       "/media/2022/06/p9-3.jpeg",
       "/media/2022/06/p9-2.jpeg"
     ],
-    "html": "<header>\n\t\t\tГеленаповнені плінти QDF-E1P-F – чудова заміна застарілих боксів БКТ\t\t</header>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\t\t<p>Приклад установки геленаповнених плінтів QDF-E1P-F у вуличні розподільні шафи на місце боксів БКТ</p>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\n\n\t\t<footer>\n\t\t\t\t\t</footer>"
+    "html": "<p>Приклад установки геленаповнених плінтів QDF-E1P-F у вуличні розподільні шафи на місце боксів БКТ</p>"
   },
   {
     "slug": "jackmoon-solution-for-sealing-cable-entries",
@@ -138,7 +138,7 @@
       "/media/2022/06/p10-3.jpeg",
       "/media/2022/06/p10-2.jpeg"
     ],
-    "html": "<header>\n\t\t\tJackmoon – рішення для герметизації кабельних уводів\t\t</header>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\t\t<p>Герметизація кабельних вводів із застосуванням Jackmoon на прикладі БС мобільного оператора</p>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\n\n\t\t<footer>\n\t\t\t\t\t</footer>"
+    "html": "<p>Герметизація кабельних вводів із застосуванням Jackmoon на прикладі БС мобільного оператора</p>"
   },
   {
     "slug": "use-vx-modules-to-connect-cables",
@@ -150,7 +150,7 @@
       "/media/2022/06/p12-3.jpeg",
       "/media/2022/06/p12-4.jpeg"
     ],
-    "html": "<header>\n\t\t\tЗастосування модулів VX для з&#8217;єднання кабелів КСПП\t\t</header>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\t\t<p>Приклад кросової шафи для кабелів КСПП на основі модулів VX</p>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\n\n\t\t<footer>\n\t\t\t\t\t</footer>"
+    "html": "<p>Приклад кросової шафи для кабелів КСПП на основі модулів VX</p>"
   },
   {
     "slug": "distribution-outdoor-cabinet-qdf-cb-c",
@@ -170,7 +170,7 @@
       "/media/2022/06/p11-12.jpeg",
       "/media/2022/06/p11-13.jpeg"
     ],
-    "html": "<header>\n\t\t\tРозподільна вулична шафа QDF-CB з плінтами С5С\t\t</header>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\t\t<p>Фотозвіт про заміну звичайної шафи ШР на шафу QDF-CB виробництва Tyco Electronics із застосуванням плінтів С5С.</p>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\n\n\t\t<footer>\n\t\t\t\t\t</footer>"
+    "html": "<p>Фотозвіт про заміну звичайної шафи ШР на шафу QDF-CB виробництва Tyco Electronics із застосуванням плінтів С5С.</p>"
   },
   {
     "slug": "tyco-factory-in-leuven-belgium",
@@ -185,6 +185,6 @@
       "/media/2022/06/p13-6.jpeg",
       "/media/2022/06/p13-7.jpeg"
     ],
-    "html": "<header>\n\t\t\tЗавод Tyco в Лювен (Бельгія)\t\t</header>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\t\t<p>Огляд майданчика на якому тестуються вироби, що застосовуються поза приміщеннями (муфти, бокси і т.д.)</p>\n\n\t\t\n\t\t\n\t\t\t\t\t\t\t\t\n\n\t\t<footer>\n\t\t\t\t\t</footer>"
+    "html": "<p>Огляд майданчика на якому тестуються вироби, що застосовуються поза приміщеннями (муфти, бокси і т.д.)</p>"
   }
 ]

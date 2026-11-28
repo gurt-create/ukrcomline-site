@@ -1,4 +1,4 @@
-# Адмінка сайту (Decap CMS). Зміни зберігаються комітами в GitHub, Netlify сам перезбирає сайт.
+# Адмінка сайту (Sveltia CMS, сумісна з Decap). Зміни зберігаються комітами в GitHub, Netlify сам перезбирає сайт.
 backend:
   name: github
   repo: gurt-create/ukrcomline-site

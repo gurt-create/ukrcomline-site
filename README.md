@@ -19,20 +19,20 @@
 
 ## Адмінка (/admin)
 
-Адмінка на [Decap CMS](https://decapcms.org): форми для товарів, категорій, прикладів монтажу, контактів і текстів.
+Адмінка на [Sveltia CMS](https://sveltiacms.app): форми для товарів, категорій, прикладів монтажу, контактів і текстів.
 Кожне збереження стає комітом у GitHub, після чого Netlify за 1–2 хвилини перезбирає сайт.
 
-Одноразове налаштування входу:
+Вхід через GitHub-токен (без OAuth):
 
-1. GitHub → **Settings → Developer settings → OAuth Apps → New OAuth App**:
-   - Application name: `Укрком Лайн адмінка`
-   - Homepage URL: адреса сайту на Netlify (`https://….netlify.app`)
-   - Authorization callback URL: `https://api.netlify.com/auth/done`
-   - Після створення натисніть **Generate a new client secret** і скопіюйте Client ID та Client secret.
-2. Netlify → сайт → **Site configuration → Access & security → OAuth → Install provider → GitHub**, вставте Client ID і Client secret.
-3. Відкрийте `https://….netlify.app/admin/` і натисніть **Увійти через GitHub**.
+1. GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**
+   ([пряме посилання](https://github.com/settings/personal-access-tokens/new)).
+   - Repository access: **Only select repositories → ukrcomline-site**
+   - Permissions → Repository permissions → **Contents: Read and write**
+   - Expiration: до року; коли токен закінчиться, створіть новий так само.
+2. Відкрийте `/admin/`, натисніть **Sign In Using Access Token** і вставте токен. Браузер його запам'ятає.
 
-Входити можуть лише ті, хто має право запису в репозиторій. Щоб дати доступ колезі, додайте його в **GitHub → репозиторій → Settings → Collaborators**.
+Токен нікому не пересилайте: він дає право змінювати сайт. Колегам краще створювати власні токени
+(після додавання їх у **Settings → Collaborators** репозиторію).
 
 ## Локальний запуск
 

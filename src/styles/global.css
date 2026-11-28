@@ -165,3 +165,9 @@ dl.spec dd{margin:0;font-weight:500}
 .dl ul{list-style:none;padding:0;margin:0}
 .dl li{padding:9px 0;border-bottom:1px solid var(--line)}
 .dl a{color:var(--redink);font-weight:600}
+
+/* about: showroom photo */
+.showroom{margin:clamp(28px,4vw,48px) auto 0}
+.showroom img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 8%;border-radius:12px}
+@media(max-width:700px){.showroom img{aspect-ratio:auto}}
+.showroom figcaption{margin-top:10px;font-size:14px;color:var(--mute)}

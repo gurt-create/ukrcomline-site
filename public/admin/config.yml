@@ -161,6 +161,9 @@ collections:
         file: src/data/about.json
         fields:
           - { name: text, label: Текст, widget: markdown }
+          - { name: image, label: Фото, widget: image, required: false }
+          - { name: imageAlt, label: 'Опис фото (для Google і незрячих)', widget: string, required: false }
+          - { name: imageCaption, label: Підпис під фото, widget: string, required: false }
       - name: docs
         label: Технічна документація
         file: src/data/docs.json

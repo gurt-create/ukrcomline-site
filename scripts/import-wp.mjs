@@ -87,9 +87,37 @@ for (const slug of PAGES) {
   if (pg) pages[slug] = { title: decode(pg.title.rendered), html: cleanHtml(pg.content.rendered) };
 }
 
+// Installation examples: list on the install_examples page, each links to /install/<slug>/ (not in REST API).
+const html = async (u) => { const r = await fetch(u, { headers: { 'User-Agent': UA } }); if (!r.ok) throw new Error(`${r.status} ${u}`); return r.text(); };
+const installs = [];
+if (pages.install_examples) {
+  const seen = new Set();
+  const re = /<figure><img src="([^"]+)"[^>]*><\/figure>[\s\S]*?<h3><a href="\/install\/([^"/]+)\/">([\s\S]*?)<\/a><\/h3>/g;
+  for (const m of pages.install_examples.html.matchAll(re)) {
+    if (seen.has(m[2])) continue; seen.add(m[2]);
+    const raw = await html(`${SRC}/install/${m[2]}/`);
+    const start = raw.indexOf('entry-content');
+    const end = raw.indexOf('</article>', start);
+    const body = start > 0 ? cleanHtml(raw.slice(raw.indexOf('>', start) + 1, end > 0 ? end : undefined)) : '';
+    const photos = [...body.matchAll(/<a href="(\/media\/[^"]+\.(?:jpe?g|png|webp))"/gi)].map((x) => x[1]);
+    const text = body.replace(/<figure>[\s\S]*?<\/figure>/g, '').replace(/<a[^>]*>\s*<\/a>/g, '').trim();
+    installs.push({ slug: m[2], title: decode(m[3].replace(/<[^>]+>/g, '').trim()), cover: m[1], photos: [...new Set(photos)], html: text });
+  }
+}
+
+// Technical docs: figures with full-size link, thumbnail and caption.
+const docs = [];
+if (pages['tech-docs']) {
+  for (const m of pages['tech-docs'].html.matchAll(/<a href=['"]([^'"]+)['"]><img src="([^"]+)"[\s\S]*?<figcaption>([\s\S]*?)<\/figcaption>/g)) {
+    docs.push({ file: m[1], thumb: m[2], title: decode(m[3].replace(/\s+/g, ' ').trim()) });
+  }
+}
+
 await mkdir(DATA, { recursive: true });
 await writeFile(path.join(DATA, 'products.json'), JSON.stringify(products, null, 2) + '\n');
 await writeFile(path.join(DATA, 'categories.json'), JSON.stringify(categories, null, 2) + '\n');
+await writeFile(path.join(DATA, 'installs.json'), JSON.stringify(installs, null, 2) + '\n');
+await writeFile(path.join(DATA, 'docs.json'), JSON.stringify(docs, null, 2) + '\n');
 await writeFile(path.join(DATA, 'wp-pages.json'), JSON.stringify(pages, null, 2) + '\n');
 
 let ok = 0, skipped = 0, failed = [];
@@ -104,6 +132,6 @@ for (const [rel, url] of queue) {
     ok++;
   } catch (e) { failed.push(`${url} (${e.message})`); }
 }
-console.log(`products: ${products.length}, categories: ${categories.length}, pages: ${Object.keys(pages).length}`);
+console.log(`products: ${products.length}, categories: ${categories.length}, pages: ${Object.keys(pages).length}, installs: ${installs.length}, docs: ${docs.length}`);
 console.log(`media: ${ok} downloaded, ${skipped} already present, ${failed.length} failed`);
 if (failed.length) console.log(failed.join('\n'));

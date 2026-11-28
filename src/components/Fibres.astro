@@ -20,8 +20,10 @@
     const gap = portZone / n;
     const aw = Math.min(gap * .66, ph * .48), ah = ph * .56;
     const ay = py + (ph - ah) / 2;
-    const conW = aw * .72, conH = ph * .42;
-    const bootH = ph * .95;
+    const conW = aw * .62, conH = aw * .82;
+    // Direction "out of the faceplate, towards the viewer": opposite of the depth vector.
+    const dl = Math.hypot(dx, dy), ux = -dx / dl, uy = dy / dl;
+    const L1 = ph * .22, L2 = ph * .6;   // connector body and boot lengths along that direction
     const sw = narrow ? 2.2 : 3.2;
 
     let o = `<defs>
@@ -38,10 +40,12 @@
     const ends: number[][] = [];
     for (let i = 0; i < n; i++) {
       const tx = zx + gap * (i + .5);
-      const ey = ay + ah + conH * .55 + bootH;
-      ends.push([tx, ey]);
+      const ty = ay + ah / 2;
+      const ex = tx + ux * (L1 + L2), ey = ty + uy * (L1 + L2);
+      ends.push([tx, ty]);
       const sy = H * (.18 + .78 * i / (n - 1));
-      const d = `M0 ${f(sy)} C ${f(W * .34)} ${f(sy)}, ${f(tx - W * .04)} ${f(ey + H * .55)}, ${f(tx)} ${f(ey)}`;
+      const k = H * .32;
+      const d = `M0 ${f(sy)} C ${f(W * .3)} ${f(sy)}, ${f(ex + ux * k)} ${f(ey + uy * k + H * .12)}, ${f(ex)} ${f(ey)}`;
       paths += `<path d="${d}" fill="none" stroke="${C[i]}" stroke-width="${sw}" stroke-linecap="round"/>`;
       pulses += `<path class="pulse" pathLength="600" d="${d}" fill="none" stroke="#fff" stroke-width="${sw - .6}" stroke-linecap="round" style="animation-delay:${f(-i * .3)}s" opacity=".85"/>`;
     }
@@ -73,18 +77,33 @@
     o += `<path d="M${f(lx + lw * .12)} ${f(py + ph * .6)}h${f(lw * .6)}M${f(lx + lw * .12)} ${f(py + ph * .68)}h${f(lw * .42)}" stroke="#9aa2ab" stroke-width="1"/>`;
 
     // Adapters (SC, single-mode blue) with flanges, ferrule and plugged connector + boot.
-    ends.forEach(([tx, ey], i) => {
+    const hull = (pts: number[][]) => {
+      const p = pts.slice().sort((m, n) => m[0] - n[0] || m[1] - n[1]);
+      const cr = (o: number[], q: number[], r: number[]) => (q[0] - o[0]) * (r[1] - o[1]) - (q[1] - o[1]) * (r[0] - o[0]);
+      const lo: number[][] = [], up: number[][] = [];
+      for (const q of p) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+      for (const q of p.reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+      return 'M' + lo.slice(0, -1).concat(up.slice(0, -1)).map((q) => `${f(q[0])} ${f(q[1])}`).join(' L') + ' Z';
+    };
+    const box = (cx: number, cy: number, w: number, h: number) => [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]];
+    // Adapters first (all of them), then the plugged connectors coming straight out towards the viewer.
+    ends.forEach(([tx]) => {
       const ax = tx - aw / 2;
       o += `<rect x="${f(ax - aw * .14)}" y="${f(ay + ah * .38)}" width="${f(aw * 1.28)}" height="${f(ah * .24)}" rx="1" fill="#7d858e"/>`;
       o += `<rect x="${f(ax)}" y="${f(ay)}" width="${f(aw)}" height="${f(ah)}" rx="1.5" fill="url(#adp)"/>`;
-      o += `<rect x="${f(ax + aw * .16)}" y="${f(ay + ah * .14)}" width="${f(aw * .68)}" height="${f(ah * .5)}" rx="1" fill="#0f2f63"/>`;
-      // connector body sticking out of the adapter and down, then the coloured boot
-      const cx = tx - conW / 2, cy = ay + ah * .55;
-      o += `<rect x="${f(cx)}" y="${f(cy)}" width="${f(conW)}" height="${f(conH)}" rx="1.5" fill="url(#con)" stroke="#173f80" stroke-width=".6"/>`;
-      o += `<rect x="${f(cx + conW * .2)}" y="${f(cy + conH * .18)}" width="${f(conW * .6)}" height="${f(conH * .2)}" rx="1" fill="#e8edf3" opacity=".85"/>`;
-      const by = cy + conH, bw = conW * .74, tw = sw * 1.4;
-      o += `<path d="M${f(tx - bw / 2)} ${f(by)} L${f(tx + bw / 2)} ${f(by)} L${f(tx + tw / 2)} ${f(ey)} L${f(tx - tw / 2)} ${f(ey)} Z" fill="${C[i]}" stroke="#0b1a2e" stroke-opacity=".35" stroke-width=".6"/>`;
-      o += `<path d="M${f(tx - bw * .28)} ${f(by + 2)} L${f(tx - tw * .2)} ${f(ey - 2)}" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>`;
+      o += `<rect x="${f(ax + aw * .12)}" y="${f(ay + ah * .1)}" width="${f(aw * .76)}" height="${f(ah * .8)}" rx="1" fill="#0f2f63"/>`;
+    });
+    ends.forEach(([tx, ty], i) => {
+      // SC connector body: a blue box from the adapter mouth outwards
+      const c1x = tx + ux * L1, c1y = ty + uy * L1;
+      o += `<path d="${hull([...box(tx, ty, conW, conH), ...box(c1x, c1y, conW, conH)])}" fill="#123a78"/>`;
+      o += `<rect x="${f(c1x - conW / 2)}" y="${f(c1y - conH / 2)}" width="${f(conW)}" height="${f(conH)}" rx="1.5" fill="url(#con)" stroke="#173f80" stroke-width=".6"/>`;
+      // coloured boot, tapering towards the cord
+      const bw = conW * .55, tw = sw * 1.5;
+      const b2x = tx + ux * (L1 + L2), b2y = ty + uy * (L1 + L2);
+      o += `<path d="${hull([...box(c1x, c1y, bw, bw), ...box(b2x, b2y, tw, tw)])}" fill="${C[i]}" stroke="#0b1a2e" stroke-opacity=".4" stroke-width=".6"/>`;
+      o += `<path d="M${f(c1x - bw * .25)} ${f(c1y - bw * .3)} L${f(b2x - tw * .2)} ${f(b2y - tw * .3)}" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>`;
+      o += `<rect x="${f(c1x - bw / 2)}" y="${f(c1y - bw / 2)}" width="${f(bw)}" height="${f(bw)}" rx="1" fill="${C[i]}" stroke="#0b1a2e" stroke-opacity=".3" stroke-width=".6"/>`;
     });
 
     // Port numbers as small ticks above the adapters.

@@ -6,7 +6,6 @@ import QuoteForm from '../components/QuoteForm.astro';
 import home from '../data/home.json';
 import { topCategories, productsIn, products, catUrl } from '../lib/catalog';
 const feature = products.find((p) => p.slug === home.featureProduct);
-const C = ['#1f6fd1','#f28c28','#2ea44f','#8b5a2b','#7a8590','#f2f2f2','#d71920','#3a3f45','#f5c400','#7d3cc8','#f08fb0','#2ec4c9'];
 ---
 <Base>
   <section class="band hero">
@@ -50,12 +49,7 @@ const C = ['#1f6fd1','#f28c28','#2ea44f','#8b5a2b','#7a8590','#f2f2f2','#d71920'
 
   <section class="band plane">
     <div class="wrap feature">
-      <div class="panel" aria-hidden="true">
-        <svg viewBox="0 0 640 150">
-          <rect x="0" y="20" width="640" height="110" rx="6" fill="#2b3138"/><rect x="24" y="30" width="592" height="90" rx="4" fill="#3a414a"/><rect x="24" y="30" width="592" height="4" fill="#59626d"/><rect x="40" y="42" width="120" height="10" rx="2" fill="#d71920"/>
-          {C.map((col, i) => <g><rect x={48 + i * 46} y="62" width="34" height="44" rx="3" fill="#0f1215"/><rect x={57 + i * 46} y="74" width="16" height="20" rx="2" fill={col}/></g>)}
-        </svg>
-      </div>
+      <div class="panel"><Fibres variant="feature" /></div>
       <div>
         <h2>{home.featureTitle}</h2>
         <p>{home.featureText}</p>

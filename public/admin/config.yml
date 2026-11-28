@@ -146,6 +146,8 @@ collections:
             fields:
               - { name: label, label: Параметр, widget: string }
               - { name: value, label: Значення, widget: string }
+          - { name: featureImage, label: 'Товар-акцент: фото', widget: image }
+          - { name: featureImageAlt, label: 'Товар-акцент: опис фото (для Google і незрячих)', widget: string }
           - { name: featureProduct, label: 'Товар-акцент: товар', widget: relation, collection: products, value_field: slug, search_fields: [name], display_fields: [name] }
           - { name: whyTitle, label: 'Переваги: заголовок', widget: string }
           - name: why

@@ -96,7 +96,7 @@ if (pages.install_examples) {
   for (const m of pages.install_examples.html.matchAll(re)) {
     if (seen.has(m[2])) continue; seen.add(m[2]);
     const raw = await html(`${SRC}/install/${m[2]}/`);
-    const start = raw.indexOf('entry-content');
+    const start = raw.indexOf('class="entry-content');
     const end = raw.indexOf('</article>', start);
     const body = start > 0 ? cleanHtml(raw.slice(raw.indexOf('>', start) + 1, end > 0 ? end : undefined)) : '';
     const photos = [...body.matchAll(/<a href="(\/media\/[^"]+\.(?:jpe?g|png|webp))"/gi)].map((x) => x[1]);

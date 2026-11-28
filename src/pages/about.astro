@@ -9,8 +9,9 @@ import { md } from '../lib/md';
 <Base title="Про компанію" description="Укрком Лайн: виробник і дистриб'ютор телекомунікаційного обладнання для оптичних та мідних мереж. Офіційний партнер CommScope." image={about.image || undefined}>
   <PageHead title="Про компанію" crumbs={[{ label: 'Про компанію' }]} />
   <section class="band">
-    <div class="wrap">
-      <div class="prose about-text" set:html={md(about.text)} />
+    <div class="wrap split">
+      <div></div>
+      <div class="prose" set:html={md(about.text)} />
     </div>
     {about.image && (
       <figure class="wrap showroom">

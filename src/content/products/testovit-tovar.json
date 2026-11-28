@@ -1,0 +1,15 @@
+{
+  "name": "Тестовий Товар",
+  "slug": "testovit-tovar",
+  "categories": [
+    "opticheskie-paneli-odf-ukrcomline"
+  ],
+  "images": [
+    "/media/uploads/example_1 - Copy.png"
+  ],
+  "short": "Тестовий Товар - це реально уныкальний продукт з якісними показникамі",
+  "description": "",
+  "downloads": [],
+  "sku": "",
+  "order": 0
+}

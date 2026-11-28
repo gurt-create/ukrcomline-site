@@ -26,8 +26,8 @@ const ld = {
   <PageHead title={p.name} crumbs={crumbs} />
   <section class="band">
     <div class="wrap prod">
-      <div class="gallery">
-        <div class="main">{p.images[0] ? <img id="main-img" src={p.images[0]} alt={p.name} /> : <span class="mute">Фото готується</span>}</div>
+      <div class="gallery" data-gallery>
+        <div class="main">{p.images[0] ? <a id="main-link" href={p.images[0]} aria-label="Відкрити фото"><img id="main-img" src={p.images[0]} alt={p.name} /></a> : <span class="mute">Фото готується</span>}</div>
         {p.images.length > 1 && <div class="thumbs">{p.images.map((im, i) => <button type="button" data-src={im} data-alt={p.name} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Фото ${i + 1}`}><img src={im} alt="" loading="lazy" /></button>)}</div>}
       </div>
       <div>
@@ -60,7 +60,7 @@ const ld = {
   const main = document.getElementById('main-img') as HTMLImageElement | null;
   document.querySelectorAll<HTMLButtonElement>('.thumbs button').forEach((b, _, all) => b.addEventListener('click', () => {
     if (!main) return;
-    main.src = b.dataset.src!; main.alt = b.dataset.alt ?? '';
+    main.src = b.dataset.src!; document.getElementById('main-link')?.setAttribute('href', b.dataset.src!); main.alt = b.dataset.alt ?? '';
     all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   }));
 </script>

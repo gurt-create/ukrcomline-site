@@ -14,7 +14,7 @@ const { i } = Astro.props as { i: Install };
   <section class="band">
     <div class="wrap">
       {i.text && <div class="prose" style="margin-bottom:24px" set:html={md(i.text)} />}
-      <div class="photos">
+      <div class="photos" data-gallery>
         {i.photos.map((src, n) => <a href={src}><img src={src} alt={`${i.title}, фото ${n + 1}`} loading="lazy" decoding="async" /></a>)}
       </div>
     </div>

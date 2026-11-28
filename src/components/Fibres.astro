@@ -1,0 +1,28 @@
+<div class="fibres" aria-hidden="true"><svg id="fibres" preserveAspectRatio="none"></svg></div>
+<script>
+  const C = ['#1f6fd1','#f28c28','#2ea44f','#8b5a2b','#7a8590','#f2f2f2','#d71920','#3a3f45','#f5c400','#7d3cc8','#f08fb0','#2ec4c9'];
+  const s = document.getElementById('fibres') as unknown as SVGSVGElement;
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
+    const pw = Math.min(W * .34, 420), ph = Math.min(H * .5, 120), px = W - pw - Math.max(W * .05, 16), py = (H - ph) / 2;
+    const n = 12, gap = pw * .84 / n, ax0 = px + pw * .08 + gap / 2, ay = py + ph * .55, sw = W < 520 ? 2.5 : 3.5;
+    let paths = '', pulses = '';
+    for (let i = 0; i < n; i++) {
+      const sy = H * (.08 + .84 * i / (n - 1)), tx = ax0 + i * gap;
+      const d = `M0 ${sy.toFixed(1)} C ${(W*.38).toFixed(1)} ${sy.toFixed(1)}, ${(px-W*.12).toFixed(1)} ${(ay+H*.45).toFixed(1)}, ${tx.toFixed(1)} ${(ay+ph*.1).toFixed(1)}`;
+      paths += `<path d="${d}" fill="none" stroke="${C[i]}" stroke-width="${sw}" stroke-linecap="round"/>`;
+      pulses += `<path class="pulse" pathLength="600" d="${d}" fill="none" stroke="#fff" stroke-width="${sw - .5}" stroke-linecap="round" style="animation-delay:${(-i * .3).toFixed(1)}s" opacity=".85"/>`;
+    }
+    let out = `<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a414a"/><stop offset="1" stop-color="#1d2228"/></linearGradient></defs>` + paths + pulses;
+    out += `<rect x="${px-10}" y="${py+ph-4}" width="${pw+20}" height="10" rx="3" fill="#000" opacity=".35"/>`;
+    out += `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="5" fill="url(#pg)"/><rect x="${px}" y="${py}" width="${pw}" height="3" fill="#59626d"/>`;
+    out += `<rect x="${px-14}" y="${py}" width="14" height="${ph}" rx="2" fill="#2b3138"/><rect x="${px+pw}" y="${py}" width="14" height="${ph}" rx="2" fill="#2b3138"/>`;
+    for (let i = 0; i < n; i++) {
+      const tx = ax0 + i * gap, w = gap * .62;
+      out += `<rect x="${(tx-w/2).toFixed(1)}" y="${(ay-ph*.22).toFixed(1)}" width="${w.toFixed(1)}" height="${(ph*.38).toFixed(1)}" rx="2" fill="#0f1215"/><rect x="${(tx-w/4).toFixed(1)}" y="${(ay-ph*.12).toFixed(1)}" width="${(w/2).toFixed(1)}" height="${(ph*.18).toFixed(1)}" rx="1" fill="${C[i]}"/>`;
+    }
+    out += `<rect x="${px+pw*.08}" y="${py+ph*.12}" width="${pw*.28}" height="${ph*.08}" rx="2" fill="#d71920"/>`;
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = out;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(s);
+</script>

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Card from '../../components/Card.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import { topCategories, childrenOf, productsIn, catUrl } from '../../lib/catalog';
+---
+<Base title="Каталог продукції" description="Каталог обладнання для оптичних і мідних мереж: шафи та панелі CommScope FIST, FACT, оптичний кабель, муфти, кросове обладнання KRONE, рішення для ЦОД.">
+  <PageHead title="Каталог продукції" lead="Ціни залежать від обсягу та комплектації. Оберіть позицію і надішліть запит, ми відповімо з комерційною пропозицією." crumbs={[{ label: 'Каталог' }]} />
+  <section class="band">
+    <div class="wrap">
+      <div class="grid">
+        {topCategories.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} text={childrenOf(c.id).map((k) => k.name).slice(0, 4).join(', ')} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
+      </div>
+    </div>
+  </section>
+  <QuoteForm />
+</Base>

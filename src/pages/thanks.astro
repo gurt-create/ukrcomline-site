@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+---
+<Base title="Дякуємо за запит" noindex>
+  <PageHead title="Дякуємо, запит отримано" lead={`Менеджер зв'яжеться з вами найближчим часом. Якщо питання термінове, телефонуйте ${site.phone}.`} />
+  <section class="band"><div class="wrap cta"><a class="btn red" href="/catalog/">До каталогу</a><a class="btn ghost" href="/">На головну</a></div></section>
+</Base>

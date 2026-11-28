@@ -1,0 +1,11 @@
+---
+interface Props { title: string; lead?: string; crumbs?: { href?: string; label: string }[] }
+const { title, lead, crumbs = [] } = Astro.props;
+---
+<section class="phead">
+  <div class="wrap">
+    {crumbs.length > 0 && <nav class="crumbs" aria-label="Навігація"><span><a href="/">Головна</a></span>{crumbs.map((c) => <span>{c.href ? <a href={c.href}>{c.label}</a> : c.label}</span>)}</nav>}
+    <h1>{title}</h1>
+    {lead && <p>{lead}</p>}
+  </div>
+</section>

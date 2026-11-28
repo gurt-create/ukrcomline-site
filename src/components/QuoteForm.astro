@@ -1,0 +1,37 @@
+---
+import { site } from '../data/site';
+import { topCategories } from '../lib/catalog';
+interface Props { product?: string; title?: string }
+const { product, title = 'Отримайте комерційну пропозицію' } = Astro.props;
+---
+<section class="band contact" id="quote">
+  <div class="wrap">
+    <div>
+      <h2>{title}</h2>
+      <p style="color:#c6ccd3">Опишіть задачу чи список позицій, і ми відповімо з цінами та термінами постачання.</p>
+      <div class="addr">
+        <div><h3>Відділ продажів</h3><a href={`tel:${site.phoneHref}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        {site.people.map((p) => <div><h3>{p.name}</h3>{p.phone}<br /><a href={`mailto:${p.email}`}>{p.email}</a></div>)}
+        <div><h3>{site.office.label}</h3>{site.office.postal}, м. {site.office.city}, {site.office.street}</div>
+        <div><h3>{site.warehouse.label}</h3>{site.warehouse.postal}, м. {site.warehouse.city}, {site.warehouse.street}</div>
+      </div>
+    </div>
+    <form class="qf" name="quote" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_site">
+      <input type="hidden" name="form-name" value="quote" />
+      <p class="hp"><label>Не заповнюйте<input name="company_site" /></label></p>
+      <div class="row">
+        <label>Ім'я<input name="name" id="q-name" autocomplete="name" required /></label>
+        <label>Компанія<input name="company" id="q-company" autocomplete="organization" /></label>
+      </div>
+      <div class="row">
+        <label>Телефон<input name="phone" id="q-phone" type="tel" autocomplete="tel" required /></label>
+        <label>Email<input name="email" id="q-email" type="email" autocomplete="email" /></label>
+      </div>
+      {product
+        ? <label>Товар<input name="product" id="q-product" value={product} readonly /></label>
+        : <label>Напрям<select name="category" id="q-category"><option>Не визначено</option>{topCategories.map((c) => <option>{c.name}</option>)}</select></label>}
+      <label>Що потрібно<textarea name="message" id="q-message" placeholder="Наприклад: ODF Line 1U, 10 шт., 24 SC/APC"></textarea></label>
+      <button class="btn red" type="submit">Надіслати запит</button>
+    </form>
+  </div>
+</section>

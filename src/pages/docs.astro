@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import pages from '../data/wp-pages.json';
+const pg = (pages as Record<string, { title: string; html: string }>)['tech-docs'];
+---
+<Base title="Технічна документація" description="Сертифікати УкрСЕПРО на оптичні кабелі та обладнання, листи партнерства Одескабель і TE Connectivity.">
+  <PageHead title="Технічна документація" lead="Сертифікати відповідності та листи партнерства." crumbs={[{ label: 'Документація' }]} />
+  <section class="band"><div class="wrap"><div class="prose gallery-like" set:html={pg?.html ?? ''} /></div></section>
+</Base>

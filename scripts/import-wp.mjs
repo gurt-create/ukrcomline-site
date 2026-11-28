@@ -1,0 +1,107 @@
+// Imports catalog and page content from the old WordPress/WooCommerce site
+// into src/data/*.json and downloads all images/PDFs into public/media/.
+// Usage: node scripts/import-wp.mjs [https://ukrcomline.com.ua]
+import { mkdir, writeFile, access } from 'node:fs/promises';
+import path from 'node:path';
+
+const SRC = (process.argv[2] || 'https://ukrcomline.com.ua').replace(/\/$/, '');
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const DATA = path.join(ROOT, 'src/data');
+const MEDIA = path.join(ROOT, 'public/media');
+const PAGES = ['about-2', 'install_examples', 'tech-docs', 'contact'];
+const UPLOAD_RE = /https?:\/\/(?:www\.)?ukrcomline\.(?:com|org)\.ua\/wp-content\/uploads\/([^"'\s)<>?#]+)/g;
+
+const json = async (u) => {
+  const r = await fetch(u, { headers: { 'User-Agent': 'ukrcomline-site-import' } });
+  if (!r.ok) throw new Error(`${r.status} ${u}`);
+  return r.json();
+};
+
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', hellip: '…' };
+const decode = (s = '') =>
+  s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+   .replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m);
+
+const queue = new Map(); // relative upload path -> source url
+const localize = (url) => {
+  if (!url) return url;
+  return url.replace(UPLOAD_RE, (_, rel) => {
+    const clean = decodeURIComponent(rel);
+    queue.set(clean, `${SRC}/wp-content/uploads/${rel}`);
+    return '/media/' + clean.split('/').map(encodeURIComponent).join('/');
+  });
+};
+
+const KEEP = new Set(['href', 'src', 'alt', 'colspan', 'rowspan', 'title']);
+function cleanHtml(html = '') {
+  let h = html
+    .replace(/<(script|style|form|noscript)[\s\S]*?<\/\1>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<\/?(div|span|section|font)[^>]*>/gi, '')
+    .replace(/<(\w+)([^>]*)>/g, (m, tag, attrs) => {
+      const kept = [];
+      for (const a of attrs.matchAll(/([\w-]+)\s*=\s*("[^"]*"|'[^']*')/g)) {
+        if (KEEP.has(a[1].toLowerCase())) kept.push(`${a[1].toLowerCase()}=${a[2]}`);
+      }
+      if (tag.toLowerCase() === 'img') kept.push('loading="lazy"');
+      return `<${tag}${kept.length ? ' ' + kept.join(' ') : ''}>`;
+    })
+    .replace(/<p>\s*(&nbsp;)?\s*<\/p>/g, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  h = localize(h);
+  // internal links -> relative
+  h = h.replace(/https?:\/\/(?:www\.)?ukrcomline\.(?:com|org)\.ua\/(?!wp-content)/g, '/');
+  return h;
+}
+
+const products = (await json(`${SRC}/wp-json/wc/store/products?per_page=100`)).map((p) => ({
+  id: p.id,
+  slug: decodeURIComponent(p.slug),
+  name: decode(p.name),
+  sku: p.sku || null,
+  short: cleanHtml(p.short_description),
+  description: cleanHtml(p.description),
+  images: p.images.map((i) => ({ src: localize(i.src), alt: decode(i.alt || i.name || p.name) })),
+  categories: p.categories.map((c) => c.id),
+}));
+
+const categories = (await json(`${SRC}/wp-json/wc/store/products/categories?per_page=100`))
+  .filter((c) => c.slug !== 'uncategorized')
+  .map((c) => ({
+    id: c.id,
+    parent: c.parent,
+    slug: decodeURIComponent(c.slug),
+    name: decode(c.name),
+    description: cleanHtml(c.description || ''),
+    image: c.image ? localize(c.image.src) : null,
+    order: c.menu_order ?? 0,
+  }));
+
+const pages = {};
+for (const slug of PAGES) {
+  const [pg] = await json(`${SRC}/wp-json/wp/v2/pages?slug=${slug}&_fields=slug,title,content`);
+  if (pg) pages[slug] = { title: decode(pg.title.rendered), html: cleanHtml(pg.content.rendered) };
+}
+
+await mkdir(DATA, { recursive: true });
+await writeFile(path.join(DATA, 'products.json'), JSON.stringify(products, null, 2) + '\n');
+await writeFile(path.join(DATA, 'categories.json'), JSON.stringify(categories, null, 2) + '\n');
+await writeFile(path.join(DATA, 'wp-pages.json'), JSON.stringify(pages, null, 2) + '\n');
+
+let ok = 0, skipped = 0, failed = [];
+for (const [rel, url] of queue) {
+  const out = path.join(MEDIA, rel);
+  try { await access(out); skipped++; continue; } catch {}
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(String(r.status));
+    await mkdir(path.dirname(out), { recursive: true });
+    await writeFile(out, Buffer.from(await r.arrayBuffer()));
+    ok++;
+  } catch (e) { failed.push(`${url} (${e.message})`); }
+}
+console.log(`products: ${products.length}, categories: ${categories.length}, pages: ${Object.keys(pages).length}`);
+console.log(`media: ${ok} downloaded, ${skipped} already present, ${failed.length} failed`);
+if (failed.length) console.log(failed.join('\n'));

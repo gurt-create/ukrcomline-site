@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Card from '../../components/Card.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import { products, byId, trail, catUrl, productUrl, productsIn, excerpt, type Product } from '../../lib/catalog';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Product };
+const leaf = p.categories.map((id) => byId.get(id)).find(Boolean);
+const path = leaf ? trail(leaf.id) : [];
+const crumbs = [{ href: '/catalog/', label: 'Каталог' }, ...path.map((c) => ({ href: catUrl(c), label: c.name })), { label: p.name }];
+const related = path[0] ? productsIn(path[0].id).filter((x) => x.id !== p.id).slice(0, 4) : [];
+const desc = excerpt(p.short || p.description, 155) || `${p.name}. Запит ціни в Укрком Лайн.`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: excerpt(p.description, 500),
+  image: p.images.map((i) => new URL(i.src, site.url).href), sku: p.sku ?? undefined,
+  url: new URL(productUrl(p), site.url).href,
+};
+---
+<Base title={p.name} description={desc} image={p.images[0]?.src} jsonld={ld}>
+  <PageHead title={p.name} crumbs={crumbs} />
+  <section class="band">
+    <div class="wrap prod">
+      <div class="gallery">
+        <div class="main">{p.images[0] ? <img id="main-img" src={p.images[0].src} alt={p.images[0].alt} /> : <span class="mute">Фото готується</span>}</div>
+        {p.images.length > 1 && <div class="thumbs">{p.images.map((im, i) => <button type="button" data-src={im.src} data-alt={im.alt} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Фото ${i + 1}`}><img src={im.src} alt="" loading="lazy" /></button>)}</div>}
+      </div>
+      <div>
+        {p.short && <div class="prose" set:html={p.short} />}
+        <div class="ask">
+          <a class="btn red" href="#quote">Запитати ціну</a>
+          <a class="tel" href={`tel:${site.phoneHref}`}>{site.phone}</a>
+        </div>
+        <div class="prose" set:html={p.description} />
+      </div>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="band plane">
+      <div class="wrap">
+        <h2 style="margin-bottom:20px">Схожі позиції</h2>
+        <div class="grid">{related.map((r) => <Card href={productUrl(r)} title={r.name} image={r.images[0]?.src} cta="Запит ціни →" />)}</div>
+      </div>
+    </section>
+  )}
+  <QuoteForm product={p.name} title="Запит ціни" />
+</Base>
+<script>
+  const main = document.getElementById('main-img') as HTMLImageElement | null;
+  document.querySelectorAll<HTMLButtonElement>('.thumbs button').forEach((b, _, all) => b.addEventListener('click', () => {
+    if (!main) return;
+    main.src = b.dataset.src!; main.alt = b.dataset.alt ?? '';
+    all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+</script>

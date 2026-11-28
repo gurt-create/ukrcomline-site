@@ -27,10 +27,10 @@ p{margin:0 0 12px}
 .site-h{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:20px;padding:10px var(--gut);max-width:1340px;margin:0 auto;position:relative}
 .logo{display:block;flex:none;line-height:0}
-.logo img{display:block;height:48px;width:auto}
+.logo img{display:block;height:50px;width:auto}
 @media(max-width:480px){.logo img{height:40px}}
-.flogo{display:inline-block;background:#fff;border-radius:6px;padding:6px 10px;line-height:0}
-.flogo img{display:block;height:36px;width:auto}
+.flogo{display:inline-block;line-height:0}
+.flogo img{display:block;height:44px;width:auto}
 .logo b{font-family:Archivo,sans-serif;font-weight:800;font-size:24px;font-stretch:112%;line-height:1;letter-spacing:-.01em}
 .logo b i{font-style:italic;color:var(--red);font-weight:600;font-stretch:100%;margin-left:4px}
 .logo small{font-size:11px;color:var(--mute);margin-top:3px}

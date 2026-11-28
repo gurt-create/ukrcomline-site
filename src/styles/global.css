@@ -171,3 +171,4 @@ dl.spec dd{margin:0;font-weight:500}
 .showroom img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 8%;border-radius:12px}
 @media(max-width:700px){.showroom img{aspect-ratio:auto}}
 .showroom figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+.about-text{font-size:17px;max-width:80ch}

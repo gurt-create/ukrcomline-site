@@ -67,7 +67,7 @@ function cleanHtml(html = '') {
 
 const products = (await json(`${SRC}/wp-json/wc/store/products?per_page=100`)).map((p) => ({
   id: p.id,
-  slug: decodeURIComponent(p.slug),
+  slug: decodeURIComponent(p.permalink.replace(/\/$/, '').split('/').pop()),
   name: decode(p.name),
   sku: p.sku || null,
   short: cleanHtml(p.short_description),

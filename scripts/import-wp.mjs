@@ -11,10 +11,12 @@ const MEDIA = path.join(ROOT, 'public/media');
 const PAGES = ['about-2', 'install_examples', 'tech-docs', 'contact'];
 const UPLOAD_RE = /https?:\/\/(?:www\.)?ukrcomline\.(?:com|org)\.ua\/wp-content\/uploads\/([^"'\s)<>?#]+)/g;
 
+const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
 const json = async (u) => {
-  const r = await fetch(u, { headers: { 'User-Agent': 'ukrcomline-site-import' } });
-  if (!r.ok) throw new Error(`${r.status} ${u}`);
-  return r.json();
+  const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+  const body = await r.text();
+  try { return JSON.parse(body.replace(/^\uFEFF/, '')); }
+  catch { throw new Error(`Not JSON from ${u} (HTTP ${r.status}): ${body.slice(0, 400)}`); }
 };
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', hellip: '…' };
@@ -95,7 +97,7 @@ for (const [rel, url] of queue) {
   const out = path.join(MEDIA, rel);
   try { await access(out); skipped++; continue; } catch {}
   try {
-    const r = await fetch(url);
+    const r = await fetch(url, { headers: { 'User-Agent': UA } });
     if (!r.ok) throw new Error(String(r.status));
     await mkdir(path.dirname(out), { recursive: true });
     await writeFile(out, Buffer.from(await r.arrayBuffer()));

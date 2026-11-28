@@ -49,7 +49,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
   <a class="skip" href="#main">Перейти до змісту</a>
   <header class="site-h">
     <div class="hd">
-      <a class="logo" href="/" aria-label="Укрком Лайн, на головну"><b>УКРКОМ<i>line</i></b><small>{site.tagline}</small></a>
+      <a class="logo" href="/"><img src="/logo.jpg" width="199" height="66" alt={`${site.name}: ${site.tagline}`} /></a>
       <button class="menu" id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
       <nav class="nav" id="nav">
         {site.nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
@@ -61,6 +61,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
   <main id="main"><slot /></main>
   <footer class="site-f">
     <div class="wrap">
+      <a class="flogo" href="/"><img src="/logo.jpg" width="199" height="66" alt={site.name} loading="lazy" /></a>
       <span>© {new Date().getFullYear()} {site.name}. Телекомунікаційне обладнання, Київ · <a href={`tel:${site.phoneHref}`}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></span>
       <span>{site.social.map((s, i) => <>{i > 0 && ' · '}<a href={s.href} rel="noopener">{s.name}</a></>)}</span>
     </div>

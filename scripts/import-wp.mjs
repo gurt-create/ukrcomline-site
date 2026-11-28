@@ -100,7 +100,7 @@ if (pages.install_examples) {
     const end = raw.indexOf('</article>', start);
     const body = start > 0 ? cleanHtml(raw.slice(raw.indexOf('>', start) + 1, end > 0 ? end : undefined)) : '';
     const photos = [...body.matchAll(/<a href="(\/media\/[^"]+\.(?:jpe?g|png|webp))"/gi)].map((x) => x[1]);
-    const text = body.replace(/<figure>[\s\S]*?<\/figure>/g, '').replace(/<a[^>]*>\s*<\/a>/g, '').trim();
+    const text = body.replace(/<(figure|header|footer)>[\s\S]*?<\/\1>/g, '').replace(/<a[^>]*>\s*<\/a>/g, '').replace(/\s+/g, ' ').replace(/> </g, '><').trim();
     installs.push({ slug: m[2], title: decode(m[3].replace(/<[^>]+>/g, '').trim()), cover: m[1], photos: [...new Set(photos)], html: text });
   }
 }

@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { categories, products, trail } from '../lib/catalog';
 import { documents, docPdfUrl } from '../lib/content';
+import extra from '../data/redirects.json';
 
 // Old WordPress URLs -> new pages (301), so search rankings and bookmarks keep working.
 export const getStaticPaths = () => [{ params: { file: '_redirects' } }];
@@ -21,6 +22,8 @@ export const GET: APIRoute = () => {
     ...products.filter((p) => p.id !== p.slug).map((p) => `/product/${encodeURI(p.id)}/ /product/${encodeURI(p.slug)}/ 301`),
     '/product-category/* /catalog/ 301',
     '/wp-content/uploads/* /media/:splat 301',
+    // Removed pages -> where their content went.
+    ...extra.redirects.map((r) => `${encodeURI(r.from)} ${encodeURI(r.to)} 301`),
     // Direct PDF download link for each document (for QR codes); 302 so a replaced file is picked up at once.
     ...documents.map((d) => `${docPdfUrl(d)} ${encodeURI(d.file)} 302`),
   ];

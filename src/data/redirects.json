@@ -1,0 +1,36 @@
+{
+  "redirects": [
+    {
+      "from": "/catalog/volokonno-opticheskij-kabel-te-connectivity/",
+      "to": "/catalog/opticheskij-kabel/"
+    },
+    {
+      "from": "/catalog/volokonno-opticheskij-kabel-odescabel-center/",
+      "to": "/catalog/opticheskij-kabel/"
+    },
+    {
+      "from": "/catalog/volokonno-opticheskij-kabel-odescabel-exter/",
+      "to": "/catalog/opticheskij-kabel/"
+    },
+    {
+      "from": "/catalog/volokonno-opticheskij-kabel-odessacabel-modul/",
+      "to": "/catalog/opticheskij-kabel/"
+    },
+    {
+      "from": "/product/окл/",
+      "to": "/catalog/opticheskij-kabel/"
+    },
+    {
+      "from": "/product/realflex/",
+      "to": "/catalog/opticheskij-kabel/"
+    },
+    {
+      "from": "/product/окт/",
+      "to": "/catalog/opticheskij-kabel/"
+    },
+    {
+      "from": "/product/окад/",
+      "to": "/catalog/opticheskij-kabel/"
+    }
+  ]
+}

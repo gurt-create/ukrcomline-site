@@ -50,7 +50,7 @@ collections:
   - name: categories
     label: 'Каталог: категорії'
     label_singular: Категорію
-    description: 'Назви, фото, описи і вкладеність категорій. Послідовність змінюється в розділі «Каталог: порядок категорій».'
+    description: 'Спочатку показано головні категорії ★ (картки каталогу). Щоб побачити підкатегорії, змініть Filter. Порядок змінюється в розділі «Каталог: порядок категорій».'
     folder: src/content/categories
     format: json
     extension: json
@@ -58,8 +58,15 @@ collections:
     delete: true
     identifier_field: name
     slug: '{{fields.slug}}'
-    summary: '{{name}}'
+    summary: "{{parent | ternary('', '★ ')}}{{name}}"
     sortable_fields: [name]
+    view_filters:
+      default: main
+      filters:
+        - { name: main, label: 'Головні категорії (картки каталогу)', field: parent, pattern: '^$' }
+        - { name: sub, label: 'Підкатегорії', field: parent, pattern: '.+' }
+    view_groups:
+      - { label: 'Батьківська категорія', field: parent }
     fields:
       - { name: name, label: Назва, widget: string }
       - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Не змінюйте в існуючих категоріях.' }

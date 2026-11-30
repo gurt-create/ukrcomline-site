@@ -1,8 +1,9 @@
 {
-  "name": "Оптичний кабель",
-  "slug": "opticheskij-kabel-i-opticheskie-komponenty",
+  "name": "Оптичний кабель виробництва \"Одескабель\"",
+  "slug": "opticheskij-kabel",
   "parent": "",
   "image": "/media/2021/10/2-2.png",
+  "cardText": "",
   "description": "",
   "order": 5
 }

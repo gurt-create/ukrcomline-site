@@ -32,7 +32,7 @@ collections:
     sortable_fields: [name, order]
     fields:
       - { name: name, label: Назва, widget: string }
-      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /product/<адреса>/. Не змінюйте в існуючих товарах.' }
+      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /product/<адреса>/. Якщо змінити, стара адреса перенаправлятиме на нову.' }
       - { name: categories, label: Категорії, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: [name], multiple: true }
       - { name: images, label: Фото, widget: list, field: { name: image, label: Фото, widget: image }, hint: 'Перше фото є головним.' }
       - { name: short, label: Короткий опис, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: [] }

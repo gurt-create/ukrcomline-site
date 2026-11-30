@@ -4,5 +4,8 @@
   "parent": "xaga",
   "image": "/media/2021/10/5-1.png",
   "description": "",
-  "order": 25
+  "order": 25,
+  "products": [
+    "mwtm"
+  ]
 }

@@ -4,5 +4,8 @@
   "parent": "xaga",
   "image": "/media/2021/10/1-2.png",
   "description": "",
-  "order": 27
+  "order": 27,
+  "products": [
+    "xaga-500-муфта-соединительная-для-медных-тел"
+  ]
 }

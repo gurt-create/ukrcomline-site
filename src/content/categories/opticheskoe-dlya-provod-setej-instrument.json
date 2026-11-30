@@ -4,5 +4,8 @@
   "parent": "xaga",
   "image": "/media/2021/10/6-1.png",
   "description": "",
-  "order": 23
+  "order": 23,
+  "products": [
+    "инструмент-для-amp-stack"
+  ]
 }

@@ -4,5 +4,8 @@
   "parent": "",
   "image": "/media/2022/09/FIST_FACT_FGS-270х270.jpg",
   "description": "",
-  "order": 4
+  "order": 4,
+  "products": [
+    "https-ukrcomline-com-ua-product-category-fist_fact_fgs_commscope"
+  ]
 }

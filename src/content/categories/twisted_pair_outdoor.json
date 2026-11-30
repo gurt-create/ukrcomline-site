@@ -5,5 +5,28 @@
   "image": "/media/uploads/vyta-para.jpg",
   "cardText": "",
   "description": "",
-  "order": 7
+  "order": 7,
+  "products": [
+    "kpp-vp-100-2x2x0-50-u-utp-cat-5",
+    "kpp-vp-100-4x2x0-49-u-utp-cat-5e-sl",
+    "kpp-vp-100-4x2x0-51-u-utp-cat-5e",
+    "kpp-vp-100-4x2x0-51-plus-2x0-75-mm2-u-utp-cat-5e",
+    "kpp-vp-250-4x2x0-54-u-utp-cat-6",
+    "kpp-vp-250-4x2x0-57-u-utp-cat-6",
+    "kppe-vp-100-4x2x0-51-f-utp-cat-5e",
+    "kppe-vp-100-4x2x0-51-plus-2x0-75-mm2-f-utp-cat-5e",
+    "kppe-vp-250-4x2x0-54-f-utp-cat-6",
+    "kppe-vp-250-4x2x0-57-f-utp-cat-6",
+    "kppeo-vp-100-4x2x0-51-sf-utp-cat-5e",
+    "kppeot-vp-100-4x2x0-51-sf-utp-cat-5e",
+    "kppeblshp-vp-100-4x2x0-51-f-utp-cat-5e",
+    "kppet-vp-100-4x2x0-51-f-utp-cat-5e",
+    "kppblshp-vp-100-4x2x0-51-u-utp-cat-5e",
+    "kppt-vp-100-2x2x0-50-u-utp-cat-5",
+    "kppt-vp-100-4x2x0-51-u-utp-cat-5e",
+    "kppp-vpe-500-4x2x0-56-u-ftp-cat-6a",
+    "kpppe-vpe-500-4x2x0-56-f-ftp-cat-6a",
+    "kpppo-vpe-600-4x2x0-56-s-ftp-cat-7",
+    "kpppo-vpe-1000-4x2x0-58-s-ftp-cat-7a"
+  ]
 }

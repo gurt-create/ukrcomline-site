@@ -5,5 +5,8 @@
   "image": "/media/uploads/patchcords_in_data_center.jpg",
   "cardText": "Патчкорди LC, SC, FC, пігтейли LC, SC, FC, адаптери.",
   "description": "",
-  "order": 2
+  "order": 2,
+  "products": [
+    "пігтейли-sm-та-mm"
+  ]
 }

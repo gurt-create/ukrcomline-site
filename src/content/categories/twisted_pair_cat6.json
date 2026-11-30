@@ -5,5 +5,19 @@
   "image": "/media/uploads/vyta-para.jpg",
   "cardText": "",
   "description": "",
-  "order": 3
+  "order": 3,
+  "products": [
+    "kpv-vp-250-4x2x0-54-u-utp-cat-6",
+    "kpv-vp-250-4x2x0-57-u-utp-cat-6",
+    "kpve-vp-250-4x2x0-54-f-utp-cat-6",
+    "kpve-vp-250-4x2x0-57-f-utp-cat-6",
+    "kpvonh-hf-vp-250-4x2x0-54-u-utp-cat-6-lsoh",
+    "kpvonh-hf-vp-250-4x2x0-57-u-utp-cat-6-lsoh",
+    "kpvonh-hfe-vp-250-4x2x0-54-f-utp-cat-6-lsoh",
+    "kpvonh-hfe-vp-250-4x2x0-57-f-utp-cat-6-lsoh",
+    "kpp-vp-250-4x2x0-54-u-utp-cat-6",
+    "kpp-vp-250-4x2x0-57-u-utp-cat-6",
+    "kppe-vp-250-4x2x0-54-f-utp-cat-6",
+    "kppe-vp-250-4x2x0-57-f-utp-cat-6"
+  ]
 }

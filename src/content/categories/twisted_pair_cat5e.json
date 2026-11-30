@@ -5,5 +5,25 @@
   "image": "/media/uploads/vyta-para.jpg",
   "cardText": "",
   "description": "",
-  "order": 2
+  "order": 2,
+  "products": [
+    "kpv-vp-100-4x2x0-49-u-utp-cat-5e",
+    "kpv-vp-350-4x2x0-51-u-utp-cat-5e",
+    "kpve-vp-100-4x2x0-48-f-utp-cat-5e-sl",
+    "kpve-vp-200-4x2x0-51-f-utp-cat-5e",
+    "kpveo-vp-200-4x2x0-51-sf-utp-cat-5e",
+    "kpvonh-hfe-vp-200-4x2x0-51-f-utp-cat-5e-lsoh",
+    "kpvonh-hfeo-vp-200-4x2x0-51-sf-utp-cat-5e-lsoh",
+    "kpp-vp-100-4x2x0-49-u-utp-cat-5e-sl",
+    "kpp-vp-100-4x2x0-51-u-utp-cat-5e",
+    "kpp-vp-100-4x2x0-51-plus-2x0-75-mm2-u-utp-cat-5e",
+    "kppe-vp-100-4x2x0-51-f-utp-cat-5e",
+    "kppe-vp-100-4x2x0-51-plus-2x0-75-mm2-f-utp-cat-5e",
+    "kppeo-vp-100-4x2x0-51-sf-utp-cat-5e",
+    "kppeot-vp-100-4x2x0-51-sf-utp-cat-5e",
+    "kppeblshp-vp-100-4x2x0-51-f-utp-cat-5e",
+    "kppet-vp-100-4x2x0-51-f-utp-cat-5e",
+    "kppblshp-vp-100-4x2x0-51-u-utp-cat-5e",
+    "kppt-vp-100-4x2x0-51-u-utp-cat-5e"
+  ]
 }

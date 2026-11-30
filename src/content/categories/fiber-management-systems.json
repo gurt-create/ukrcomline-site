@@ -4,5 +4,8 @@
   "parent": "cable-dpc",
   "image": "/media/2021/10/1-1.jpg",
   "description": "",
-  "order": 44
+  "order": 44,
+  "products": [
+    "fiberguide-fiber-management-systems-commscope"
+  ]
 }

@@ -4,5 +4,8 @@
   "parent": "fist_fact_fgs_commscope",
   "image": "/media/2022/10/FACT-540-×-540.jpg",
   "description": "",
-  "order": 15
+  "order": 15,
+  "products": [
+    "fist-cab2"
+  ]
 }

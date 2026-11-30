@@ -21,6 +21,7 @@ collections:
   - name: products
     label: 'Каталог: товари'
     label_singular: Товар
+    description: 'Щоб додати товар у розділ каталогу, відкрийте потрібну категорію в «Каталог: категорії» і додайте його в список «Товари в категорії».'
     folder: src/content/products
     format: json
     extension: json
@@ -33,7 +34,6 @@ collections:
     fields:
       - { name: name, label: Назва, widget: string }
       - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /product/<адреса>/. Якщо змінити, стара адреса перенаправлятиме на нову.' }
-      - { name: categories, label: Категорії, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: [name], multiple: true }
       - { name: images, label: Фото, widget: list, field: { name: image, label: Фото, widget: image }, hint: 'Перше фото є головним.' }
       - { name: short, label: Короткий опис, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
       - { name: description, label: Повний опис, widget: markdown, required: false }
@@ -75,6 +75,12 @@ collections:
       - { name: image, label: 'Фото (на картці в каталозі)', widget: image, required: false }
       - { name: cardText, label: 'Текст на картці в каталозі', hint: 'Коротко, 1–2 речення. Якщо порожньо, на картці показуються назви підкатегорій.', widget: text, required: false }
       - { name: description, label: 'Опис (на сторінці категорії)', widget: markdown, required: false }
+      - name: products
+        label: 'Товари в категорії'
+        hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати товар: кнопка «Редагувати» під назвою.'
+        widget: list
+        required: false
+        field: { name: product, label: Товар, widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name, sku], display_fields: [name] }
       - { name: order, widget: hidden, default: 999 }
 
   - name: documents

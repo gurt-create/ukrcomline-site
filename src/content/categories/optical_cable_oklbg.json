@@ -5,5 +5,12 @@
   "image": "/media/2021/10/2-2.png",
   "cardText": "",
   "description": "",
-  "order": 10
+  "order": 10,
+  "products": [
+    "oklbh-4-da-2-7-p-1x4e2d",
+    "oklbh-4-da-2-7-p-2x4e2d",
+    "oklbh-4-da-2-7-p-3x4e2d",
+    "oklbh-4-da-2-7-p-4x4e2d",
+    "oklbh-4-da-2-7-p-6x4e2d"
+  ]
 }

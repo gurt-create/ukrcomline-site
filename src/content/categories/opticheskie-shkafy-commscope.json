@@ -4,5 +4,9 @@
   "parent": "fist_fact_fgs_commscope",
   "image": "/media/2021/10/2.jpg",
   "description": "",
-  "order": 17
+  "order": 17,
+  "products": [
+    "fact",
+    "fist-gr3"
+  ]
 }

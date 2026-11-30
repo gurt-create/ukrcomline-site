@@ -4,5 +4,8 @@
   "parent": "fist_fact_fgs_commscope",
   "image": "/media/2021/10/3-1.png",
   "description": "",
-  "order": 11
+  "order": 11,
+  "products": [
+    "ifdb-m"
+  ]
 }

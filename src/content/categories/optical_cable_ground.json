@@ -5,5 +5,24 @@
   "image": "/media/2021/10/2-2.png",
   "cardText": "",
   "description": "",
-  "order": 31
+  "order": 31,
+  "products": [
+    "oklbh-4-da-2-7-p-1x4e2d",
+    "oklbh-4-da-2-7-p-2x4e2d",
+    "oklbh-4-da-2-7-p-3x4e2d",
+    "oklbh-4-da-2-7-p-4x4e2d",
+    "oklbh-4-da-2-7-p-6x4e2d",
+    "oktbh-m-1-5-p-2x8e1-0-40f3-5-0-30n19-16",
+    "oktbh-m-1-5-p-2x12e1-0-40f3-5-0-30n19-24",
+    "oktbh-m-1-5-p-3x12e1-0-40f3-5-0-30n19-36",
+    "oktbh-m-1-5-p-4e1-0-36f3-5-0-22n18-4",
+    "oktbh-m-1-5-p-8e1-0-36f3-5-0-22n18-8",
+    "oktbh-m-1-5-p-12e1-0-36f3-5-0-22n18-12",
+    "oktbh-m-2-7-p-2x8e1-0-40f3-5-0-30n19-16",
+    "oktbh-m-2-7-p-2x12e1-0-40f3-5-0-30n19-24",
+    "oktbh-m-2-7-p-3x12e1-0-40f3-5-0-30n19-36",
+    "oktbh-m-2-7-p-4e1-0-36f3-5-0-22n18-4",
+    "oktbh-m-2-7-p-8e1-0-36f3-5-0-22n18-8",
+    "oktbh-m-2-7-p-12e1-0-36f3-5-0-22n18-12"
+  ]
 }

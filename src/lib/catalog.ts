@@ -1,6 +1,6 @@
 export { plain, excerpt } from './md';
 
-export type Category = { id: string; name: string; slug: string; parent: string; image: string; cardText?: string; description: string; order: number };
+export type Category = { id: string; name: string; slug: string; parent: string; image: string; cardText?: string; description: string; order: number; products?: string[] };
 export type Product = { id: string; name: string; slug: string; sku: string; categories: string[]; short: string; description: string; images: string[]; downloads: { title: string; file: string }[]; order: number };
 
 // id = the entry's file name. It is set when the entry is created and never changes, so parent
@@ -11,7 +11,12 @@ const sorter = <T extends { order: number; name: string }>(a: T, b: T) => (a.ord
 
 // Category order = the "order" number, set by drag-and-drop in the admin (Reorder Entries).
 export const categories = load<Category>(import.meta.glob('../content/categories/*.json', { eager: true })).sort(sorter);
-export const products = load<Product>(import.meta.glob('../content/products/*.json', { eager: true })).sort(sorter);
+const allProducts = load<Product>(import.meta.glob('../content/products/*.json', { eager: true })).sort(sorter);
+const productById = new Map(allProducts.map((p) => [p.id, p]));
+// Which products are in a category, and in what order, is set on the CATEGORY (admin: category → "Товари").
+// A product's categories are derived from that, in category order.
+for (const p of allProducts) p.categories = categories.filter((c) => (c.products || []).includes(p.id)).map((c) => c.id);
+export const products = allProducts;
 
 export const bySlug = new Map(categories.map((c) => [c.id, c])); // keyed by id
 export const topCategories = categories.filter((c) => !c.parent);
@@ -19,9 +24,11 @@ export const childrenOf = (id: string) => categories.filter((c) => c.parent === 
 export function descendantSlugs(slug: string): string[] {
   return [slug, ...childrenOf(slug).flatMap((c) => descendantSlugs(c.id))];
 }
-export function productsIn(slug: string) {
-  const s = new Set(descendantSlugs(slug));
-  return products.filter((p) => (p.categories || []).some((c) => s.has(c)));
+export function productsIn(id: string) {
+  const seen = new Set<string>();
+  return descendantSlugs(id).flatMap((cid) => bySlug.get(cid)?.products || [])
+    .filter((pid) => !seen.has(pid) && seen.add(pid))
+    .map((pid) => productById.get(pid)).filter((p): p is Product => !!p);
 }
 export function trail(slug: string): Category[] {
   const out: Category[] = [];

@@ -4,5 +4,9 @@
   "parent": "fist_fact_fgs_commscope",
   "image": "/media/2022/10/FIST_3-540-×-540.jpg",
   "description": "",
-  "order": 16
+  "order": 16,
+  "products": [
+    "fist-gps3",
+    "fist-cab3"
+  ]
 }

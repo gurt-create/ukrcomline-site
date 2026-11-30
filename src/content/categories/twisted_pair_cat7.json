@@ -5,5 +5,13 @@
   "image": "/media/uploads/vyta-para.jpg",
   "cardText": "",
   "description": "",
-  "order": 5
+  "order": 5,
+  "products": [
+    "kppve-vpe-600-4x2x0-56-f-ftp-cat-7",
+    "kppvo-vpe-600-4x2x0-56-s-ftp-cat-7",
+    "kppvonh-hfe-vpe-600-4x2x0-56-f-ftp-cat-7-lsoh",
+    "kppvonh-hfo-vpe-600-4x2x0-56-s-ftp-cat-7-lsoh",
+    "kpppo-vpe-600-4x2x0-56-s-ftp-cat-7",
+    "kpppo-vpe-1000-4x2x0-58-s-ftp-cat-7a"
+  ]
 }

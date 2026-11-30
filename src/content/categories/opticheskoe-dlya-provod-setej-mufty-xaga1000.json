@@ -4,5 +4,8 @@
   "parent": "xaga",
   "image": "/media/2021/10/2-3.png",
   "description": "",
-  "order": 26
+  "order": 26,
+  "products": [
+    "xaga-1000"
+  ]
 }

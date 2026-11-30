@@ -4,5 +4,8 @@
   "parent": "opticheskie-mufty-commscope",
   "image": "/media/2021/10/1.png",
   "description": "",
-  "order": 33
+  "order": 33,
+  "products": [
+    "fosc-400"
+  ]
 }

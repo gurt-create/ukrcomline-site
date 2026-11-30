@@ -4,5 +4,8 @@
   "parent": "opticheskie-mufty-commscope",
   "image": "/media/2021/10/2.png",
   "description": "",
-  "order": 32
+  "order": 32,
+  "products": [
+    "fist-gco2"
+  ]
 }

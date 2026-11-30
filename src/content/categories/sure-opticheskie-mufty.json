@@ -4,5 +4,8 @@
   "parent": "opticheskie-mufty-commscope",
   "image": "/media/2021/10/3.jpg",
   "description": "",
-  "order": 34
+  "order": 34,
+  "products": [
+    "sure"
+  ]
 }

@@ -4,5 +4,8 @@
   "parent": "cable-dpc",
   "image": "/media/2021/10/4-1.jpg",
   "description": "",
-  "order": 40
+  "order": 40,
+  "products": [
+    "amp-σ-link"
+  ]
 }

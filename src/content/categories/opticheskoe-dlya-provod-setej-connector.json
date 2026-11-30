@@ -4,5 +4,8 @@
   "parent": "xaga",
   "image": "/media/2021/10/4-3.png",
   "description": "",
-  "order": 22
+  "order": 22,
+  "products": [
+    "tel-splice"
+  ]
 }

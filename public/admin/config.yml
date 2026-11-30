@@ -120,7 +120,7 @@ collections:
           - { name: description, label: Опис для Google (до 160 символів), widget: text }
           - { name: phone, label: Основний телефон, widget: string }
           - { name: email, label: Основний email, widget: string }
-          - { name: formKey, label: 'Ключ Web3Forms для заявок з сайту', hint: 'Access Key з web3forms.com. Заявки приходять на пошту, вказану при створенні ключа. Порожньо: заявки зберігаються в Netlify Forms.', widget: string, required: false }
+          - { name: formKey, label: 'Ключ Web3Forms для заявок з сайту', hint: 'Access Key з web3forms.com; заявка приходить на пошту, для якої створено ключ. Кілька ключів через кому = копія на кожну пошту. Порожньо: заявки зберігаються в Netlify Forms.', widget: string, required: false }
           - name: people
             label: Менеджери
             widget: list

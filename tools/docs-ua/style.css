@@ -128,4 +128,4 @@ figure img{display:block;width:100%;height:auto}
 .caption{font-size:8.6pt;color:var(--mute);margin-top:2mm}
 
 .cover .partner{background:#fff;border-radius:1.6mm;padding:2mm 3.2mm;display:flex;align-items:center}
-.cover .partner img{height:6.5mm;display:block}
+.cover .partner img{display:block}

@@ -1,0 +1,9 @@
+{
+  "name": "Кабель вита пара категорії 6",
+  "slug": "twisted_pair_cat6",
+  "parent": "twisted_pair_cable",
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "order": 2
+}

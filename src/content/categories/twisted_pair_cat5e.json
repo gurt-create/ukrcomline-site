@@ -1,0 +1,9 @@
+{
+  "name": "Кабель вита пара категорії 5E",
+  "slug": "twisted_pair_cat5e",
+  "parent": "twisted_pair_cable",
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "order": 1
+}

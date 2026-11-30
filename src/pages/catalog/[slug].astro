@@ -21,7 +21,7 @@ const desc = cat.description ? excerpt(cat.description, 155) : `${cat.name}: ${i
   <section class="band">
     <div class="wrap">
       {cat.description && <div class="prose" style="margin-bottom:28px" set:html={md(cat.description)} />}
-      {kids.length > 0 && <nav class="sub" aria-label="Підкатегорії">{kids.map((k) => <a href={catUrl(k)}>{k.name} ({productsIn(k.slug).length})</a>)}</nav>}
+      {kids.length > 0 && <nav class="sub" aria-label="Підкатегорії">{kids.map((k) => <a href={catUrl(k)}>{k.name} ({productsIn(k.id).length})</a>)}</nav>}
       <div class="grid">
         {items.map((p) => <Card href={productUrl(p)} title={p.name} image={p.images[0]} text={excerpt(p.short || p.description, 110)} cta="Запит ціни →" />)}
       </div>

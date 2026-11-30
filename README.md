@@ -49,3 +49,7 @@ npm run build    # готовий сайт у dist/
 2. Форма «Запит комерційної пропозиції» працює через Netlify Forms. У **Site configuration → Forms → Form notifications** додайте email-сповіщення на sales@ukrcomline.com.
 3. Старі адреси WordPress (`/shop/`, `/product-category/…`, `/about-2/` тощо) автоматично перенаправляються на нові (файл `_redirects` генерується під час збірки).
 4. Домен: **Domain management → Add domain → ukrcomline.com.ua**, потім змінити DNS у реєстратора за інструкцією Netlify. Робіть це, коли все перевірено на тимчасовій адресі `*.netlify.app`.
+
+## Метадані PDF
+
+Після кожної збірки `scripts/strip-pdf-meta.mjs` прибирає з усіх PDF у `dist/` автора, назву, програму, дати та XMP. Тож документи, завантажені через адмінку, публікуються вже без метаданих. Зашифровані PDF пропускаються.

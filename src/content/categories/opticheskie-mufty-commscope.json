@@ -1,8 +1,9 @@
 {
-  "name": "Оптичні муфти, бокси CommScope",
-  "slug": "opticheskie-mufty-commscope",
+  "name": "Оптичні муфти, бокси",
+  "slug": "opticheskie-mufty",
   "parent": "",
   "image": "/media/2022/10/FOSC_BUDI-270x270-1.jpg",
+  "cardText": "",
   "description": "",
   "order": 1
 }

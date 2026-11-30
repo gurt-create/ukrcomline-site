@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { docs, documents, docUrl } from '../../lib/content';
+---
+<Base title="Технічна документація" description="Інструкції та описи обладнання Укрком Лайн у PDF, сертифікати УкрСЕПРО, листи партнерства Одескабель і TE Connectivity.">
+  <PageHead title="Технічна документація" lead="Інструкції та описи обладнання в PDF, сертифікати відповідності та листи партнерства." crumbs={[{ label: 'Документація' }]} />
+  {documents.length > 0 && (
+    <section class="band">
+      <div class="wrap">
+        <h2 class="docs-h">Інструкції та описи (PDF)</h2>
+        <ul class="pdfs">
+          {documents.map((d) => <li><a href={docUrl(d)}><span class="pdf-ic" aria-hidden="true">PDF</span><span>{d.title}</span></a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+  <section class="band">
+    <div class="wrap">
+      <h2 class="docs-h">Сертифікати та листи партнерства</h2>
+      <div class="docs" data-gallery>
+        {docs.map((d) => <a class="doc" href={d.file} data-alt={d.title}><span class="ph"><img src={d.thumb} alt="" loading="lazy" decoding="async" /></span><span>{d.title}</span></a>)}
+      </div>
+    </div>
+  </section>
+</Base>

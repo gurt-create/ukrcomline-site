@@ -8,6 +8,7 @@
 |---|---|
 | `src/content/products/*.json` | Товари, по файлу на товар |
 | `src/content/categories/*.json` | Категорії каталогу |
+| `src/content/documents/*.json` | Документи PDF: сторінка `/docs/<назва файлу>/` і пряме завантаження `/docs/<назва файлу>/pdf/` (постійні адреси для QR-кодів) |
 | `src/content/installs/*.json` | Фотогалерея (приклади монтажу) |
 | `src/data/site.json` | Контакти, телефони, адреси, соцмережі |
 | `src/data/home.json` | Тексти головної сторінки |

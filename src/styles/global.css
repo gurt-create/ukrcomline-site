@@ -184,3 +184,14 @@ dl.spec dd{margin:0;font-weight:500}
 @media(max-width:640px){.lb{grid-template-columns:0 minmax(0,1fr) 0}.lb-nav{position:absolute;bottom:18px;width:52px;height:52px}.lb-prev{left:calc(50% - 70px)}.lb-next{right:calc(50% - 70px)}.lb img{max-height:calc(100vh - 140px)}}
 .gallery .main a{display:block;width:100%;height:100%;cursor:zoom-in}
 .showroom a{cursor:zoom-in}
+/* documentation: PDF documents */
+.docs-h{font-size:clamp(20px,2.4vw,26px);margin:0 0 18px}
+.pdfs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pdfs a{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);background:#fff;line-height:1.35}
+.pdfs a:hover{border-color:var(--dark);box-shadow:0 4px 14px rgba(15,39,71,.08)}
+.pdf-ic{flex:none;width:42px;height:50px;border-radius:4px;background:var(--red);color:#fff;font:700 12px Archivo,sans-serif;display:grid;place-items:center}
+.doc-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+.doc-actions .btn.ghost{color:var(--dark)}
+.pdf-view{display:block;width:100%;height:min(85vh,1000px);border:1px solid var(--line);border-radius:8px;background:var(--plane)}
+.pdf-view p{padding:24px}
+.perm{margin-top:14px;word-break:break-all}

@@ -66,6 +66,29 @@ collections:
       - { name: description, label: Опис, widget: markdown, required: false }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 
+  - name: documents
+    label: Документація (PDF)
+    label_singular: Документ
+    description: 'Кожен документ отримує власну сторінку https://ukrcomline.com.ua/docs/<код>/ для QR-коду. Код задається один раз під час створення і потім не змінюється, навіть якщо змінити назву.'
+    folder: src/content/documents
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{fields.code}}'
+    summary: '{{title}} — /docs/{{fields.code}}/'
+    sortable_fields: [order, title]
+    media_folder: /public/media/docs
+    public_folder: /media/docs
+    fields:
+      - { name: title, label: Назва документа, widget: string }
+      - { name: code, label: 'Код для адреси (латиницею, через дефіс, напр. odf-line-1u-install)', hint: 'Адреса сторінки: /docs/<код>/. Задається один раз: після друку QR-коду не змінюйте, а якщо зміните, адреса все одно залишиться старою.', widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Лише малі латинські літери, цифри і дефіси'] }
+      - { name: file, label: 'Файл PDF', hint: 'Щоб оновити документ, просто завантажте новий PDF сюди: адреса сторінки і QR-код не зміняться.', widget: file, accept: application/pdf }
+      - { name: description, label: "Опис (необов'язково)", widget: markdown, required: false }
+      - { name: product, label: "Товар (необов'язково)", widget: relation, collection: products, value_field: slug, search_fields: [name, sku], display_fields: [name], required: false }
+      - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
+
   - name: installs
     label: Фотогалерея
     label_singular: Альбом

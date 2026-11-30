@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { documents, docPdfUrl, type Document } from '../../lib/content';
+import { products, productUrl } from '../../lib/catalog';
+import { md } from '../../lib/md';
+export function getStaticPaths() {
+  return documents.map((d) => ({ params: { id: d.id }, props: { d } }));
+}
+const { d } = Astro.props as { d: Document };
+const product = d.product ? products.find((p) => p.slug === d.product) : undefined;
+const fileName = decodeURIComponent(d.file.split('/').pop() || 'document.pdf');
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+---
+<Base title={d.title} description={`${d.title}: документ PDF, перегляд і завантаження.`}>
+  <PageHead title={d.title} crumbs={[{ href: '/docs/', label: 'Документація' }, { label: d.title }]} />
+  <section class="band">
+    <div class="wrap docpage">
+      {d.description && <div class="prose" set:html={md(d.description)} />}
+      <div class="doc-actions">
+        <a class="btn red" href={d.file} download={fileName}>Завантажити PDF</a>
+        <a class="btn ghost" href={d.file} target="_blank" rel="noopener">Відкрити в новій вкладці</a>
+        {product && <a class="btn ghost" href={productUrl(product)}>Товар: {product.name}</a>}
+      </div>
+      <object class="pdf-view" data={d.file} type="application/pdf" aria-label={d.title}>
+        <p class="mute">Ваш браузер не показує PDF на сторінці. <a href={d.file} target="_blank" rel="noopener">Відкрийте документ</a> або завантажте його кнопкою вище.</p>
+      </object>
+      <p class="note perm">Постійне посилання на цю сторінку: <code>{pageUrl}</code> · пряме завантаження: <code>{new URL(docPdfUrl(d), Astro.site).href}</code></p>
+    </div>
+  </section>
+</Base>

@@ -50,7 +50,7 @@ collections:
   - name: categories
     label: 'Каталог: категорії'
     label_singular: Категорію
-    description: 'Спочатку показано головні категорії ★ (картки каталогу). Щоб побачити підкатегорії, змініть Filter. Порядок змінюється в розділі «Каталог: порядок категорій».'
+    description: 'Спочатку показано головні категорії ★ (картки каталогу). Щоб змінити порядок: кнопка «Reorder» угорі праворуч, стрілки ↑ ↓ або перетягування, потім «Done». Підкатегорії: Filter.'
     folder: src/content/categories
     format: json
     extension: json
@@ -65,8 +65,9 @@ collections:
       filters:
         - { name: main, label: 'Головні категорії (картки каталогу)', field: parent, pattern: '^$' }
         - { name: sub, label: 'Підкатегорії', field: parent, pattern: '.+' }
+    reorder: { key: order, group: parent }
     view_groups:
-      - { label: 'Батьківська категорія', field: parent }
+      - { name: parent, label: 'Батьківська категорія', field: parent }
     fields:
       - { name: name, label: Назва, widget: string }
       - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Не змінюйте в існуючих категоріях.' }
@@ -74,20 +75,7 @@ collections:
       - { name: image, label: 'Фото (на картці в каталозі)', widget: image, required: false }
       - { name: cardText, label: 'Текст на картці в каталозі', hint: 'Коротко, 1–2 речення. Якщо порожньо, на картці показуються назви підкатегорій.', widget: text, required: false }
       - { name: description, label: 'Опис (на сторінці категорії)', widget: markdown, required: false }
-      - { name: order, widget: hidden, default: 0 }
-
-  - name: catalog_order
-    label: 'Каталог: порядок категорій'
-    files:
-      - name: order
-        label: Порядок категорій
-        file: src/data/catalog-order.json
-        fields:
-          - name: categories
-            label: 'Категорії (перетягніть, щоб змінити порядок)'
-            hint: 'Порядок діє серед категорій одного рівня: головні між собою, підкатегорії всередині своєї категорії. Нові категорії, яких тут немає, стають у кінець.'
-            widget: list
-            field: { name: category, label: Категорія, widget: relation, collection: categories, value_field: slug, search_fields: [name], display_fields: [name] }
+      - { name: order, widget: hidden, default: 999 }
 
   - name: documents
     label: Документація (PDF)

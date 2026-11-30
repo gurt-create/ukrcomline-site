@@ -127,5 +127,4 @@ figure img{display:block;width:100%;height:auto}
 .strip span:first-child{background:var(--dark);color:#fff}
 .caption{font-size:8.6pt;color:var(--mute);margin-top:2mm}
 
-.cover .partner{background:#fff;border-radius:1.6mm;padding:2mm 3.2mm;display:flex;align-items:center}
-.cover .partner img{display:block}
+.cover .partner{height:5.2mm;display:block;margin-top:3.2mm}

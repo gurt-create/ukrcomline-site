@@ -15,10 +15,10 @@ LOGOS={'tyco':('8mm','FIST-GPS2_ MWTM QDF-E QDF-install-manual T2C-Install Tel-S
  'te':('7mm','BUDI UCP MPO-LC_duplex MPO-cable-branch MPO-cable-connect MPO-casette'),
  'adc-krone':('10mm','RealFlex')}
 def partner(path,up):
+    """CommScope logo (file from Valeriy) on documents for CommScope products, i.e. those whose originals carried Tyco/TE/ADC KRONE logos."""
     name=os.path.splitext(os.path.basename(path))[0]
-    for logo,(h,docs) in LOGOS.items():
-        if name in docs.split():
-            return f'<div class="partner"><img src="{up}brand/{logo}.png" alt="" style="height:{h}"></div>'
+    if any(name in docs.split() for _,docs in LOGOS.values()):
+        return f'<img class="partner" src="{up}brand/commscope-white.png" alt="CommScope">'
     return ''
 def doc(path,title,foot,kicker,h1,sub,body,brands=None,contacts=True):
     depth=path.count('/')  # relative to tools/docs-ua

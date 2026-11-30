@@ -10,8 +10,8 @@ def mfr(brands):
             'Технічні характеристики можуть змінюватися без попереднього повідомлення; актуальні дані уточнюйте у відділі продажу.</div>')
 HERE=os.path.dirname(os.path.abspath(__file__))
 # Manufacturer logo shown on the original document, cropped from it (Valeriy: logo only where the original had one).
-LOGOS={'tyco':('8mm','FIST-GPS2_ MWTM QDF-E QDF-install-manual T2C-Install Tel-Splice VX VX-MD XAGA500 tools-AMP-STACK FOSC-400'),
- 'tyco-electronics':('5mm','BUDI2 FIST-GPS2 IFDB-M OCM5 SURE XAGA-1000 MPO-PlugGo'),
+LOGOS={'tyco':('8mm','FIST-GPS2_ MWTM QDF-E QDF-install-manual T2C-Install Tel-Splice VX VX-MD XAGA500 tools-AMP-STACK FOSC-400 MPO-MANUAL AMP-NETCONNECT-FOR-DATACENTERS'),
+ 'tyco-electronics':('5mm','BUDI2 FIST-GPS2 IFDB-M OCM5 SURE XAGA-1000 MPO-PlugGo MPO-CABLE-DATACENTERS AMP-Hi-D'),
  'te':('7mm','BUDI UCP MPO-LC_duplex MPO-cable-branch MPO-cable-connect MPO-casette'),
  'adc-krone':('10mm','RealFlex')}
 def partner(path,up):

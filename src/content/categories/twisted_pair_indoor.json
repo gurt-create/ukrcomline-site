@@ -1,0 +1,9 @@
+{
+  "name": "Кабель вита пара для внутрішнього прокладання",
+  "slug": "twisted_pair_indoor",
+  "parent": "twisted_pair_cable",
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "order": 6
+}

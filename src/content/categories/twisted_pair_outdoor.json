@@ -1,0 +1,9 @@
+{
+  "name": "Кабель вита пара для зовнішнього прокладання",
+  "slug": "twisted_pair_outdoor",
+  "parent": "twisted_pair_cable",
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "order": 7
+}

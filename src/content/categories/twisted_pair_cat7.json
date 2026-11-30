@@ -1,0 +1,9 @@
+{
+  "name": "Кабель вита пара категорії 7 / 7A",
+  "slug": "twisted_pair_cat7",
+  "parent": "twisted_pair_cable",
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "order": 5
+}

@@ -10,9 +10,9 @@ export function getStaticPaths() {
   return categories.map((c) => ({ params: { slug: c.slug }, props: { cat: c } }));
 }
 const { cat } = Astro.props as { cat: Category };
-const kids = childrenOf(cat.slug);
-const items = productsIn(cat.slug);
-const path = trail(cat.slug);
+const kids = childrenOf(cat.id);
+const items = productsIn(cat.id);
+const path = trail(cat.id);
 const crumbs = [{ href: '/catalog/', label: 'Каталог' }, ...path.slice(0, -1).map((c) => ({ href: catUrl(c), label: c.name })), { label: cat.name }];
 const desc = cat.description ? excerpt(cat.description, 155) : `${cat.name}: ${items.length} позицій у каталозі Укрком Лайн. Запит комерційної пропозиції, постачання по Україні.`;
 ---

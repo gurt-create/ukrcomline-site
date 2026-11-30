@@ -33,7 +33,7 @@ collections:
     fields:
       - { name: name, label: Назва, widget: string }
       - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /product/<адреса>/. Не змінюйте в існуючих товарах.' }
-      - { name: categories, label: Категорії, widget: relation, collection: categories, value_field: slug, search_fields: [name], display_fields: [name], multiple: true }
+      - { name: categories, label: Категорії, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: [name], multiple: true }
       - { name: images, label: Фото, widget: list, field: { name: image, label: Фото, widget: image }, hint: 'Перше фото є головним.' }
       - { name: short, label: Короткий опис, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
       - { name: description, label: Повний опис, widget: markdown, required: false }
@@ -70,8 +70,8 @@ collections:
       - { name: parent, label: 'Батьківська категорія', field: parent }
     fields:
       - { name: name, label: Назва, widget: string }
-      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Не змінюйте в існуючих категоріях.' }
-      - { name: parent, label: 'Батьківська категорія (порожньо для головної)', widget: relation, collection: categories, value_field: slug, search_fields: [name], display_fields: [name], required: false }
+      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Якщо змінити, підкатегорії й товари залишаться на місці, а стара адреса перенаправлятиме на нову.' }
+      - { name: parent, label: 'Батьківська категорія (порожньо для головної)', widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false }
       - { name: image, label: 'Фото (на картці в каталозі)', widget: image, required: false }
       - { name: cardText, label: 'Текст на картці в каталозі', hint: 'Коротко, 1–2 речення. Якщо порожньо, на картці показуються назви підкатегорій.', widget: text, required: false }
       - { name: description, label: 'Опис (на сторінці категорії)', widget: markdown, required: false }

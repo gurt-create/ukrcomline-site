@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { categories, trail } from '../lib/catalog';
+import { categories, products, trail } from '../lib/catalog';
 import { documents, docPdfUrl } from '../lib/content';
 
 // Old WordPress URLs -> new pages (301), so search rankings and bookmarks keep working.
@@ -15,7 +15,10 @@ export const GET: APIRoute = () => {
     '/cart/ /catalog/ 301',
     '/checkout/ /catalog/ 301',
     '/my-account/ / 301',
-    ...[...categories].sort((a, b) => trail(b.slug).length - trail(a.slug).length).map((c) => `/product-category/${trail(c.slug).map((t) => encodeURI(t.slug)).join('/')}/* /catalog/${encodeURI(c.slug)}/ 301`),
+    ...[...categories].sort((a, b) => trail(b.id).length - trail(a.id).length).map((c) => `/product-category/${trail(c.id).map((t) => encodeURI(t.id)).join('/')}/* /catalog/${encodeURI(c.slug)}/ 301`),
+    // A page address changed in the admin: the original address (= file name) keeps working.
+    ...categories.filter((c) => c.id !== c.slug).map((c) => `/catalog/${encodeURI(c.id)}/ /catalog/${encodeURI(c.slug)}/ 301`),
+    ...products.filter((p) => p.id !== p.slug).map((p) => `/product/${encodeURI(p.id)}/ /product/${encodeURI(p.slug)}/ 301`),
     '/product-category/* /catalog/ 301',
     '/wp-content/uploads/* /media/:splat 301',
     // Direct PDF download link for each document (for QR codes); 302 so a replaced file is picked up at once.

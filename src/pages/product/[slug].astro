@@ -12,9 +12,9 @@ export function getStaticPaths() {
 }
 const { p } = Astro.props as { p: Product };
 const leaf = (p.categories || []).map((s) => bySlug.get(s)).find(Boolean);
-const path = leaf ? trail(leaf.slug) : [];
+const path = leaf ? trail(leaf.id) : [];
 const crumbs = [{ href: '/catalog/', label: 'Каталог' }, ...path.map((c) => ({ href: catUrl(c), label: c.name })), { label: p.name }];
-const related = path[0] ? productsIn(path[0].slug).filter((x) => x.slug !== p.slug).slice(0, 4) : [];
+const related = path[0] ? productsIn(path[0].id).filter((x) => x.slug !== p.slug).slice(0, 4) : [];
 const desc = excerpt(p.short || p.description, 155) || `${p.name}. Запит ціни в Укрком Лайн.`;
 const ld = {
   '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: excerpt(p.description, 500),

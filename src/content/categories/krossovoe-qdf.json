@@ -1,11 +1,13 @@
 {
   "name": "QDF Кросове обладнання з циліндричним контактом",
   "slug": "krossovoe-qdf",
-  "parent": "krone",
+  "main": false,
   "image": "/media/2021/10/4-4.png",
+  "cardText": "",
   "description": "",
-  "order": 20,
+  "subcategories": [],
   "products": [
     "система-коммутации-qdf"
-  ]
+  ],
+  "order": 20
 }

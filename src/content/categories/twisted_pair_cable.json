@@ -1,10 +1,19 @@
 {
   "name": "Кабель мережевий \"вита пара\"",
   "slug": "twisted_pair_cable",
-  "parent": "",
+  "main": true,
   "image": "/media/uploads/vyta-para.jpg",
   "cardText": "Витая пара «Одескабель» (линейка OK-Net) — витая пара для построения локальных сетей и систем видеонаблюдения.",
   "description": "",
-  "order": 6,
-  "products": []
+  "subcategories": [
+    "twisted_pair_cat5",
+    "twisted_pair_cat5e",
+    "twisted_pair_cat6",
+    "twisted_pair_cat6a",
+    "twisted_pair_cat7",
+    "twisted_pair_indoor",
+    "twisted_pair_outdoor"
+  ],
+  "products": [],
+  "order": 6
 }

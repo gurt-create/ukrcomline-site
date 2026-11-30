@@ -1,10 +1,15 @@
 {
   "name": "Оптичні муфти та бокси",
   "slug": "opticheskie-mufty",
-  "parent": "",
+  "main": true,
   "image": "/media/2022/10/FOSC_BUDI-270x270-1.jpg",
   "cardText": "Пасивні оптичні компоненти для захисту місць зварювання оптичного волокна, розгалуження магістралей та підключення абонентів у мережах PON/FTTH.",
   "description": "",
-  "order": 1,
-  "products": []
+  "subcategories": [
+    "fist-opticheskie-mufty",
+    "fosc-opticheskie-mufty",
+    "sure-opticheskie-mufty"
+  ],
+  "products": [],
+  "order": 1
 }

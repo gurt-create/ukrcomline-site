@@ -1,11 +1,13 @@
 {
   "name": "Механічні муфти",
   "slug": "opticheskoe-dlya-provod-setej-mufty-meh",
-  "parent": "xaga",
+  "main": false,
   "image": "/media/2021/10/3-3.png",
+  "cardText": "",
   "description": "",
-  "order": 24,
+  "subcategories": [],
   "products": [
     "t2c"
-  ]
+  ],
+  "order": 24
 }

@@ -1,11 +1,13 @@
 {
   "name": "Система MPO/MPOptimate",
   "slug": "cable-dpc-mpo",
-  "parent": "cable-dpc",
+  "main": false,
   "image": "/media/2021/10/2-1.jpg",
+  "cardText": "",
   "description": "",
-  "order": 41,
+  "subcategories": [],
   "products": [
     "mpo-mpoptimate"
-  ]
+  ],
+  "order": 41
 }

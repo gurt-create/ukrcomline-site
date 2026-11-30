@@ -1,11 +1,13 @@
 {
   "name": "Монтажний комплекс – High Fiber Count",
   "slug": "cable-dpc-fiber",
-  "parent": "cable-dpc",
+  "main": false,
   "image": "/media/2021/10/6.png",
+  "cardText": "",
   "description": "",
-  "order": 38,
+  "subcategories": [],
   "products": [
     "q-frame"
-  ]
+  ],
+  "order": 38
 }

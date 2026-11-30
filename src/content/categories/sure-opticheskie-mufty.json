@@ -1,11 +1,13 @@
 {
   "name": "SURE – Оптичні муфти",
   "slug": "sure-opticheskie-mufty",
-  "parent": "opticheskie-mufty-commscope",
+  "main": false,
   "image": "/media/2021/10/3.jpg",
+  "cardText": "",
   "description": "",
-  "order": 34,
+  "subcategories": [],
   "products": [
     "sure"
-  ]
+  ],
+  "order": 34
 }

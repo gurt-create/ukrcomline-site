@@ -1,11 +1,11 @@
 {
   "name": "Оптичний кабель ОКТ-Д підвісний, HOMEGUIDE",
   "slug": "optical_cable_okt_d",
-  "parent": "opticheskij-kabel-i-opticheskie-komponenty",
+  "main": false,
   "image": "/media/2021/10/2-2.png",
   "cardText": "",
   "description": "",
-  "order": 11,
+  "subcategories": [],
   "products": [
     "homeguide-01f",
     "homeguide-02f",
@@ -37,5 +37,6 @@
     "okt-d-2-7-p-4e1-0-36f3-5-0-22n18-4",
     "okt-d-2-7-p-8e1-0-36f3-5-0-22n18-8",
     "okt-d-2-7-p-12e1-0-36f3-5-0-22n18-12"
-  ]
+  ],
+  "order": 11
 }

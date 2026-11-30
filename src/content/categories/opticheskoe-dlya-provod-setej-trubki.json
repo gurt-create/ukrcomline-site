@@ -1,11 +1,13 @@
 {
   "name": "Термоусаджувальні трубки",
   "slug": "opticheskoe-dlya-provod-setej-trubki",
-  "parent": "xaga",
+  "main": false,
   "image": "/media/2021/10/5-1.png",
+  "cardText": "",
   "description": "",
-  "order": 25,
+  "subcategories": [],
   "products": [
     "mwtm"
-  ]
+  ],
+  "order": 25
 }

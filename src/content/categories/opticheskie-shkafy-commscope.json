@@ -1,12 +1,14 @@
 {
   "name": "FACT, FIST – Оптичні шафи CommScope",
   "slug": "opticheskie-shkafy-commscope",
-  "parent": "fist_fact_fgs_commscope",
+  "main": false,
   "image": "/media/2021/10/2.jpg",
+  "cardText": "",
   "description": "",
-  "order": 17,
+  "subcategories": [],
   "products": [
     "fact",
     "fist-gr3"
-  ]
+  ],
+  "order": 17
 }

@@ -1,11 +1,13 @@
 {
   "name": "Оптичні спліттери",
   "slug": "opticheskoe-dlya-setej-ftth-splitter",
-  "parent": "fist_fact_fgs_commscope",
+  "main": false,
   "image": "/media/2021/10/4.png",
+  "cardText": "",
   "description": "",
-  "order": 13,
+  "subcategories": [],
   "products": [
     "ocm5"
-  ]
+  ],
+  "order": 13
 }

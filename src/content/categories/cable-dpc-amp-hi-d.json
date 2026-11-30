@@ -1,11 +1,13 @@
 {
   "name": "Система AMP Hi-D",
   "slug": "cable-dpc-amp-hi-d",
-  "parent": "cable-dpc",
+  "main": false,
   "image": "/media/2021/10/5.jpg",
+  "cardText": "",
   "description": "",
-  "order": 39,
+  "subcategories": [],
   "products": [
     "amp-hi-d"
-  ]
+  ],
+  "order": 39
 }

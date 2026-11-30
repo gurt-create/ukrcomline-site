@@ -1,11 +1,13 @@
 {
   "name": "Система коробів FGS",
   "slug": "123",
-  "parent": "fist_fact_fgs_commscope",
+  "main": false,
   "image": "/media/2022/10/FGS-540-×-540.jpg",
+  "cardText": "",
   "description": "",
-  "order": 14,
+  "subcategories": [],
   "products": [
     "https-ukrcomline-com-ua-product-category-fist_fact_fgs_commscope"
-  ]
+  ],
+  "order": 14
 }

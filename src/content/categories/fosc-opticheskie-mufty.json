@@ -1,11 +1,13 @@
 {
   "name": "FOSC – Оптичні муфти",
   "slug": "fosc-opticheskie-mufty",
-  "parent": "opticheskie-mufty-commscope",
+  "main": false,
   "image": "/media/2021/10/1.png",
+  "cardText": "",
   "description": "",
-  "order": 33,
+  "subcategories": [],
   "products": [
     "fosc-400"
-  ]
+  ],
+  "order": 33
 }

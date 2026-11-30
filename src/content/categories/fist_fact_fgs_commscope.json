@@ -1,11 +1,22 @@
 {
   "name": "FIST, FACT, FGS CommScope",
   "slug": "fist_fact_fgs_commscope",
-  "parent": "",
+  "main": true,
   "image": "/media/2022/09/FIST_FACT_FGS-270х270.jpg",
+  "cardText": "",
   "description": "",
-  "order": 4,
+  "subcategories": [
+    "opticheskoe-dlya-setej-ftth-cabel",
+    "opticheskoe-dlya-setej-ftth-box",
+    "opticheskoe-dlya-setej-ftth-mufty",
+    "opticheskoe-dlya-setej-ftth-splitter",
+    "123",
+    "opticheskoe-dlya-setej-ftth-shkaf",
+    "system_fist",
+    "opticheskie-shkafy-commscope"
+  ],
   "products": [
     "https-ukrcomline-com-ua-product-category-fist_fact_fgs_commscope"
-  ]
+  ],
+  "order": 4
 }

@@ -1,11 +1,13 @@
 {
   "name": "Інструмент та приладдя",
   "slug": "opticheskoe-dlya-provod-setej-instrument",
-  "parent": "xaga",
+  "main": false,
   "image": "/media/2021/10/6-1.png",
+  "cardText": "",
   "description": "",
-  "order": 23,
+  "subcategories": [],
   "products": [
     "инструмент-для-amp-stack"
-  ]
+  ],
+  "order": 23
 }

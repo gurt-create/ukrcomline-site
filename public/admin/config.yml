@@ -50,7 +50,7 @@ collections:
   - name: categories
     label: 'Каталог: категорії'
     label_singular: Категорію
-    description: 'Спочатку показано головні категорії ★ (картки каталогу). Щоб змінити порядок: кнопка «Reorder» угорі праворуч, стрілки ↑ ↓ або перетягування, потім «Done». Підкатегорії: Filter.'
+    description: 'Спочатку показано головні категорії ★ (картки каталогу), їх порядок: кнопка «Reorder». Підкатегорії й товари кожного розділу редагуються всередині категорії. Усі підкатегорії: Filter.'
     folder: src/content/categories
     format: json
     extension: json
@@ -58,23 +58,29 @@ collections:
     delete: true
     identifier_field: name
     slug: '{{fields.slug}}'
-    summary: "{{parent | ternary('', '★ ')}}{{name}}"
+    summary: "{{main | ternary('★ ', '')}}{{name}}"
     sortable_fields: [name]
     view_filters:
       default: main
       filters:
-        - { name: main, label: 'Головні категорії (картки каталогу)', field: parent, pattern: '^$' }
-        - { name: sub, label: 'Підкатегорії', field: parent, pattern: '.+' }
-    reorder: { key: order, group: parent }
+        - { name: main, label: 'Головні категорії (картки каталогу)', field: main, pattern: true }
+        - { name: sub, label: 'Підкатегорії', field: main, pattern: false }
+    reorder: { key: order, group: main }
     view_groups:
-      - { name: parent, label: 'Батьківська категорія', field: parent }
+      - { name: main, label: 'Головна / підкатегорія', field: main }
     fields:
       - { name: name, label: Назва, widget: string }
       - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Якщо змінити, підкатегорії й товари залишаться на місці, а стара адреса перенаправлятиме на нову.' }
-      - { name: parent, label: 'Батьківська категорія (порожньо для головної)', widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false }
+      - { name: main, label: 'Головна категорія (картка на сторінці «Каталог»)', widget: boolean, default: false, required: false }
       - { name: image, label: 'Фото (на картці в каталозі)', widget: image, required: false }
       - { name: cardText, label: 'Текст на картці в каталозі', hint: 'Коротко, 1–2 речення. Якщо порожньо, на картці показуються назви підкатегорій.', widget: text, required: false }
       - { name: description, label: 'Опис (на сторінці категорії)', widget: markdown, required: false }
+      - name: subcategories
+        label: 'Підкатегорії'
+        hint: 'Додати: кнопка «Додати» внизу списку (можна вибрати наявну або створити нову). Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати: кнопка «Редагувати» під назвою.'
+        widget: list
+        required: false
+        field: { name: category, label: Підкатегорія, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: [name] }
       - name: products
         label: 'Товари в категорії'
         hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати товар: кнопка «Редагувати» під назвою.'

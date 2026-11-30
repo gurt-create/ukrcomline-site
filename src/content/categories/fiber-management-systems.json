@@ -1,11 +1,13 @@
 {
   "name": "FiberGuide® Fiber Management Systems, Commscope",
   "slug": "fiber-management-systems",
-  "parent": "cable-dpc",
+  "main": false,
   "image": "/media/2021/10/1-1.jpg",
+  "cardText": "",
   "description": "",
-  "order": 44,
+  "subcategories": [],
   "products": [
     "fiberguide-fiber-management-systems-commscope"
-  ]
+  ],
+  "order": 44
 }

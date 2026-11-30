@@ -1,11 +1,11 @@
 {
   "name": "Кабель вита пара категорії 5E",
   "slug": "twisted_pair_cat5e",
-  "parent": "twisted_pair_cable",
+  "main": false,
   "image": "/media/uploads/vyta-para.jpg",
   "cardText": "",
   "description": "",
-  "order": 2,
+  "subcategories": [],
   "products": [
     "kpv-vp-100-4x2x0-49-u-utp-cat-5e",
     "kpv-vp-350-4x2x0-51-u-utp-cat-5e",
@@ -25,5 +25,6 @@
     "kppet-vp-100-4x2x0-51-f-utp-cat-5e",
     "kppblshp-vp-100-4x2x0-51-u-utp-cat-5e",
     "kppt-vp-100-4x2x0-51-u-utp-cat-5e"
-  ]
+  ],
+  "order": 2
 }

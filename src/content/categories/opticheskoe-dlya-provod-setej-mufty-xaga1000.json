@@ -1,11 +1,13 @@
 {
   "name": "XAGA 1000 Термоусаджувані муфти під тиском",
   "slug": "opticheskoe-dlya-provod-setej-mufty-xaga1000",
-  "parent": "xaga",
+  "main": false,
   "image": "/media/2021/10/2-3.png",
+  "cardText": "",
   "description": "",
-  "order": 26,
+  "subcategories": [],
   "products": [
     "xaga-1000"
-  ]
+  ],
+  "order": 26
 }

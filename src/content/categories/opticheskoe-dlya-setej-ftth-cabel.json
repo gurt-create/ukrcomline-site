@@ -1,11 +1,13 @@
 {
   "name": "Оптичний кабель для FTTH",
   "slug": "opticheskoe-dlya-setej-ftth-cabel",
-  "parent": "fist_fact_fgs_commscope",
+  "main": false,
   "image": "/media/2021/10/5.png",
+  "cardText": "",
   "description": "",
-  "order": 10,
+  "subcategories": [],
   "products": [
     "pico-и-rico-breakout"
-  ]
+  ],
+  "order": 10
 }

@@ -1,11 +1,13 @@
 {
   "name": "KRONE Технологія LSA-PLUS",
   "slug": "krossovoe-lsa-plus",
-  "parent": "krone",
+  "main": false,
   "image": "/media/2021/10/1-3.png",
+  "cardText": "",
   "description": "",
-  "order": 19,
+  "subcategories": [],
   "products": [
     "система-lsa-plus"
-  ]
+  ],
+  "order": 19
 }

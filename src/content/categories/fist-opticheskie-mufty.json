@@ -1,11 +1,13 @@
 {
   "name": "FIST – Оптичні муфти",
   "slug": "fist-opticheskie-mufty",
-  "parent": "opticheskie-mufty-commscope",
+  "main": false,
   "image": "/media/2021/10/2.png",
+  "cardText": "",
   "description": "",
-  "order": 32,
+  "subcategories": [],
   "products": [
     "fist-gco2"
-  ]
+  ],
+  "order": 32
 }

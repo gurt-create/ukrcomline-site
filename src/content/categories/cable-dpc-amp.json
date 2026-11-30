@@ -1,11 +1,13 @@
 {
   "name": "Система AMP Σ-Link",
   "slug": "cable-dpc-amp",
-  "parent": "cable-dpc",
+  "main": false,
   "image": "/media/2021/10/4-1.jpg",
+  "cardText": "",
   "description": "",
-  "order": 40,
+  "subcategories": [],
   "products": [
     "amp-σ-link"
-  ]
+  ],
+  "order": 40
 }

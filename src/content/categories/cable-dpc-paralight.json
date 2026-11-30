@@ -1,11 +1,13 @@
 {
   "name": "Сполучні кабелі Paralight для InfiniBand",
   "slug": "cable-dpc-paralight",
-  "parent": "cable-dpc",
+  "main": false,
   "image": "/media/2021/10/8.jpg",
+  "cardText": "",
   "description": "",
-  "order": 43,
+  "subcategories": [],
   "products": [
     "paralight"
-  ]
+  ],
+  "order": 43
 }

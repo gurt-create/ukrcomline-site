@@ -1,11 +1,11 @@
 {
   "name": "Кабель вита пара для зовнішнього прокладання",
   "slug": "twisted_pair_outdoor",
-  "parent": "twisted_pair_cable",
+  "main": false,
   "image": "/media/uploads/vyta-para.jpg",
   "cardText": "",
   "description": "",
-  "order": 7,
+  "subcategories": [],
   "products": [
     "kpp-vp-100-2x2x0-50-u-utp-cat-5",
     "kpp-vp-100-4x2x0-49-u-utp-cat-5e-sl",
@@ -28,5 +28,6 @@
     "kpppe-vpe-500-4x2x0-56-f-ftp-cat-6a",
     "kpppo-vpe-600-4x2x0-56-s-ftp-cat-7",
     "kpppo-vpe-1000-4x2x0-58-s-ftp-cat-7a"
-  ]
+  ],
+  "order": 7
 }

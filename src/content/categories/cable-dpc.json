@@ -1,9 +1,20 @@
 {
   "name": "Рішення для Дата Центрів, ЦОД",
   "slug": "cable-dpc",
-  "parent": "",
+  "main": true,
   "image": "/media/2021/10/1-1.jpg",
+  "cardText": "",
   "description": "",
-  "order": 9,
-  "products": []
+  "subcategories": [
+    "cable-dpc-fiber",
+    "cable-dpc-amp-hi-d",
+    "cable-dpc-amp",
+    "cable-dpc-mpo",
+    "cable-dpc-mr121",
+    "cable-dpc-paralight",
+    "fiber-management-systems",
+    "cable-dpc-mixed-media-platform"
+  ],
+  "products": [],
+  "order": 9
 }

@@ -1,11 +1,13 @@
 {
   "name": "Оптичні муфти для FTTH",
   "slug": "opticheskoe-dlya-setej-ftth-mufty",
-  "parent": "fist_fact_fgs_commscope",
+  "main": false,
   "image": "/media/2021/10/2-1.png",
+  "cardText": "",
   "description": "",
-  "order": 12,
+  "subcategories": [],
   "products": [
     "ofdc-b8"
-  ]
+  ],
+  "order": 12
 }

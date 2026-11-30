@@ -1,11 +1,13 @@
 {
   "name": "VX Система абонентського підключення",
   "slug": "krossovoe-subscriber-connect-system-vx",
-  "parent": "krone",
+  "main": false,
   "image": "/media/2021/10/3-4.png",
+  "cardText": "",
   "description": "",
-  "order": 21,
+  "subcategories": [],
   "products": [
     "vx-md"
-  ]
+  ],
+  "order": 21
 }

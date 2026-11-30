@@ -1,12 +1,14 @@
 {
   "name": "Система FIST",
   "slug": "system_fist",
-  "parent": "fist_fact_fgs_commscope",
+  "main": false,
   "image": "/media/2022/10/FIST_3-540-×-540.jpg",
+  "cardText": "",
   "description": "",
-  "order": 16,
+  "subcategories": [],
   "products": [
     "fist-gps3",
     "fist-cab3"
-  ]
+  ],
+  "order": 16
 }

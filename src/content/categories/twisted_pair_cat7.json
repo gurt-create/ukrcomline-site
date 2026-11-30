@@ -1,11 +1,11 @@
 {
   "name": "Кабель вита пара категорії 7 / 7A",
   "slug": "twisted_pair_cat7",
-  "parent": "twisted_pair_cable",
+  "main": false,
   "image": "/media/uploads/vyta-para.jpg",
   "cardText": "",
   "description": "",
-  "order": 5,
+  "subcategories": [],
   "products": [
     "kppve-vpe-600-4x2x0-56-f-ftp-cat-7",
     "kppvo-vpe-600-4x2x0-56-s-ftp-cat-7",
@@ -13,5 +13,6 @@
     "kppvonh-hfo-vpe-600-4x2x0-56-s-ftp-cat-7-lsoh",
     "kpppo-vpe-600-4x2x0-56-s-ftp-cat-7",
     "kpppo-vpe-1000-4x2x0-58-s-ftp-cat-7a"
-  ]
+  ],
+  "order": 5
 }

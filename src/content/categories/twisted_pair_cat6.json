@@ -1,11 +1,11 @@
 {
   "name": "Кабель вита пара категорії 6",
   "slug": "twisted_pair_cat6",
-  "parent": "twisted_pair_cable",
+  "main": false,
   "image": "/media/uploads/vyta-para.jpg",
   "cardText": "",
   "description": "",
-  "order": 3,
+  "subcategories": [],
   "products": [
     "kpv-vp-250-4x2x0-54-u-utp-cat-6",
     "kpv-vp-250-4x2x0-57-u-utp-cat-6",
@@ -19,5 +19,6 @@
     "kpp-vp-250-4x2x0-57-u-utp-cat-6",
     "kppe-vp-250-4x2x0-54-f-utp-cat-6",
     "kppe-vp-250-4x2x0-57-f-utp-cat-6"
-  ]
+  ],
+  "order": 3
 }

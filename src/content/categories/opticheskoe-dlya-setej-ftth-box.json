@@ -1,11 +1,13 @@
 {
   "name": "Оптичні бокси для FTTH",
   "slug": "opticheskoe-dlya-setej-ftth-box",
-  "parent": "fist_fact_fgs_commscope",
+  "main": false,
   "image": "/media/2021/10/3-1.png",
+  "cardText": "",
   "description": "",
-  "order": 11,
+  "subcategories": [],
   "products": [
     "ifdb-m"
-  ]
+  ],
+  "order": 11
 }

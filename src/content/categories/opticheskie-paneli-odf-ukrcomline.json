@@ -1,11 +1,13 @@
 {
   "name": "ODF Line, CB – Оптичні панелі та бокси Укрком Лайн",
   "slug": "opticheskie-paneli-odf-ukrcomline",
-  "parent": "opticheskie-paneli-box-shkaf",
+  "main": false,
   "image": "/media/2021/10/e74375d9c889f35e8ff56c082af6b862.jpg",
+  "cardText": "",
   "description": "",
-  "order": 37,
+  "subcategories": [],
   "products": [
     "odf-line-1u-2"
-  ]
+  ],
+  "order": 37
 }

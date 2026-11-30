@@ -1,11 +1,13 @@
 {
   "name": "Система FACT",
   "slug": "opticheskoe-dlya-setej-ftth-shkaf",
-  "parent": "fist_fact_fgs_commscope",
+  "main": false,
   "image": "/media/2022/10/FACT-540-×-540.jpg",
+  "cardText": "",
   "description": "",
-  "order": 15,
+  "subcategories": [],
   "products": [
     "fist-cab2"
-  ]
+  ],
+  "order": 15
 }

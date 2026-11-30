@@ -1,11 +1,11 @@
 {
   "name": "Оптичний кабель підвісний",
   "slug": "optical_cable_aerial",
-  "parent": "opticheskij-kabel-i-opticheskie-komponenty",
+  "main": false,
   "image": "/media/2021/10/2-2.png",
   "cardText": "",
   "description": "",
-  "order": 30,
+  "subcategories": [],
   "products": [
     "homeguide-01f",
     "homeguide-02f",
@@ -49,5 +49,6 @@
     "okt8-m-4-0-p-4e1-0-36f3-5-0-22n18-4",
     "okt8-m-4-0-p-8e1-0-40f3-5-0-30n19-8",
     "okt8-m-4-0-p-12e1-0-40f3-5-0-30n19-12"
-  ]
+  ],
+  "order": 30
 }

@@ -1,10 +1,22 @@
 {
   "name": "Оптичний кабель виробництва \"Одескабель\"",
   "slug": "opticheskij-kabel",
-  "parent": "",
+  "main": true,
   "image": "/media/2021/10/2-2.png",
   "cardText": "Повна лінійка волоконно-оптичних кабелів (ВОК) — від абонентських патчкордів для квартир до броньованих магістралей для прокладання в ґрунті чи каналізації з використанням одномодових (G.652.D, G.657.A1) або багатомодових волокон",
   "description": "",
-  "order": 5,
-  "products": []
+  "subcategories": [
+    "optical_cable_oklbg",
+    "optical_cable_okt_d",
+    "optical_cable_okt8",
+    "optical_cable_oktbg",
+    "optical_cable_fibers_1_4",
+    "optical_cable_fibers_8_12",
+    "optical_cable_fibers_16_36",
+    "optical_cable_aerial",
+    "optical_cable_ground",
+    "optical_cable_duct"
+  ],
+  "products": [],
+  "order": 5
 }

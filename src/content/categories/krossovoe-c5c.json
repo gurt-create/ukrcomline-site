@@ -1,11 +1,13 @@
 {
   "name": "С5С Кросове обладнання підвищеної ємності",
   "slug": "krossovoe-c5c",
-  "parent": "krone",
+  "main": false,
   "image": "/media/2021/10/2-4.png",
+  "cardText": "",
   "description": "",
-  "order": 18,
+  "subcategories": [],
   "products": [
     "система-коммутации-c5c"
-  ]
+  ],
+  "order": 18
 }

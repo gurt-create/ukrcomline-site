@@ -19,7 +19,7 @@ public_folder: /media/uploads
 
 collections:
   - name: products
-    label: Товари
+    label: 'Каталог: товари'
     label_singular: Товар
     folder: src/content/products
     format: json
@@ -48,8 +48,9 @@ collections:
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 
   - name: categories
-    label: Категорії
+    label: 'Каталог: категорії'
     label_singular: Категорію
+    description: 'Назви, фото, описи і вкладеність категорій. Послідовність змінюється в розділі «Каталог: порядок категорій».'
     folder: src/content/categories
     format: json
     extension: json
@@ -58,13 +59,27 @@ collections:
     identifier_field: name
     slug: '{{fields.slug}}'
     summary: '{{name}}'
+    sortable_fields: [name]
     fields:
       - { name: name, label: Назва, widget: string }
       - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Не змінюйте в існуючих категоріях.' }
       - { name: parent, label: 'Батьківська категорія (порожньо для головної)', widget: relation, collection: categories, value_field: slug, search_fields: [name], display_fields: [name], required: false }
       - { name: image, label: Фото, widget: image, required: false }
       - { name: description, label: Опис, widget: markdown, required: false }
-      - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
+      - { name: order, widget: hidden, default: 0 }
+
+  - name: catalog_order
+    label: 'Каталог: порядок категорій'
+    files:
+      - name: order
+        label: Порядок категорій
+        file: src/data/catalog-order.json
+        fields:
+          - name: categories
+            label: 'Категорії (перетягніть, щоб змінити порядок)'
+            hint: 'Порядок діє серед категорій одного рівня: головні між собою, підкатегорії всередині своєї категорії. Нові категорії, яких тут немає, стають у кінець.'
+            widget: list
+            field: { name: category, label: Категорія, widget: relation, collection: categories, value_field: slug, search_fields: [name], display_fields: [name] }
 
   - name: documents
     label: Документація (PDF)

@@ -126,3 +126,6 @@ figure img{display:block;width:100%;height:auto}
 .strip span{flex:1;min-width:9mm;text-align:center;border:1.4px solid var(--dark);border-radius:1.2mm;padding:1.4mm 0;font:700 9.4pt Archivo,sans-serif}
 .strip span:first-child{background:var(--dark);color:#fff}
 .caption{font-size:8.6pt;color:var(--mute);margin-top:2mm}
+
+.cover .partner{background:#fff;border-radius:1.6mm;padding:2mm 3.2mm;display:flex;align-items:center}
+.cover .partner img{height:6.5mm;display:block}

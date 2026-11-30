@@ -8,12 +8,20 @@ CONTACTS='''<div class="contacts"><div><h3>ТОВ «Укрком Лайн»</h3>
 def mfr(brands):
     return (f'<div class="mfr">{brands}. Інформацію подано за матеріалами виробника. '
             'Технічні характеристики можуть змінюватися без попереднього повідомлення; актуальні дані уточнюйте у відділі продажу.</div>')
+HERE=os.path.dirname(os.path.abspath(__file__))
+def partner(kicker,brands,up):
+    """CommScope logo on the cover of every document about CommScope products, once brand/commscope.* is supplied."""
+    if 'CommScope' not in kicker+(brands or ''): return ''
+    for ext in ('svg','png'):
+        if os.path.exists(os.path.join(HERE,'brand','commscope.'+ext)):
+            return f'<div class="partner"><img src="{up}brand/commscope.{ext}" alt="CommScope"></div>'
+    return ''
 def doc(path,title,foot,kicker,h1,sub,body,brands=None,contacts=True):
     depth=path.count('/')  # relative to tools/docs-ua
     up='../'*(depth)
     html=f'''<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>{title}</title>
 <meta name="foot" content="{foot}"><link rel="stylesheet" href="{up}flow.css"></head><body>
-<div class="cover sm"><div class="top"><img class="logo" src="{up}../../public/logo-light.png" alt="Укрком Лайн"></div>
+<div class="cover sm"><div class="top"><img class="logo" src="{up}../../public/logo-light.png" alt="Укрком Лайн">{partner(kicker,brands,up)}</div>
 <div class="kicker">{kicker}</div><h1>{h1}</h1><div class="sub">{sub}</div></div>{FIBRE}
 {body}
 {mfr(brands) if brands else ''}

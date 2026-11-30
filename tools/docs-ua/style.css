@@ -120,7 +120,7 @@ figure img{display:block;width:100%;height:auto}
 .dt td.n b{display:inline-block;min-width:8mm;height:6mm;line-height:6mm;border-radius:1.2mm;background:var(--dark);color:#fff;font-size:8.4pt}
 .dt td.p{width:46mm;font-weight:700}
 .codes{margin:0;padding:0;list-style:none}
-.codes li{display:flex;gap:2.4mm;margin-bottom:.8mm}
+.codes li{display:flex;gap:2.4mm;margin-bottom:.8mm;align-items:baseline}
 .codes li code{font:700 8.8pt Archivo,Inter,sans-serif;color:var(--red);min-width:9mm;flex:none}
 .strip{display:flex;gap:1.2mm;margin-top:6mm;flex-wrap:wrap}
 .strip span{flex:1;min-width:9mm;text-align:center;border:1.4px solid var(--dark);border-radius:1.2mm;padding:1.4mm 0;font:700 9.4pt Archivo,sans-serif}

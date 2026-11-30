@@ -14,8 +14,8 @@ locale: uk
 site_url: https://ukrcomline.com.ua
 display_url: https://ukrcomline.com.ua
 logo_url: /favicon.svg
-media_folder: public/media/uploads
-public_folder: /media/uploads
+media_folder: public/media
+public_folder: /media
 
 collections:
   - name: products

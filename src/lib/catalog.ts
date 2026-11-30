@@ -1,6 +1,6 @@
 export { plain, excerpt } from './md';
 
-export type Category = { name: string; slug: string; parent: string; image: string; description: string; order: number };
+export type Category = { name: string; slug: string; parent: string; image: string; cardText?: string; description: string; order: number };
 export type Product = { name: string; slug: string; sku: string; categories: string[]; short: string; description: string; images: string[]; downloads: { title: string; file: string }[]; order: number };
 
 const load = <T,>(mods: Record<string, unknown>) => Object.values(mods).map((m) => (m as { default: T }).default);

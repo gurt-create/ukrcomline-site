@@ -64,8 +64,9 @@ collections:
       - { name: name, label: Назва, widget: string }
       - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Не змінюйте в існуючих категоріях.' }
       - { name: parent, label: 'Батьківська категорія (порожньо для головної)', widget: relation, collection: categories, value_field: slug, search_fields: [name], display_fields: [name], required: false }
-      - { name: image, label: Фото, widget: image, required: false }
-      - { name: description, label: Опис, widget: markdown, required: false }
+      - { name: image, label: 'Фото (на картці в каталозі)', widget: image, required: false }
+      - { name: cardText, label: 'Текст на картці в каталозі', hint: 'Коротко, 1–2 речення. Якщо порожньо, на картці показуються назви підкатегорій.', widget: text, required: false }
+      - { name: description, label: 'Опис (на сторінці категорії)', widget: markdown, required: false }
       - { name: order, widget: hidden, default: 0 }
 
   - name: catalog_order

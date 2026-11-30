@@ -101,3 +101,28 @@ figure img{display:block;width:100%;height:auto}
 .contacts .qr{background:#fff;padding:2.4mm;border-radius:2mm;width:31mm;text-align:center}
 .contacts .qr img{width:26mm;height:26mm;display:block;margin:0 auto}
 .contacts .qr span{display:block;color:var(--ink);font-size:6.8pt;line-height:1.25;margin-top:1.4mm}
+
+/* compact cover for one/two-page sheets */
+.cover.sm{padding:8mm 16mm 7mm}
+.cover.sm .logo{height:12mm}
+.cover.sm .kicker{margin-top:6mm}
+.cover.sm h1{font-size:24pt}
+.cover.sm .sub{font-size:10.5pt;margin-top:2mm;max-width:none}
+
+/* data tables */
+.dt{width:100%;border-collapse:collapse;font-size:9pt;margin-top:6mm}
+.dt th{background:var(--dark);color:#fff;text-align:left;font-weight:600;padding:2mm 2.6mm;font-size:8.4pt;vertical-align:bottom}
+.dt td{padding:1.8mm 2.6mm;border-bottom:1px solid var(--line);vertical-align:top}
+.dt td.v{font-weight:600;white-space:nowrap}
+.dt td.m{text-align:center;color:var(--mute);white-space:nowrap}
+.dt tr.g td{background:var(--plane);font-weight:700;border-top:2px solid var(--ink);padding-top:2.2mm}
+.dt td.n{width:12mm;text-align:center}
+.dt td.n b{display:inline-block;min-width:8mm;height:6mm;line-height:6mm;border-radius:1.2mm;background:var(--dark);color:#fff;font-size:8.4pt}
+.dt td.p{width:46mm;font-weight:700}
+.codes{margin:0;padding:0;list-style:none}
+.codes li{display:flex;gap:2.4mm;margin-bottom:.8mm}
+.codes li code{font:700 8.8pt Archivo,Inter,sans-serif;color:var(--red);min-width:9mm;flex:none}
+.strip{display:flex;gap:1.2mm;margin-top:6mm;flex-wrap:wrap}
+.strip span{flex:1;min-width:9mm;text-align:center;border:1.4px solid var(--dark);border-radius:1.2mm;padding:1.4mm 0;font:700 9.4pt Archivo,sans-serif}
+.strip span:first-child{background:var(--dark);color:#fff}
+.caption{font-size:8.6pt;color:var(--mute);margin-top:2mm}

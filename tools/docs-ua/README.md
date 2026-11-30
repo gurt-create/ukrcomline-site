@@ -9,3 +9,16 @@ NODE_PATH=$(npm root -g) node tools/docs-ua/render.cjs "$PWD/tools/docs-ua/odf-l
 
 Потрібен Playwright з Chromium. Шрифти: Archivo (латиниця, цифри) та Inter (кирилиця), статичні TTF у `fonts/`.
 Фото взято з оригінальних PDF. Готовий PDF кладеться на місце старого, тож адреси й QR-коди не змінюються.
+
+## Довгі документи (з автоматичним перенесенням сторінок)
+
+Документи з `build.py` у своїй папці будуються з `lib.py` і `flow.css`:
+
+```sh
+python3 tools/docs-ua/budi/build.py
+NODE_PATH=$(npm root -g) node tools/docs-ua/render-flow.cjs "$PWD/tools/docs-ua/budi/BUDI.html" public/media/dae-uploads/BUDI.pdf
+```
+
+Нижній колонтитул із номерами сторінок малює Chromium, тому шрифти з `fonts/` треба встановити в систему
+(`cp tools/docs-ua/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f`).
+Назва PDF-файлу збігається з оригіналом, тож посилання на сайті не змінюються.

@@ -195,3 +195,4 @@ dl.spec dd{margin:0;font-weight:500}
 .pdf-view{display:block;width:100%;height:min(85vh,1000px);border:1px solid var(--line);border-radius:8px;background:var(--plane)}
 .pdf-view p{padding:24px}
 .perm{margin-top:14px;word-break:break-all}
+.qf-err{color:#ffb4b4;margin:10px 0 0;font-size:15px}.qf-err a{color:#fff}

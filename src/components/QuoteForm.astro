@@ -3,6 +3,12 @@ import { site } from '../lib/site';
 import { topCategories } from '../lib/catalog';
 interface Props { product?: string; title?: string }
 const { product, title = 'Отримайте комерційну пропозицію' } = Astro.props;
+// With a Web3Forms key, inquiries go by e-mail through Web3Forms and work on any hosting.
+// Without one, Netlify Forms keeps them (Netlify only).
+const key = ((site as { formKey?: string }).formKey || '').trim();
+const formAttrs = key
+  ? { action: 'https://api.web3forms.com/submit', 'data-w3f': '' }
+  : { action: '/thanks/', 'data-netlify': 'true', 'netlify-honeypot': 'company_site' };
 ---
 <section class="band contact" id="quote">
   <div class="wrap">
@@ -16,9 +22,21 @@ const { product, title = 'Отримайте комерційну пропози
         <div><h3>{site.warehouse.label}</h3>{site.warehouse.postal}, м. {site.warehouse.city}, {site.warehouse.street}</div>
       </div>
     </div>
-    <form class="qf" name="quote" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_site">
-      <input type="hidden" name="form-name" value="quote" />
-      <p class="hp"><label>Не заповнюйте<input name="company_site" /></label></p>
+    <form class="qf" name="quote" method="POST" {...formAttrs}>
+      {key ? (
+        <>
+          <input type="hidden" name="access_key" value={key} />
+          <input type="hidden" name="subject" value={product ? `Запит ціни з сайту: ${product}` : 'Запит з сайту ukrcomline.com.ua'} />
+          <input type="hidden" name="from_name" value="Сайт Укрком Лайн" />
+          <input type="hidden" name="redirect" value={new URL('/thanks/', site.url).href} />
+          <p class="hp"><label>Не заповнюйте<input type="checkbox" name="botcheck" tabindex="-1" /></label></p>
+        </>
+      ) : (
+        <>
+          <input type="hidden" name="form-name" value="quote" />
+          <p class="hp"><label>Не заповнюйте<input name="company_site" /></label></p>
+        </>
+      )}
       <div class="row">
         <label>Ім'я<input name="name" id="q-name" autocomplete="name" required /></label>
         <label>Компанія<input name="company" id="q-company" autocomplete="organization" /></label>
@@ -32,6 +50,21 @@ const { product, title = 'Отримайте комерційну пропози
         : <label>Напрям<select name="category" id="q-category"><option>Не визначено</option>{topCategories.map((c) => <option>{c.name}</option>)}</select></label>}
       <label>Що потрібно<textarea name="message" id="q-message" placeholder="Наприклад: ODF Line 1U, 10 шт., 24 SC/APC"></textarea></label>
       <button class="btn red" type="submit">Надіслати запит</button>
+      <p class="qf-err" role="alert" hidden>Не вдалося надіслати запит. Спробуйте ще раз або зателефонуйте: <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.</p>
     </form>
   </div>
 </section>
+<script>
+  // Web3Forms: send in the background and go to /thanks/ on this same site (works on any domain).
+  document.querySelectorAll<HTMLFormElement>('form[data-w3f]').forEach((f) => f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!, err = f.querySelector<HTMLElement>('.qf-err')!;
+    btn.disabled = true; err.hidden = true;
+    try {
+      const r = await fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.success === false) throw new Error(j.message || r.status);
+      location.href = '/thanks/';
+    } catch { err.hidden = false; btn.disabled = false; }
+  }));
+</script>

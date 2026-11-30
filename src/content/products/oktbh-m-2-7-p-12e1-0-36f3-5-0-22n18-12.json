@@ -4,7 +4,9 @@
   "sku": "33483112",
   "categories": [
     "optical_cable_oktbg",
-    "optical_cable_fibers_8_12"
+    "optical_cable_fibers_8_12",
+    "optical_cable_ground",
+    "optical_cable_duct"
   ],
   "short": "Оптичний кабель, 12 волокон, допустиме розтягувальне зусилля 2,7 кН, поліетиленова оболонка.",
   "description": "",

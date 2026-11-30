@@ -4,7 +4,9 @@
   "sku": "8744014",
   "categories": [
     "optical_cable_oklbg",
-    "optical_cable_fibers_16_36"
+    "optical_cable_fibers_16_36",
+    "optical_cable_ground",
+    "optical_cable_duct"
   ],
   "short": "Оптичний кабель, 16 волокон, допустиме розтягувальне зусилля 2,7 кН, поліетиленова оболонка.",
   "description": "",

@@ -4,7 +4,9 @@
   "sku": "33441136",
   "categories": [
     "optical_cable_oktbg",
-    "optical_cable_fibers_16_36"
+    "optical_cable_fibers_16_36",
+    "optical_cable_ground",
+    "optical_cable_duct"
   ],
   "short": "Оптичний кабель, 36 волокон, допустиме розтягувальне зусилля 1,5 кН, поліетиленова оболонка.",
   "description": "",

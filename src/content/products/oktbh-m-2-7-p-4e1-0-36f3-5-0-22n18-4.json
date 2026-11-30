@@ -4,7 +4,9 @@
   "sku": "8733079",
   "categories": [
     "optical_cable_oktbg",
-    "optical_cable_fibers_1_4"
+    "optical_cable_fibers_1_4",
+    "optical_cable_ground",
+    "optical_cable_duct"
   ],
   "short": "Оптичний кабель, 4 волокна, допустиме розтягувальне зусилля 2,7 кН, поліетиленова оболонка.",
   "description": "",

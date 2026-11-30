@@ -1,17 +1,11 @@
 {
   "name": "Укрком Лайн",
-  "url": "https://ukrcomline.com.ua",
   "tagline": "Інноваційні рішення для зв'язку",
   "description": "Укрком Лайн: виробник і дистриб'ютор обладнання для оптичних та мідних телекомунікаційних мереж. Пасивна оптика, оптичний кабель, кросове обладнання, рішення для ЦОД і FTTH. Офіційний партнер CommScope.",
   "phone": "+38 (044) 205-55-51",
   "email": "sales@ukrcomline.com",
   "formKey": "2aade48c-0e4b-47b6-9503-95d10b482f80",
   "people": [
-    {
-      "name": "Олександр Шинкарьов",
-      "phone": "+38 (044) 205-55-58",
-      "email": "ashin@ukrcomline.com"
-    },
     {
       "name": "Антон Ріпенко",
       "phone": "+38 (044) 205-55-51",
@@ -22,7 +16,7 @@
     "label": "Офіс",
     "postal": "04119",
     "city": "Київ",
-    "street": "вул. С. Хохлових, 15"
+    "street": "вул. Ґарета Джонса ул. (Семьи Хохловых) 15"
   },
   "warehouse": {
     "label": "Склад",
@@ -44,5 +38,6 @@
       "href": "https://www.linkedin.com/company/ukrcom-line"
     }
   ],
+  "url": "https://ukrcomline.com.ua",
   "enUrl": "https://en.ukrcomline.com.ua/"
 }

@@ -195,6 +195,7 @@ collections:
         label: Про компанію
         file: src/data/about.json
         fields:
+          - { name: heading, label: 'Заголовок ліворуч від тексту', widget: string, required: false }
           - { name: text, label: Текст, widget: markdown }
           - { name: image, label: Фото, widget: image, required: false }
           - { name: imageAlt, label: 'Опис фото (для Google і незрячих)', widget: string, required: false }

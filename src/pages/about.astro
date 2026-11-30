@@ -10,7 +10,7 @@ import { md } from '../lib/md';
   <PageHead title="Про компанію" crumbs={[{ label: 'Про компанію' }]} />
   <section class="band">
     <div class="wrap split">
-      <div></div>
+      <div>{(about as { heading?: string }).heading && <h2>{(about as { heading?: string }).heading}</h2>}</div>
       <div class="prose" set:html={md(about.text)} />
     </div>
     {about.image && (

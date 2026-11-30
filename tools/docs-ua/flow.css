@@ -44,3 +44,8 @@ table.t tr.g td{background:var(--plane);font-weight:700;border-top:2px solid var
 .ex{background:var(--plane);border-left:2.4px solid var(--red);padding:2.6mm 3.4mm;font-size:9pt;margin:2mm 0 4mm;border-radius:0 1.6mm 1.6mm 0;break-inside:avoid}
 .ex b{font-family:Archivo,sans-serif}
 table.t.tight td{padding:.7mm 2.4mm;font-size:8.6pt}
+figure.lab{margin:2mm 0 4mm;break-inside:avoid}
+.lab-box{position:relative;line-height:1.2}
+.lab-box img{display:block;width:100%}
+.lab-box span{position:absolute;white-space:nowrap;color:var(--ink)}
+figure.lab figcaption{font-size:8.4pt;color:var(--mute);margin-top:1.4mm;text-align:center}

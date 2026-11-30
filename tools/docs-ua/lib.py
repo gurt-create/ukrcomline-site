@@ -22,3 +22,9 @@ def doc(path,title,foot,kicker,h1,sub,body,brands=None,contacts=True):
     full=os.path.join(os.path.dirname(os.path.abspath(__file__)),path)
     os.makedirs(os.path.dirname(full),exist_ok=True)
     open(full,'w').write(html); return full
+
+def labelled(img,labels,cap='',style='',fs='7.4pt'):
+    """Drawing with HTML labels; labels = [(x%, y%, text)] relative to the image box."""
+    ls=''.join(f'<span style="left:{x}%;top:{y}%">{t}</span>' for x,y,t in labels)
+    c=f'<figcaption>{cap}</figcaption>' if cap else ''
+    return f'<figure class="lab" style="{style}"><div class="lab-box" style="font-size:{fs}"><img src="{img}" alt="">{ls}</div>{c}</figure>'

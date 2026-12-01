@@ -1,0 +1,25 @@
+# Keeps the "▸ N підкатегорій · M товарів" counters in the admin up to date (approved by the owner).
+name: Category counters for the admin
+on:
+  push:
+    branches: [main]
+    paths: ['src/content/categories/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: category-info, cancel-in-progress: false }
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/category-info.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Адмінка: оновлено лічильники підкатегорій і товарів [skip netlify]"
+          git pull --rebase && git push

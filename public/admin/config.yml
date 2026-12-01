@@ -80,7 +80,7 @@ collections:
         hint: 'Додати: кнопка «Додати» внизу списку (можна вибрати наявну або створити нову). Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати: кнопка «Редагувати» під назвою.'
         widget: list
         required: false
-        field: { name: category, label: Підкатегорія, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: [name] }
+        field: { name: category, label: Підкатегорія, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: ["{{name}}{{info}}"] }
       - name: products
         label: 'Товари в категорії'
         hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати товар: кнопка «Редагувати» під назвою.'
@@ -88,6 +88,7 @@ collections:
         required: false
         field: { name: product, label: Товар, widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name, sku], display_fields: [name] }
       - { name: order, widget: hidden, default: 999 }
+      - { name: info, widget: hidden, default: '' }
 
   - name: documents
     label: Документація (PDF)

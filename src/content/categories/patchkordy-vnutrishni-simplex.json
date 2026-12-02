@@ -1,0 +1,24 @@
+{
+  "name": "Патчкорди симплекс",
+  "slug": "patchkordy-vnutrishni-simplex",
+  "main": false,
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "subcategories": [],
+  "products": [
+    "patchkord-lc-lc-simplex-2-0mm",
+    "patchkord-sc-sc-simplex-2-0mm",
+    "patchkord-sc-sc-simplex-3-0mm",
+    "patchkord-fc-fc-simplex-2-0mm",
+    "patchkord-fc-fc-simplex-3-0mm",
+    "patchkord-lc-sc-simplex-2-0mm",
+    "patchkord-lc-sc-simplex-3-0mm",
+    "patchkord-lc-fc-simplex-2-0mm",
+    "patchkord-lc-fc-simplex-3-0mm",
+    "patchkord-sc-fc-simplex-2-0mm",
+    "patchkord-sc-fc-simplex-3-0mm"
+  ],
+  "order": 6,
+  "info": "  ▸ 11 товарів"
+}

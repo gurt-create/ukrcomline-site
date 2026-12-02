@@ -1,0 +1,22 @@
+{
+  "name": "Патчкорди з конектором SC",
+  "slug": "patchkordy-zovnishni-sc",
+  "main": false,
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "subcategories": [],
+  "products": [
+    "patchkord-zovnishnij-sc-sc-drop",
+    "patchkord-zovnishnij-lc-sc-drop",
+    "patchkord-zovnishnij-sc-sc-round-drop",
+    "patchkord-zovnishnij-lc-sc-round-drop",
+    "patchkord-zovnishnij-sc-sc-armored",
+    "patchkord-zovnishnij-lc-sc-armored",
+    "patchkord-zovnishnij-hardened-sc-apc-sc-apc",
+    "patchkord-zovnishnij-hardened-sc-apc-hardened-sc-apc",
+    "patchkord-zovnishnij-hardened-mini-sc-sc-apc"
+  ],
+  "order": 6,
+  "info": "  ▸ 9 товарів"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Патчкорди броньовані",
+  "slug": "patchkordy-zovnishni-armored",
+  "main": false,
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "subcategories": [],
+  "products": [
+    "patchkord-zovnishnij-sc-sc-armored",
+    "patchkord-zovnishnij-lc-lc-armored",
+    "patchkord-zovnishnij-lc-sc-armored",
+    "patchkord-zovnishnij-fc-armored"
+  ],
+  "order": 2,
+  "info": "  ▸ 4 товари"
+}

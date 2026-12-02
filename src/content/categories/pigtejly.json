@@ -2,7 +2,7 @@
   "name": "Пігтейли",
   "slug": "pigtejly",
   "main": false,
-  "image": "/media/2021/10/cf4d5cc9129882dcf54f14f7f0d7f834.jpg",
+  "image": "/media/illustrations/pigtejl-sc-0-9mm.svg",
   "cardText": "Пігтейли FC, SC, LC, ST, SM та MM.",
   "description": "Оптичні пігтейли для зварювання в касетах кросів і муфт. Тип волокна, полірування, тип буфера (Tight Buffer або Easy Strip) і довжина обираються при замовленні.",
   "subcategories": [
@@ -24,9 +24,8 @@
     "pigtejl-fc-2-0mm",
     "pigtejl-nabir-12-sc",
     "pigtejl-nabir-12-lc",
-    "pigtejl-nabir-12-fc",
-    "пігтейли-sm-та-mm"
+    "pigtejl-nabir-12-fc"
   ],
   "order": 3,
-  "info": "  ▸ 6 підкатегорій · 12 товарів"
+  "info": "  ▸ 6 підкатегорій · 11 товарів"
 }

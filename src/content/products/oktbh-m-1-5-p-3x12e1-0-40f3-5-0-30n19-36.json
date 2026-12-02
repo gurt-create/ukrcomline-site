@@ -4,7 +4,9 @@
   "sku": "33441136",
   "short": "Оптичний кабель, 36 волокон, допустиме розтягувальне зусилля 1,5 кН, поліетиленова оболонка.",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/oktbg.webp"
+  ],
   "downloads": [],
   "order": 250
 }

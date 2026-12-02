@@ -4,7 +4,9 @@
   "sku": "8731289",
   "short": "Оптичний кабель, 12 волокон, допустиме розтягувальне зусилля 1,0 кН, поліетиленова оболонка.",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/okt-d.webp"
+  ],
   "downloads": [],
   "order": 222
 }

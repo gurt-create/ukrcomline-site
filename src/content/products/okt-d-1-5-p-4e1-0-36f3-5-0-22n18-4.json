@@ -4,7 +4,9 @@
   "sku": "8731055",
   "short": "Оптичний кабель, 4 волокна, допустиме розтягувальне зусилля 1,5 кН, поліетиленова оболонка.",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/okt-d.webp"
+  ],
   "downloads": [],
   "order": 226
 }

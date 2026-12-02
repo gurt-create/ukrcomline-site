@@ -4,7 +4,9 @@
   "sku": "8731168",
   "short": "Оптичний кабель, 24 волокна, допустиме розтягувальне зусилля 2,7 кН, поліетиленова оболонка.",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/okt-d.webp"
+  ],
   "downloads": [],
   "order": 230
 }

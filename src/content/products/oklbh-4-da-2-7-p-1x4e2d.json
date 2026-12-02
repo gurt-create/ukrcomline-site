@@ -4,7 +4,9 @@
   "sku": "8744011",
   "short": "Оптичний кабель, 4 волокна, допустиме розтягувальне зусилля 2,7 кН, поліетиленова оболонка.",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/oklbg.webp"
+  ],
   "downloads": [],
   "order": 201
 }

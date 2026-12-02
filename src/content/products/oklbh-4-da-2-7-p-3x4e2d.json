@@ -4,7 +4,9 @@
   "sku": "8744013",
   "short": "Оптичний кабель, 12 волокон, допустиме розтягувальне зусилля 2,7 кН, поліетиленова оболонка.",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/oklbg.webp"
+  ],
   "downloads": [],
   "order": 203
 }

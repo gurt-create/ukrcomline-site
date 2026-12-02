@@ -4,7 +4,9 @@
   "sku": "8733036",
   "short": "Оптичний кабель, 16 волокон, допустиме розтягувальне зусилля 2,7 кН, поліетиленова оболонка.",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/oktbg.webp"
+  ],
   "downloads": [],
   "order": 254
 }

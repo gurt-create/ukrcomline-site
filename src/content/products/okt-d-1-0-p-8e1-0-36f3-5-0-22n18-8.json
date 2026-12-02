@@ -4,7 +4,9 @@
   "sku": "8731288",
   "short": "Оптичний кабель, 8 волокон, допустиме розтягувальне зусилля 1,0 кН, поліетиленова оболонка.",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/okt-d.webp"
+  ],
   "downloads": [],
   "order": 221
 }

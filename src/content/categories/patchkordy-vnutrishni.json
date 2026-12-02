@@ -2,7 +2,7 @@
   "name": "Патчкорди внутрішні",
   "slug": "patchkordy-vnutrishni",
   "main": false,
-  "image": "/media/uploads/patchcords_in_data_center.jpg",
+  "image": "/media/illustrations/patchkord-lc-lc-duplex-2-0mm.svg",
   "cardText": "Патчкорди LC, SC, FC: симплекс і дуплекс, SM та MM, UPC/APC.",
   "description": "Оптичні патчкорди для внутрішнього застосування. Довжина, тип волокна (SM OS2, MM OM2–OM5) і полірування (UPC/APC) обираються при замовленні.",
   "subcategories": [

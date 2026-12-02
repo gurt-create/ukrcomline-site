@@ -75,11 +75,22 @@ def placed(kind,X,TY,col):
 def patchcord(a,b,col_a,col_b,ckind,w,duplex=False,cap=""):
     TY=40; xs_a=[250] if not duplex else [222,278]; xs_b=[550] if not duplex else [522,578]
     conns=""; cab=""
-    pairs=[(xs_a[0],xs_b[-1],525)] if not duplex else [(xs_a[0],xs_b[1],530),(xs_a[1],xs_b[0],480)]
-    for xa,xb,bot in pairs:
-        ga,ea=placed(a,xa,TY,col_a); gb,eb=placed(b,xb,TY,col_b)
-        conns+=ga+gb
-        cab+=cable(ucable(xa,ea-4,xb,eb-4,bot),ckind,w)
+    if not duplex:
+        for xa,xb,bot in [(xs_a[0],xs_b[-1],525)]:
+            ga,ea=placed(a,xa,TY,col_a); gb,eb=placed(b,xb,TY,col_b)
+            conns+=ga+gb
+            cab+=cable(ucable(xa,ea-4,xb,eb-4,bot),ckind,w)
+    else:
+        off=(w+3)/2; ca,cb=sum(xs_a)/2,sum(xs_b)/2; bot=500
+        gs=[placed(a,x,TY,col_a) for x in xs_a]+[placed(b,x,TY,col_b) for x in xs_b]
+        conns+="".join(g for g,_ in gs)
+        ea=max(e for _,e in gs[:2])-4; eb=max(e for _,e in gs[2:])-4; yj=max(ea,eb)+70
+        # outer: A left -> B right; inner: A right -> B left
+        for (xa,xb,sgn) in [(xs_a[0],xs_b[1],-1),(xs_a[1],xs_b[0],1)]:
+            pa=ca+sgn*off; pb=cb-sgn*off; b2=bot-sgn*off/0.75
+            path=(f"M{xa},{ea} C{xa},{ea+40} {pa},{yj-40} {pa},{yj} "
+                  f"C{pa},{b2} {pb},{b2} {pb},{yj} C{pb},{yj-40} {xb},{eb+40} {xb},{eb}")
+            cab+=cable(path,ckind,w)
     clip=""
     if duplex and a=="LC": clip+=f'<rect x="196" y="{TY+30}" width="108" height="46" rx="6" fill="{col_a}" fill-opacity=".55"/>'
     if duplex and b=="LC": clip+=f'<rect x="496" y="{TY+30}" width="108" height="46" rx="6" fill="{col_b}" fill-opacity=".55"/>'

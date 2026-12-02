@@ -1,0 +1,20 @@
+{
+  "name": "Патчкорди з конектором LC",
+  "slug": "patchkordy-zovnishni-lc",
+  "main": false,
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "subcategories": [],
+  "products": [
+    "patchkord-zovnishnij-lc-sc-drop",
+    "patchkord-zovnishnij-lc-lc-drop",
+    "patchkord-zovnishnij-lc-sc-round-drop",
+    "patchkord-zovnishnij-lc-lc-armored",
+    "patchkord-zovnishnij-lc-sc-armored",
+    "patchkord-zovnishnij-ftta-odva-lc-duplex",
+    "patchkord-zovnishnij-ftta-lc-duplex-breakout"
+  ],
+  "order": 5,
+  "info": "  ▸ 7 товарів"
+}

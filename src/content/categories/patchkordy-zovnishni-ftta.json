@@ -1,0 +1,15 @@
+{
+  "name": "Патчкорди для базових станцій (FTTA)",
+  "slug": "patchkordy-zovnishni-ftta",
+  "main": false,
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "subcategories": [],
+  "products": [
+    "patchkord-zovnishnij-ftta-odva-lc-duplex",
+    "patchkord-zovnishnij-ftta-lc-duplex-breakout"
+  ],
+  "order": 4,
+  "info": "  ▸ 2 товари"
+}

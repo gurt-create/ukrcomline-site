@@ -5,7 +5,18 @@
   "image": "/media/uploads/patchcords_in_data_center.jpg",
   "cardText": "Патчкорди LC, SC, FC: симплекс і дуплекс, SM та MM, UPC/APC.",
   "description": "Оптичні патчкорди для внутрішнього застосування. Довжина, тип волокна (SM OS2, MM OM2–OM5) і полірування (UPC/APC) обираються при замовленні.",
-  "subcategories": [],
+  "subcategories": [
+    "patchkordy-vnutrishni-lc-lc",
+    "patchkordy-vnutrishni-sc-sc",
+    "patchkordy-vnutrishni-fc-fc",
+    "patchkordy-vnutrishni-lc-sc",
+    "patchkordy-vnutrishni-lc-fc",
+    "patchkordy-vnutrishni-sc-fc",
+    "patchkordy-vnutrishni-simplex",
+    "patchkordy-vnutrishni-duplex",
+    "patchkordy-vnutrishni-2-0mm",
+    "patchkordy-vnutrishni-3-0mm"
+  ],
   "products": [
     "patchkord-lc-lc-simplex-2-0mm",
     "patchkord-sc-sc-simplex-2-0mm",
@@ -25,5 +36,5 @@
     "patchkord-lc-sc-duplex-3-0mm"
   ],
   "order": 1,
-  "info": "  ▸ 16 товарів"
+  "info": "  ▸ 10 підкатегорій · 16 товарів"
 }

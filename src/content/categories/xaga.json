@@ -6,14 +6,15 @@
   "cardText": "Муфти XAGA  — це термоусаджувальні з'єднувально-розгалужувальні муфти з армованою композиційною структурою, призначені для герметизації та механічного захисту місць з'єднання мідних телефонних і сигнальних кабелів зв'язку типів ТПП, ТППЕП, ТППЕПЗ",
   "description": "",
   "subcategories": [
-    "opticheskoe-dlya-provod-setej-connector",
-    "opticheskoe-dlya-provod-setej-instrument",
-    "opticheskoe-dlya-provod-setej-mufty-meh",
-    "opticheskoe-dlya-provod-setej-trubki",
+    "opticheskoe-dlya-provod-setej-mufty",
     "opticheskoe-dlya-provod-setej-mufty-xaga1000",
-    "opticheskoe-dlya-provod-setej-mufty"
+    "opticheskoe-dlya-provod-setej-connector",
+    "opticheskoe-dlya-provod-setej-trubki",
+    "opticheskoe-dlya-provod-setej-instrument",
+    "opticheskoe-dlya-provod-setej-mufty-meh"
   ],
+  "subcategoryCards": false,
   "products": [],
   "order": 58,
-  "info": "  ▸ 6 підкатегорій"
+  "info": "▸ 6 підкатегорій"
 }

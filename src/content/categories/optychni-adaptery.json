@@ -2,7 +2,7 @@
   "name": "Оптичні адаптери",
   "slug": "optychni-adaptery",
   "main": false,
-  "image": "",
+  "image": "/media/illustrations/adapter-optychnyj-lc-lc-duplex.svg",
   "cardText": "Адаптери SC, LC, FC, ST, MPO та гібридні, SM і MM, UPC/APC.",
   "description": "Оптичні адаптери (прохідні розетки) для панелей, кросів і розподільчих коробок. Тип волокна і полірування обираються при замовленні.",
   "subcategories": [

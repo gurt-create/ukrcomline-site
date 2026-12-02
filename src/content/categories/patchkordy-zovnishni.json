@@ -1,0 +1,29 @@
+{
+  "name": "Патчкорди зовнішні",
+  "slug": "patchkordy-zovnishni",
+  "main": false,
+  "image": "",
+  "cardText": "Drop-кабелі FTTH, броньовані, з посиленими конекторами, для базових станцій.",
+  "description": "Оптичні патчкорди для зовнішнього застосування: кабель стійкий до ультрафіолету, вологи та перепадів температур. Довжина, тип волокна і полірування обираються при замовленні.",
+  "subcategories": [],
+  "products": [
+    "patchkord-zovnishnij-sc-sc-drop",
+    "patchkord-zovnishnij-lc-sc-drop",
+    "patchkord-zovnishnij-lc-lc-drop",
+    "patchkord-zovnishnij-fc-drop",
+    "patchkord-zovnishnij-sc-sc-round-drop",
+    "patchkord-zovnishnij-lc-sc-round-drop",
+    "patchkord-zovnishnij-sc-sc-armored",
+    "patchkord-zovnishnij-lc-lc-armored",
+    "patchkord-zovnishnij-lc-sc-armored",
+    "patchkord-zovnishnij-fc-armored",
+    "patchkord-zovnishnij-hardened-sc-apc-sc-apc",
+    "patchkord-zovnishnij-hardened-sc-apc-hardened-sc-apc",
+    "patchkord-zovnishnij-hardened-mini-sc-sc-apc",
+    "patchkord-zovnishnij-hardened-mpo",
+    "patchkord-zovnishnij-ftta-odva-lc-duplex",
+    "patchkord-zovnishnij-ftta-lc-duplex-breakout"
+  ],
+  "order": 1,
+  "info": "  ▸ 16 товарів"
+}

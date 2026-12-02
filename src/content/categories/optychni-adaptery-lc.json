@@ -1,0 +1,18 @@
+{
+  "name": "Адаптери LC",
+  "slug": "optychni-adaptery-lc",
+  "main": false,
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "subcategories": [],
+  "products": [
+    "adapter-optychnyj-lc-lc-simplex",
+    "adapter-optychnyj-lc-lc-duplex",
+    "adapter-optychnyj-lc-lc-quad",
+    "adapter-optychnyj-lc-sc-simplex",
+    "adapter-optychnyj-lc-fc-simplex"
+  ],
+  "order": 1,
+  "info": "  ▸ 5 товарів"
+}

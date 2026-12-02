@@ -1,0 +1,17 @@
+{
+  "name": "Адаптери SC",
+  "slug": "optychni-adaptery-sc",
+  "main": false,
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "subcategories": [],
+  "products": [
+    "adapter-optychnyj-sc-sc-simplex",
+    "adapter-optychnyj-sc-sc-duplex",
+    "adapter-optychnyj-sc-fc-simplex",
+    "adapter-optychnyj-lc-sc-simplex"
+  ],
+  "order": 0,
+  "info": "  ▸ 4 товари"
+}

@@ -4,7 +4,9 @@
   "sku": "49953",
   "short": "Кабель вита пара SF/UTP, категорія 5E: 4 пари, діаметр жили 0,51 мм, смуга частот до 200 МГц. Оболонка LSOH (безгалогенна, з низьким димовиділенням).",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/cat5e-sf-utp-indoor.webp"
+  ],
   "downloads": [],
   "order": 116
 }

@@ -4,7 +4,9 @@
   "sku": "7935051",
   "short": "Кабель вита пара F/FTP, категорія 7: 4 пари, діаметр жили 0,56 мм, смуга частот до 600 МГц. Оболонка ПВХ.",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/f-ftp-indoor.webp"
+  ],
   "downloads": [],
   "order": 136
 }

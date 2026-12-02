@@ -4,7 +4,9 @@
   "sku": "49312",
   "short": "Кабель вита пара F/UTP, категорія 5E: 4 пари, діаметр жили 0,51 мм, смуга частот до 100 МГц. Оболонка поліетиленова (для зовнішнього прокладання), з несучим тросом.",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/cat5e-f-utp-outdoor-messenger.webp"
+  ],
   "downloads": [],
   "order": 130
 }

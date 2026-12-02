@@ -8,3 +8,9 @@ python3 tools/illustrations/adapters_isometric.py public/media/illustrations   #
 ```
 
 Порядок важливий: другий скрипт замінює пласкі адаптери з першого.
+
+Пігтейли (використовує функції з першого скрипта):
+
+```sh
+python3 tools/illustrations/pigtails.py public/media/illustrations tools/illustrations/patchcords_and_flat_adapters.py
+```

@@ -81,6 +81,7 @@ collections:
         widget: list
         required: false
         field: { name: category, label: Підкатегорія, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: ["{{name}}{{info}}"] }
+      - { name: subcategoryCards, label: 'Показувати лише картки підкатегорій', hint: 'Якщо увімкнено, на сторінці категорії видно лише картки підкатегорій, без переліку всіх товарів у них.', widget: boolean, default: false, required: false }
       - name: products
         label: 'Товари в категорії'
         hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати товар: кнопка «Редагувати» під назвою.'

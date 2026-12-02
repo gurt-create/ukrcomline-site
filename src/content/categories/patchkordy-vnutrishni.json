@@ -1,6 +1,6 @@
 {
-  "name": "Оптичні патчкорди",
-  "slug": "opticheskie-patchkordy",
+  "name": "Патчкорди внутрішні",
+  "slug": "patchkordy-vnutrishni",
   "main": false,
   "image": "/media/uploads/patchcords_in_data_center.jpg",
   "cardText": "Патчкорди LC, SC, FC: симплекс і дуплекс, SM та MM, UPC/APC.",

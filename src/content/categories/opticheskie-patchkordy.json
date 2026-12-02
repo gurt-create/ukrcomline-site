@@ -1,0 +1,29 @@
+{
+  "name": "Оптичні патчкорди",
+  "slug": "opticheskie-patchkordy",
+  "main": false,
+  "image": "/media/uploads/patchcords_in_data_center.jpg",
+  "cardText": "Патчкорди LC, SC, FC: симплекс і дуплекс, SM та MM, UPC/APC.",
+  "description": "Оптичні патчкорди для внутрішнього застосування. Довжина, тип волокна (SM OS2, MM OM2–OM5) і полірування (UPC/APC) обираються при замовленні.",
+  "subcategories": [],
+  "products": [
+    "patchkord-lc-lc-simplex-2-0mm",
+    "patchkord-sc-sc-simplex-2-0mm",
+    "patchkord-sc-sc-simplex-3-0mm",
+    "patchkord-fc-fc-simplex-2-0mm",
+    "patchkord-fc-fc-simplex-3-0mm",
+    "patchkord-lc-sc-simplex-2-0mm",
+    "patchkord-lc-sc-simplex-3-0mm",
+    "patchkord-lc-fc-simplex-2-0mm",
+    "patchkord-lc-fc-simplex-3-0mm",
+    "patchkord-sc-fc-simplex-2-0mm",
+    "patchkord-sc-fc-simplex-3-0mm",
+    "patchkord-lc-lc-duplex-2-0mm",
+    "patchkord-sc-sc-duplex-2-0mm",
+    "patchkord-sc-sc-duplex-3-0mm",
+    "patchkord-lc-sc-duplex-2-0mm",
+    "patchkord-lc-sc-duplex-3-0mm"
+  ],
+  "order": 0,
+  "info": "  ▸ 16 товарів"
+}

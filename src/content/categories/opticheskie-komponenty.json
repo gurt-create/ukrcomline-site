@@ -5,10 +5,12 @@
   "image": "/media/uploads/patchcords_in_data_center.jpg",
   "cardText": "Патчкорди LC, SC, FC, пігтейли LC, SC, FC, адаптери.",
   "description": "",
-  "subcategories": [],
+  "subcategories": [
+    "opticheskie-patchkordy"
+  ],
   "products": [
     "пігтейли-sm-та-mm"
   ],
   "order": 2,
-  "info": "  ▸ 1 товар"
+  "info": "  ▸ 1 підкатегорія · 1 товар"
 }

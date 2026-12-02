@@ -1,0 +1,20 @@
+{
+  "name": "Адаптери симплекс",
+  "slug": "optychni-adaptery-simplex",
+  "main": false,
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "subcategories": [],
+  "products": [
+    "adapter-optychnyj-sc-sc-simplex",
+    "adapter-optychnyj-lc-lc-simplex",
+    "adapter-optychnyj-fc-fc-simplex",
+    "adapter-optychnyj-st-st-simplex",
+    "adapter-optychnyj-sc-fc-simplex",
+    "adapter-optychnyj-lc-sc-simplex",
+    "adapter-optychnyj-lc-fc-simplex"
+  ],
+  "order": 4,
+  "info": "  ▸ 7 товарів"
+}

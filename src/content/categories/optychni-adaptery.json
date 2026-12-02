@@ -1,0 +1,31 @@
+{
+  "name": "Оптичні адаптери",
+  "slug": "optychni-adaptery",
+  "main": false,
+  "image": "",
+  "cardText": "Адаптери SC, LC, FC, ST, MPO та гібридні, SM і MM, UPC/APC.",
+  "description": "Оптичні адаптери (прохідні розетки) для панелей, кросів і розподільчих коробок. Тип волокна і полірування обираються при замовленні.",
+  "subcategories": [
+    "optychni-adaptery-sc",
+    "optychni-adaptery-lc",
+    "optychni-adaptery-fc",
+    "optychni-adaptery-hybrid",
+    "optychni-adaptery-simplex",
+    "optychni-adaptery-duplex-quad"
+  ],
+  "products": [
+    "adapter-optychnyj-sc-sc-simplex",
+    "adapter-optychnyj-sc-sc-duplex",
+    "adapter-optychnyj-lc-lc-simplex",
+    "adapter-optychnyj-lc-lc-duplex",
+    "adapter-optychnyj-lc-lc-quad",
+    "adapter-optychnyj-fc-fc-simplex",
+    "adapter-optychnyj-st-st-simplex",
+    "adapter-optychnyj-mpo-mpo",
+    "adapter-optychnyj-sc-fc-simplex",
+    "adapter-optychnyj-lc-sc-simplex",
+    "adapter-optychnyj-lc-fc-simplex"
+  ],
+  "order": 3,
+  "info": "  ▸ 6 підкатегорій · 11 товарів"
+}

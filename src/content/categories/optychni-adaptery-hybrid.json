@@ -1,0 +1,16 @@
+{
+  "name": "Адаптери гібридні",
+  "slug": "optychni-adaptery-hybrid",
+  "main": false,
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "subcategories": [],
+  "products": [
+    "adapter-optychnyj-sc-fc-simplex",
+    "adapter-optychnyj-lc-sc-simplex",
+    "adapter-optychnyj-lc-fc-simplex"
+  ],
+  "order": 3,
+  "info": "  ▸ 3 товари"
+}

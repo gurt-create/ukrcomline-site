@@ -1,0 +1,16 @@
+{
+  "name": "Адаптери з конектором FC",
+  "slug": "optychni-adaptery-fc",
+  "main": false,
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "subcategories": [],
+  "products": [
+    "adapter-optychnyj-fc-fc-simplex",
+    "adapter-optychnyj-sc-fc-simplex",
+    "adapter-optychnyj-lc-fc-simplex"
+  ],
+  "order": 2,
+  "info": "  ▸ 3 товари"
+}

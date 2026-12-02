@@ -4,7 +4,9 @@
   "sku": "7933119",
   "short": "Кабель вита пара U/UTP, категорія 5E: 4 пари, діаметр жили 0,49 мм, смуга частот до 100 МГц. Оболонка поліетиленова (для зовнішнього прокладання).",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/cat5e-sl-u-utp-outdoor.webp"
+  ],
   "downloads": [],
   "order": 118
 }

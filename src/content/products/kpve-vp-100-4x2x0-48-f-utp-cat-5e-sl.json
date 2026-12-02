@@ -4,7 +4,9 @@
   "sku": "49577",
   "short": "Кабель вита пара F/UTP, категорія 5E: 4 пари, діаметр жили 0,48 мм, смуга частот до 100 МГц. Оболонка ПВХ.",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/cat5e-sl-f-utp-indoor.webp"
+  ],
   "downloads": [],
   "order": 106
 }

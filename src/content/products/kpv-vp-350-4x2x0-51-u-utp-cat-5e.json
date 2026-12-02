@@ -4,7 +4,9 @@
   "sku": "49252",
   "short": "Кабель вита пара U/UTP, категорія 5E: 4 пари, діаметр жили 0,51 мм, смуга частот до 350 МГц. Оболонка ПВХ.",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/cat5e-u-utp-indoor.webp"
+  ],
   "downloads": [],
   "order": 104
 }

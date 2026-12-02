@@ -4,7 +4,9 @@
   "sku": "49964",
   "short": "Кабель вита пара SF/UTP, категорія 5E: 4 пари, діаметр жили 0,51 мм, смуга частот до 100 МГц. Оболонка поліетиленова (для зовнішнього прокладання).",
   "description": "",
-  "images": [],
+  "images": [
+    "/media/odeskabel/cat5e-sf-utp-outdoor.webp"
+  ],
   "downloads": [],
   "order": 127
 }

@@ -176,7 +176,7 @@ collections:
               - { name: name, label: Назва, widget: string }
               - { name: href, label: Посилання, widget: string }
           - { name: url, label: Адреса сайту, widget: hidden }
-          - { name: enUrl, label: Англійська версія, widget: string }
+          - { name: enUrl, label: Англійська версія, widget: string, required: false, hint: "Адреса англійської версії. Порожнє поле = посилання EN не показується." }
       - name: home
         label: Головна сторінка
         file: src/data/home.json

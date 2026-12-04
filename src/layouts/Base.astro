@@ -31,8 +31,8 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex" />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="alternate" hreflang="uk" href={canonical} />
-  <link rel="alternate" hreflang="en" href={site.enUrl} />
+  {site.enUrl && <link rel="alternate" hreflang="uk" href={canonical} />}
+  {site.enUrl && <link rel="alternate" hreflang="en" href={site.enUrl} />}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={site.name} />
   <meta property="og:locale" content="uk_UA" />
@@ -54,7 +54,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
       <button class="menu" id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
       <nav class="nav" id="nav">
         {site.nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-        <a href={site.enUrl} lang="en" hreflang="en">EN</a>
+        {site.enUrl && <a href={site.enUrl} lang="en" hreflang="en">EN</a>}
       </nav>
       <a class="tel" href={`tel:${site.phoneHref}`}>{site.phone}</a>
     </div>

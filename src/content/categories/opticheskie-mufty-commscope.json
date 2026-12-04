@@ -6,8 +6,8 @@
   "cardText": "Пасивні оптичні компоненти для захисту місць зварювання оптичного волокна, розгалуження магістралей та підключення абонентів у мережах PON/FTTH.",
   "description": "",
   "subcategories": [
-    "fist-opticheskie-mufty",
     "fosc-opticheskie-mufty",
+    "fist-opticheskie-mufty",
     "opticheskoe-dlya-setej-ftth-mufty",
     "sure-opticheskie-mufty",
     "opticheskoe-dlya-setej-ftth-box"
@@ -15,5 +15,5 @@
   "subcategoryCards": false,
   "products": [],
   "order": 53,
-  "info": "  ▸ 5 підкатегорій"
+  "info": "▸ 5 підкатегорій"
 }

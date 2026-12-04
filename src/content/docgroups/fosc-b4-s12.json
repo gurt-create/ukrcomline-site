@@ -1,5 +1,7 @@
 {
   "title": "Муфта оптична FOSC-B4-S12",
-  "documents": [],
+  "documents": [
+    "fosc-b4-s12-install"
+  ],
   "order": 3
 }

@@ -1,5 +1,7 @@
 {
   "title": "Муфта XAGA 1000",
-  "documents": [],
+  "documents": [
+    "xaga-1000-install"
+  ],
   "order": 5
 }

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import { docs, documents, docUrl } from '../../lib/content';
+import { docs, documents, docUrl, docGroups, ungroupedDocuments } from '../../lib/content';
 ---
 <Base title="Технічна документація" description="Інструкції та описи обладнання Укрком Лайн у PDF, сертифікати УкрСЕПРО, листи партнерства Одескабель і TE Connectivity.">
   <PageHead title="Технічна документація" lead="Інструкції та описи обладнання в PDF, сертифікати відповідності та листи партнерства." crumbs={[{ label: 'Документація' }]} />
@@ -9,9 +9,22 @@ import { docs, documents, docUrl } from '../../lib/content';
     <section class="band">
       <div class="wrap">
         <h2 class="docs-h">Інструкції та описи (PDF)</h2>
-        <ul class="pdfs">
-          {documents.map((d) => <li><a href={docUrl(d)}><span class="pdf-ic" aria-hidden="true">PDF</span><span>{d.title}</span></a></li>)}
-        </ul>
+        {docGroups.filter((g) => g.docs.length).map((g) => (
+          <div class="docgroup" id={g.id}>
+            <h3>{g.title}</h3>
+            <ul class="pdfs">
+              {g.docs.map((d) => <li><a href={docUrl(d)}><span class="pdf-ic" aria-hidden="true">PDF</span><span>{d.title}</span></a></li>)}
+            </ul>
+          </div>
+        ))}
+        {ungroupedDocuments.length > 0 && (
+          <div class="docgroup">
+            {docGroups.some((g) => g.docs.length) && <h3>Інші документи</h3>}
+            <ul class="pdfs">
+              {ungroupedDocuments.map((d) => <li><a href={docUrl(d)}><span class="pdf-ic" aria-hidden="true">PDF</span><span>{d.title}</span></a></li>)}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   )}

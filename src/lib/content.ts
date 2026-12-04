@@ -15,3 +15,17 @@ export const documents = Object.entries(import.meta.glob('../content/documents/*
   .sort((a, b) => (a.order || 0) - (b.order || 0) || a.title.localeCompare(b.title, 'uk'));
 export const docUrl = (d: Document) => `/docs/${encodeURIComponent(d.id)}/`;
 export const docPdfUrl = (d: Document) => `/docs/${encodeURIComponent(d.id)}/pdf/`;
+
+// Document sections (e.g. «ODF Line-1U»): a subheading on /docs/ that groups documents. Document addresses don't change.
+// The section lists its documents; documents that belong to no section are shown under «Інші документи».
+export type DocGroup = { id: string; title: string; description?: string; documents?: string[]; order?: number; docs: Document[] };
+const docById = new Map(documents.map((d) => [d.id, d]));
+export const docGroups: DocGroup[] = Object.entries(import.meta.glob('../content/docgroups/*.json', { eager: true }))
+  .map(([path, m]) => {
+    const g = (m as { default: Omit<DocGroup, 'id' | 'docs'> }).default;
+    const docs = [...new Set(g.documents || [])].map((id) => docById.get(id)).filter((d): d is Document => !!d);
+    return { ...g, id: path.split('/').pop()!.replace(/\.json$/, ''), docs };
+  })
+  .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title, 'uk'));
+const grouped = new Set(docGroups.flatMap((g) => g.docs.map((d) => d.id)));
+export const ungroupedDocuments = documents.filter((d) => !grouped.has(d.id));

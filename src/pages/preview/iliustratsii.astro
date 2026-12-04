@@ -3,6 +3,11 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Card from '../../components/Card.astro';
 const d = '/media/illustrations/categories/drafts';
+const renders = [
+  { slug: 'vyta-para', file: 'vyta-para-d.webp' },
+  { slug: 'mufta', file: 'mufta-d.webp' },
+  { slug: 'mufta', file: 'mufta-d2.webp' },
+];
 const variants = [
   { id: 'a', name: 'Варіант A: лінійна графіка', note: 'Тонкий синій контур, білі деталі, червоний акцент. Світлий фон, як зараз у картках.' },
   { id: 'b', name: 'Варіант B: обʼємний реалістичний', note: 'Обʼєм і тіні, справжні кольори виробу (кольорові пари, чорна муфта).' },
@@ -15,6 +20,15 @@ const cats = [
 ---
 <Base title="Варіанти ілюстрацій категорій (чернетка)" noindex>
   <PageHead title="Варіанти ілюстрацій категорій" lead="Чернетка для вибору стилю. Ця сторінка не входить у меню і не індексується." crumbs={[{ label: 'Превʼю' }]} />
+  <section class="band">
+    <div class="wrap">
+      <h2>Варіант D: 3D-рендер (новий)</h2>
+      <p style="color:var(--mute);margin:0 0 16px">Обʼємна модель з освітленням і тінню, як предметне фото: маркування на оболонці, кольорові пари з мідними жилами, розривна нитка; у муфти хомут, ущільнення, болти, вводи з термоусадкою, заглушка, клапан. Муфта у двох версіях: закрита і з прозорим куполом, крізь який видно касети з волокнами.</p>
+      <div class="grid">
+        {renders.map((r) => { const c = cats.find((x) => x.slug === r.slug)!; return <Card href="#" title={c.title} image={`${d}/${r.file}`} text={c.text} meta="—" cta="Перейти →" />; })}
+      </div>
+    </div>
+  </section>
   {variants.map((v) => (
     <section class="band">
       <div class="wrap">

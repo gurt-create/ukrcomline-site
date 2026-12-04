@@ -114,6 +114,29 @@ collections:
       - { name: product, label: "Товар (необов'язково)", widget: relation, collection: products, value_field: slug, search_fields: [name, sku], display_fields: [name], required: false }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 
+  - name: docgroups
+    label: 'Документація: розділи'
+    label_singular: Розділ
+    description: 'Підзаголовки на сторінці «Документація» (напр. «ODF Line-1U»). Додайте документи в розділ і перетягніть їх у потрібному порядку. Адреси документів від цього не змінюються. Документи без розділу показуються внизу, під «Інші документи».'
+    folder: src/content/docgroups
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{title}}'
+    summary: '{{title}}'
+    reorder: true
+    fields:
+      - { name: title, label: Назва розділу, widget: string }
+      - name: documents
+        label: 'Документи розділу'
+        hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×.'
+        widget: list
+        required: false
+        field: { name: document, label: Документ, widget: relation, collection: documents, value_field: '{{slug}}', search_fields: [title, code], display_fields: [title] }
+      - { name: order, label: Порядок, widget: hidden, default: 999 }
+
   - name: installs
     label: Фотогалерея
     label_singular: Альбом

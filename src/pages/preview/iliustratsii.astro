@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Card from '../../components/Card.astro';
+const d = '/media/illustrations/categories/drafts';
+const variants = [
+  { id: 'a', name: 'Варіант A: лінійна графіка', note: 'Тонкий синій контур, білі деталі, червоний акцент. Світлий фон, як зараз у картках.' },
+  { id: 'b', name: 'Варіант B: обʼємний реалістичний', note: 'Обʼєм і тіні, справжні кольори виробу (кольорові пари, чорна муфта).' },
+  { id: 'c', name: 'Варіант C: темна плашка', note: 'Білий контур на фірмовому темно-синьому фоні, червоний акцент.' },
+];
+const cats = [
+  { slug: 'vyta-para', title: 'Кабель мережевий "вита пара" OK-net, "Одескабель"', text: 'Вита пара «Одескабель» (лінійка OK-Net) для побудови локальних мереж і систем відеоспостереження.' },
+  { slug: 'mufta', title: 'Оптичні муфти та бокси', text: 'Пасивні оптичні компоненти для захисту місць зварювання оптичного волокна, розгалуження магістралей та підключення абонентів у мережах PON/FTTH.' },
+];
+---
+<Base title="Варіанти ілюстрацій категорій (чернетка)" noindex>
+  <PageHead title="Варіанти ілюстрацій категорій" lead="Чернетка для вибору стилю. Ця сторінка не входить у меню і не індексується." crumbs={[{ label: 'Превʼю' }]} />
+  {variants.map((v) => (
+    <section class="band">
+      <div class="wrap">
+        <h2>{v.name}</h2>
+        <p style="color:var(--mute);margin:0 0 16px">{v.note}</p>
+        <div class="grid">
+          {cats.map((c) => <Card href="#" title={c.title} image={`${d}/${c.slug}-${v.id}.svg`} text={c.text} meta="—" cta="Перейти →" />)}
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>

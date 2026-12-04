@@ -31,12 +31,12 @@ const formAttrs = key
           <input type="hidden" name="subject" value={product ? `Запит ціни з сайту: ${product}` : 'Запит з сайту ukrcomline.com.ua'} />
           <input type="hidden" name="from_name" value="Сайт Укрком Лайн" />
           <input type="hidden" name="redirect" value={new URL('/thanks/', site.url).href} />
-          <p class="hp"><label>Не заповнюйте<input type="checkbox" name="botcheck" tabindex="-1" /></label></p>
+          <p class="hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></p>
         </>
       ) : (
         <>
           <input type="hidden" name="form-name" value="quote" />
-          <p class="hp"><label>Не заповнюйте<input name="company_site" /></label></p>
+          <p class="hp" aria-hidden="true"><input name="company_site" tabindex="-1" autocomplete="off" /></p>
         </>
       )}
       <div class="row">
@@ -49,7 +49,7 @@ const formAttrs = key
       </div>
       {product
         ? <label>Товар<input name="product" id="q-product" value={product} readonly /></label>
-        : <label>Напрям<select name="category" id="q-category"><option>Не визначено</option>{topCategories.map((c) => <option>{c.name}</option>)}</select></label>}
+        : <label>Напрям<select name="category" id="q-category"><option value="" selected hidden>Наприклад: Оптичні шафи, панелі та бокси</option>{topCategories.map((c) => <option>{c.name}</option>)}</select></label>}
       <label>Що потрібно<textarea name="message" id="q-message" placeholder="Наприклад: ODF Line 1U, 10 шт., 24 SC/APC"></textarea></label>
       <button class="btn red" type="submit">Надіслати запит</button>
       <p class="qf-err" role="alert" hidden>Не вдалося надіслати запит. Спробуйте ще раз або зателефонуйте: <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.</p>

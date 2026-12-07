@@ -4,8 +4,11 @@ import Fibres from '../components/Fibres.astro';
 import Card from '../components/Card.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import home from '../data/home.json';
-import { topCategories, productsIn, products, catUrl } from '../lib/catalog';
+import { topCategories, productsIn, products, catUrl, bySlug, childrenOf } from '../lib/catalog';
 const feature = products.find((p) => p.slug === home.featureProduct);
+// Patch cords block under ODF Line: the subcategory cards of "Оптичні патчкорди, пігтейли, адаптери".
+const patchParent = bySlug.get('opticheskie-komponenty');
+const patchCats = patchParent ? childrenOf(patchParent.id) : [];
 ---
 <Base>
   <section class="band hero">
@@ -58,6 +61,15 @@ const feature = products.find((p) => p.slug === home.featureProduct);
       </div>
     </div>
   </section>
+
+  {patchCats.length > 0 && <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>Патчкорди, пігтейли та адаптери</h2><p>Внутрішні та зовнішні патчкорди, пігтейли й оптичні адаптери для будь-якого типу конекторів.{patchParent && <> <a href={catUrl(patchParent)}>Весь розділ →</a></>}</p></div>
+      <div class="grid">
+        {patchCats.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} text={c.cardText?.trim()} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
+      </div>
+    </div>
+  </section>}
 
   <section class="band">
     <div class="wrap">

@@ -1,0 +1,11 @@
+# Weekly check for updates and security fixes; Dependabot opens a pull request when one is needed.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      all: { patterns: ['*'] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

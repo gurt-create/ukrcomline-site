@@ -150,6 +150,9 @@ dl.spec dd{margin:0;font-weight:500}
 .site-f{background:#0a1c35;color:#9fb2cc;font-size:14px;padding:28px var(--gut)}
 .site-f .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 .site-f a{color:#d8e2f0}
+.site-f .social{display:flex;gap:14px;align-items:center}
+.site-f .social a{display:inline-flex;padding:4px;border-radius:6px;transition:color .15s,background .15s}
+.site-f .social a:hover,.site-f .social a:focus-visible{color:#fff;background:rgba(255,255,255,.08)}
 
 /* install photos & docs */
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}

@@ -1,0 +1,10 @@
+{
+  "title": "ТЕСТ",
+  "slug": "cyprus",
+  "cover": "/media/Cyprus.jpg",
+  "text": "test",
+  "photos": [
+    "/media/Cyprus.jpg"
+  ],
+  "order": 0
+}

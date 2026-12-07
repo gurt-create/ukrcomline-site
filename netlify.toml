@@ -7,11 +7,12 @@
 
 # Security headers for every page and file. The Content-Security-Policy itself is a <meta> tag
 # in src/layouts/Base.astro (site) and public/admin/index.html (admin), because they need different rules.
+# SAMEORIGIN (not DENY): document pages show their own PDF in an <object>; other sites still cannot frame any page.
 [[headers]]
   for = "/*"
   [headers.values]
     Strict-Transport-Security = "max-age=31536000"
-    X-Frame-Options = "DENY"
+    X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"

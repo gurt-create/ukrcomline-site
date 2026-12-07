@@ -66,7 +66,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
     <div class="wrap">
       <a class="flogo" href="/"><img src="/logo-light.png" width="525" height="180" alt={site.name} loading="lazy" /></a>
       <span>© {new Date().getFullYear()} {site.name}. Телекомунікаційне обладнання, Київ · <a href={`tel:${site.phoneHref}`}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></span>
-      <span>{site.social.map((s, i) => <>{i > 0 && ' · '}<a href={s.href} rel="noopener">{s.name}</a></>)}</span>
+      <span>{site.social.map((s, i) => <>{i > 0 && ' · '}<a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a></>)}</span>
     </div>
   </footer>
   <Lightbox />

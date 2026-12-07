@@ -64,7 +64,7 @@ const patchCats = patchParent ? childrenOf(patchParent.id) : [];
 
   {patchCats.length > 0 && <section class="band">
     <div class="wrap">
-      <div class="head"><h2>Патчкорди, пігтейли та адаптери</h2><p>Внутрішні та зовнішні патчкорди, пігтейли й оптичні адаптери для будь-якого типу конекторів.{patchParent && <> <a href={catUrl(patchParent)}>Весь розділ →</a></>}</p></div>
+      <div class="head"><h2>Патчкорди, пігтейли та адаптери</h2><p>Внутрішні та зовнішні патчкорди, пігтейли та оптичні адаптери для будь-якого типу конекторів.{patchParent && <> <a href={catUrl(patchParent)}>Весь розділ →</a></>}</p></div>
       <div class="grid">
         {patchCats.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} text={c.cardText?.trim()} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
       </div>

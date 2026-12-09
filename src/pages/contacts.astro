@@ -3,14 +3,8 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { site } from '../lib/site';
-const q = encodeURIComponent(`${site.office.city}, ${site.office.street}`);
 ---
 <Base title="Контакти" description={`Контакти Укрком Лайн: ${site.phone}, ${site.email}. Офіс: м. Київ, ${site.office.street}. Склад: м. Київ, ${site.warehouse.street}.`}>
   <PageHead title="Контакти" crumbs={[{ label: 'Контакти' }]} />
   <QuoteForm title="Зв'яжіться з нами" />
-  <section class="band">
-    <div class="wrap">
-      <a class="btn ghost" href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener noreferrer">Відкрити офіс на карті</a>
-    </div>
-  </section>
 </Base>

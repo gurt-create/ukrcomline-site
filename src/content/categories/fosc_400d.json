@@ -7,7 +7,9 @@
   "description": "",
   "subcategories": [],
   "subcategoryCards": false,
-  "products": [],
+  "products": [
+    "fosc_400d"
+  ],
   "order": 62,
   "info": ""
 }

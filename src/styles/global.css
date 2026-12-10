@@ -89,8 +89,9 @@ p{margin:0 0 12px}
 .card .ph{aspect-ratio:4/3;background:var(--plane);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
 .card .ph img{width:100%;height:100%;object-fit:contain;padding:10px;mix-blend-mode:multiply}
 .card .bd{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
-.card .tt{display:flex;align-items:flex-start;gap:12px}
-.card .tt .ic{flex:none;width:40px;height:40px;margin-top:-2px}
+/* category card with a pictogram instead of a photo */
+.card .ph.icon img{width:min(150px,62%);height:auto;aspect-ratio:1;padding:0;mix-blend-mode:normal;object-fit:contain;transition:transform .15s}
+.card:hover .ph.icon img{transform:scale(1.06)}
 .card .bd p{font-size:14px;color:var(--mute);margin:0}
 .card .n{margin-top:auto;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;padding-top:6px}
 .card .n em{font-style:normal;color:var(--redink);font-weight:600;white-space:nowrap}

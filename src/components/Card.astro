@@ -1,9 +1,9 @@
 ---
-interface Props { href: string; title: string; image?: string | null; text?: string; meta?: string; cta?: string }
-const { href, title, image, text, meta, cta = 'Детальніше →' } = Astro.props;
+interface Props { href: string; title: string; image?: string | null; icon?: string; text?: string; meta?: string; cta?: string }
+const { href, title, image, icon, text, meta, cta = 'Детальніше →' } = Astro.props;
 ---
 <a class="card" href={href}>
-  <div class="ph">{image ? <img src={image} alt="" loading="lazy" decoding="async" /> : <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="20" width="48" height="16" rx="2" fill="none" stroke="#5b636c" stroke-width="3"/><rect x="42" y="25" width="5" height="6" fill="#d71920"/></svg>}</div>
+  <div class={icon ? 'ph icon' : 'ph'}>{icon ? <img src={icon} width="150" height="150" alt="" /> : image ? <img src={image} alt="" loading="lazy" decoding="async" /> : <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="20" width="48" height="16" rx="2" fill="none" stroke="#5b636c" stroke-width="3"/><rect x="42" y="25" width="5" height="6" fill="#d71920"/></svg>}</div>
   <div class="bd">
     <h3>{title}</h3>
     {text && <p>{text}</p>}

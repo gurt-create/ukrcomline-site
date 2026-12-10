@@ -73,6 +73,7 @@ collections:
       - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Якщо змінити, підкатегорії й товари залишаться на місці, а стара адреса перенаправлятиме на нову.' }
       - { name: main, label: 'Головна категорія (картка на сторінці «Каталог»)', widget: boolean, default: false, required: false }
       - { name: image, label: 'Фото (на картці в каталозі)', widget: image, required: false }
+      - { name: icon, label: 'Піктограма (SVG)', hint: 'Лінійна іконка 48×48 у фірмовому стилі. Якщо задана, на картці головної категорії показується замість фото, а також у випадному меню «Каталог продукції». Готові файли: /media/icons/categories/.', widget: image, required: false }
       - { name: cardText, label: 'Текст на картці в каталозі', hint: 'Коротко, 1–2 речення. Якщо порожньо, на картці показуються назви підкатегорій.', widget: text, required: false }
       - { name: description, label: 'Опис (на сторінці категорії)', widget: markdown, required: false }
       - name: subcategories

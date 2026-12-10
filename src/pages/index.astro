@@ -45,7 +45,7 @@ const patchCats = patchParent ? childrenOf(patchParent.id) : [];
     <div class="wrap">
       <div class="head"><h2>Каталог продукції</h2><p>{home.catalogNote}</p></div>
       <div class="grid">
-        {topCategories.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
+        {topCategories.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} icon={c.icon} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
       </div>
     </div>
   </section>

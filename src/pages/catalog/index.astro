@@ -10,7 +10,7 @@ import { topCategories, childrenOf, productsIn, catUrl } from '../../lib/catalog
   <section class="band">
     <div class="wrap">
       <div class="grid">
-        {topCategories.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} text={c.cardText?.trim() || childrenOf(c.id).map((k) => k.name).slice(0, 4).join(', ')} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
+        {topCategories.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} icon={c.icon} text={c.cardText?.trim() || childrenOf(c.id).map((k) => k.name).slice(0, 4).join(', ')} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
       </div>
     </div>
   </section>

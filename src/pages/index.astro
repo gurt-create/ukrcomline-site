@@ -4,6 +4,7 @@ import Fibres from '../components/Fibres.astro';
 import Card from '../components/Card.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import home from '../data/home.json';
+import { balanced } from '../lib/grid';
 import { topCategories, productsIn, products, catUrl, bySlug, childrenOf } from '../lib/catalog';
 const feature = products.find((p) => p.slug === home.featureProduct);
 // Patch cords block under ODF Line: the subcategory cards of "Оптичні патчкорди, пігтейли, адаптери".
@@ -44,7 +45,7 @@ const patchCats = patchParent ? childrenOf(patchParent.id) : [];
   <section class="band">
     <div class="wrap">
       <div class="head"><h2>Каталог продукції</h2><p>{home.catalogNote}</p></div>
-      <div class="grid">
+      <div class="grid bal" style={balanced(topCategories.length)}>
         {topCategories.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} icon={c.icon} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
       </div>
     </div>
@@ -65,7 +66,7 @@ const patchCats = patchParent ? childrenOf(patchParent.id) : [];
   {patchCats.length > 0 && <section class="band">
     <div class="wrap">
       <div class="head"><h2>Патчкорди, пігтейли та адаптери</h2><p>Внутрішні та зовнішні патчкорди, пігтейли та оптичні адаптери для будь-якого типу конекторів.{patchParent && <> <a href={catUrl(patchParent)}>Весь розділ →</a></>}</p></div>
-      <div class="grid">
+      <div class="grid bal" style={balanced(patchCats.length)}>
         {patchCats.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} text={c.cardText?.trim()} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
       </div>
     </div>

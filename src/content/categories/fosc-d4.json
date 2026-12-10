@@ -1,14 +1,14 @@
 {
-  "name": "FOSC 400D",
-  "slug": "fosc_400d",
+  "name": "FOSC-D4",
+  "slug": "fosc-d4",
   "main": false,
-  "image": "",
+  "image": "/media/products/fosc-d4/fosc-d4-zakryta.jpg",
   "cardText": "",
   "description": "",
   "subcategories": [],
   "subcategoryCards": false,
   "products": [
-    "fosc_400d"
+    "fosc-d4"
   ],
   "order": 62,
   "info": "  ▸ 1 товар"

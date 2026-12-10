@@ -78,7 +78,7 @@ p{margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;overflow:hidden;transition:border-color .15s}
 .card:hover{border-color:var(--ink)}
-.card .ph{aspect-ratio:4/3;background:var(--plane);display:grid;place-items:center;overflow:hidden}
+.card .ph{aspect-ratio:4/3;background:var(--plane);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
 .card .ph img{width:100%;height:100%;object-fit:contain;padding:10px;mix-blend-mode:multiply}
 .card .bd{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
 .card .bd p{font-size:14px;color:var(--mute);margin:0}
@@ -91,7 +91,7 @@ p{margin:0 0 12px}
 /* product */
 .prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px 56px;align-items:start}
 .gallery{display:grid;gap:10px;position:sticky;top:90px}
-.gallery .main{background:var(--plane);border-radius:10px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.gallery .main{background:var(--plane);border-radius:10px;aspect-ratio:1;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
 .gallery .main img{width:100%;height:100%;object-fit:contain;padding:16px;mix-blend-mode:multiply}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}
 .thumbs button{width:72px;height:72px;border:1px solid var(--line);border-radius:6px;background:var(--plane);padding:4px;cursor:pointer}

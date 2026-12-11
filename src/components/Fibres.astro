@@ -30,7 +30,7 @@ const { variant = 'hero' } = Astro.props;
     const hero = s.dataset.fibres !== 'feature';
     const id = (k: string) => `${s.dataset.fibres}-${k}`;
     const W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
-    const narrow = W < 620;
+    const narrow = window.innerWidth < 620;  // phone: thinner lines
 
     // Projection: u runs along the faceplate (left to right), v down the faceplate, w out of it towards the viewer.
     const X = [1, 0], Y = [0, 1], Z = [-.36, .6];
@@ -39,7 +39,10 @@ const { variant = 'hero' } = Astro.props;
     const PH = Math.max(PW / 7.5, 28);  // 1U, a little taller than true scale so the ports read
     const D = PH * 1.2;                 // depth of the chassis behind the faceplate
     const ox = hero ? W - sw - D * .5 - Math.max(W * .05, 16) : (W - sw) / 2;
-    const oy = (hero ? H * .04 : H * .06) - PW * X[1] + D * .5;
+    // Side-by-side hero (svg taller than wide-strip): centre the panel, lid to connector tips, in the band's height.
+    const span = Z[1] * D + PH * 1.06 + Z[1] * PH * .82;
+    const side = hero && !narrow && W / H < 3;
+    const oy = side ? (H - span) / 2 + Z[1] * D : (hero ? H * .04 : H * .06) - PW * X[1] + D * .5;
     const P = (u: number, v: number, w = 0): Pt => [ox + u * X[0] + v * Y[0] + w * Z[0], oy + u * X[1] + v * Y[1] + w * Z[1]];
     const quad = (u: number, v: number, du: number, dv: number, w = 0) => [P(u, v, w), P(u + du, v, w), P(u + du, v + dv, w), P(u, v + dv, w)];
     const seg = (a: Pt, b: Pt) => `M${f(a[0])} ${f(a[1])} L${f(b[0])} ${f(b[1])}`;
@@ -100,7 +103,8 @@ const { variant = 'hero' } = Astro.props;
       const [ex, ey] = P(pu(i), PH / 2, L1 + L2);
       const k = H * .5;
       const cx = ex + Z[0] * k, cy = ey + Z[1] * k;
-      const sy = H * (.3 + .68 * i / (n - 1));
+      const s0 = side ? (oy + PH) / H : .3;  // cords enter from the left, from the panel's height down to the bottom
+      const sy = H * (s0 + (.97 - s0) * i / (n - 1));
       const bx = ex - W * .08 + i * W * .01;
       const d = hero
         ? `M0 ${f(sy)} C ${f(W * .32)} ${f(sy)}, ${f(cx)} ${f(cy)}, ${f(ex)} ${f(ey)}`

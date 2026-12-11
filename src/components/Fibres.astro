@@ -34,7 +34,7 @@ const { variant = 'hero' } = Astro.props;
 
     // Projection: u runs along the faceplate (left to right), v down the faceplate, w out of it towards the viewer.
     const X = [1, 0], Y = [0, 1], Z = [-.36, .6];
-    const sw = hero ? Math.min(W * (narrow ? .62 : .42), 560) : Math.min(W * .86, 600); // on-screen panel width
+    const sw = hero ? Math.min(W * (narrow ? .62 : W / H < 3 ? .72 : .42), 560) : Math.min(W * .86, 600); // on-screen panel width
     const PW = sw / X[0];
     const PH = Math.max(PW / 7.5, 28);  // 1U, a little taller than true scale so the ports read
     const D = PH * 1.2;                 // depth of the chassis behind the faceplate

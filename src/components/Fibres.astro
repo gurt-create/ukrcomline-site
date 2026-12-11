@@ -30,7 +30,7 @@ const { variant = 'hero' } = Astro.props;
     const hero = s.dataset.fibres !== 'feature';
     const id = (k: string) => `${s.dataset.fibres}-${k}`;
     const W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
-    const narrow = W < 620;
+    const narrow = window.innerWidth < 620;  // phone: thinner lines
 
     // Projection: u runs along the faceplate (left to right), v down the faceplate, w out of it towards the viewer.
     const X = [1, 0], Y = [0, 1], Z = [-.36, .6];
@@ -39,7 +39,11 @@ const { variant = 'hero' } = Astro.props;
     const PH = Math.max(PW / 7.5, 28);  // 1U, a little taller than true scale so the ports read
     const D = PH * 1.2;                 // depth of the chassis behind the faceplate
     const ox = hero ? W - sw - D * .5 - Math.max(W * .05, 16) : (W - sw) / 2;
-    const oy = (hero ? H * .04 : H * .06) - PW * X[1] + D * .5;
+    // Side-by-side hero (svg beside the text, not a wide strip): the whole picture, from the panel's lid down to
+    // the lowest cord, is centred in the band's height with an equal margin above and below.
+    const side = hero && !narrow && W / H < 3;
+    const M = H * .06;                 // margin below the lowest cord
+    const oy = side ? H * .2 + Z[1] * D : (hero ? H * .04 : H * .06) - PW * X[1] + D * .5;
     const P = (u: number, v: number, w = 0): Pt => [ox + u * X[0] + v * Y[0] + w * Z[0], oy + u * X[1] + v * Y[1] + w * Z[1]];
     const quad = (u: number, v: number, du: number, dv: number, w = 0) => [P(u, v, w), P(u + du, v, w), P(u + du, v + dv, w), P(u, v + dv, w)];
     const seg = (a: Pt, b: Pt) => `M${f(a[0])} ${f(a[1])} L${f(b[0])} ${f(b[1])}`;
@@ -86,36 +90,63 @@ const { variant = 'hero' } = Astro.props;
       o += `<path d="${seg(P(lu + lbw * .15, PH * v), P(lu + lbw * (.15 + k), PH * v))}" ${line} stroke="${INK}" stroke-width="${cw}"/>`;
     }
 
+    // Side layout: the rule above the key figures in the text column becomes the red cord. It is drawn
+    // from the rule's left end (outside the svg, overflow is visible) and carries its own light into the panel.
+    const rule = side ? document.querySelector<HTMLElement>('.hero .facts') : null;
+    const sb = s.getBoundingClientRect(), rb = rule?.getBoundingClientRect();
+    const ry = rb ? rb.top - sb.top + .5 : 0, rx = rb ? rb.left - sb.left : 0;
+    const bottom = side ? 1 - M / H : .97;
+    const s0 = side ? (oy + PH * 2.2) / H : .3;  // cords enter from the left, from the panel's height down to the bottom
+    const syOf = (i: number) => H * (s0 + (bottom - s0) * i / (n - 1));
+    let LINK = -1;
+    if (rb && ry > s0 * H && ry < bottom * H) {
+      let best = Infinity;
+      for (let i = 0; i < n; i++) if (Math.abs(syOf(i) - ry) < best) { best = Math.abs(syOf(i) - ry); LINK = i; }
+    }
+
+    const hotI = LINK >= 0 ? LINK : HOT;  // the red cord; in the side layout it is the one that continues the rule
+
     // Ports (adapters) and port-number ticks.
     const pu = (i: number) => zu + gap * (i + .5);
     for (let i = 0; i < n; i++) {
-      const c = i === HOT ? RED : INK;
+      const c = i === hotI ? RED : INK;
       o += `<path d="${poly(quad(pu(i) - aw / 2, av, aw, ah))}" ${line} stroke="${c}" stroke-width="${cw}"/>`;
       o += `<path d="${seg(P(pu(i), PH * .07), P(pu(i), PH * .15))}" ${line} stroke="${INK}" stroke-opacity=".6" stroke-width="${cw}"/>`;
     }
 
     // Cords: leave each boot straight along w (towards the viewer), then sweep off to the left.
-    let cords = '', sparks = '';
+    let cords = '', sparks = '', link = '';
     for (let i = 0; i < n; i++) {
       const [ex, ey] = P(pu(i), PH / 2, L1 + L2);
       const k = H * .5;
       const cx = ex + Z[0] * k, cy = ey + Z[1] * k;
-      const sy = H * (.3 + .68 * i / (n - 1));
+      const sy = i === LINK ? ry : syOf(i);
       const bx = ex - W * .08 + i * W * .01;
       const d = hero
         ? `M0 ${f(sy)} C ${f(W * .32)} ${f(sy)}, ${f(cx)} ${f(cy)}, ${f(ex)} ${f(ey)}`
         : `M${f(bx)} ${f(H + 4)} C ${f(bx)} ${f(H * .85)}, ${f(ex + Z[0] * k * .5)} ${f(ey + Z[1] * k * .5)}, ${f(ex)} ${f(ey)}`;
-      const hot = i === HOT;
+      const hot = i === hotI;
+      if (i === LINK) {
+        const dl = `M${f(rx)} ${f(sy)} H0 ` + d.slice(d.indexOf('C'));
+        link += `<path d="${dl}" ${line} stroke="${RED}" stroke-width="${lw}"/>`;
+        link += `<g filter="url(#${id('glow')})">` + [0, 1, 2].map((j) => `<path class="pulse" pathLength="600" d="${dl}" ${line} stroke="#ff5a5f" stroke-width="${dot}" style="animation-delay:${f(-j * 1.4)}s"/>`).join('') + '</g>';
+        continue;
+      }
       cords += `<path d="${d}" ${line} stroke="${hot ? RED : CORD}" stroke-opacity="${hot ? 1 : .55}" stroke-width="${hot ? lw : cw}"/>`;
       for (const j of [0, 1]) {
         sparks += `<path class="pulse" pathLength="600" d="${d}" ${line} stroke="${hot ? '#ff5a5f' : '#dff1ff'}" stroke-width="${dot}" style="animation-delay:${f(-(i * .53 + j * 2.1) % 4.2)}s"/>`;
       }
     }
-    o += cords + `<g filter="url(#${id('glow')})">${sparks}</g>`;
+    // In the side layout the cords fade in from the left edge of the picture, so they rise out of the text column.
+    if (side) {
+      o += `<linearGradient id="${id('fade')}" gradientUnits="userSpaceOnUse" x1="0" x2="${f(W * .22)}" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>`;
+      o += `<mask id="${id('mask')}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#${id('fade')})"/></mask>`;
+    }
+    o += `<g${side ? ` mask="url(#${id('mask')})"` : ''}>${cords}<g filter="url(#${id('glow')})">${sparks}</g></g>` + link;
 
     // Plugged connectors: body box and tapered boot extruded out of the port, drawn right to left (left is nearer).
     for (let i = n - 1; i >= 0; i--) {
-      const c = i === HOT ? RED : INK, u = pu(i);
+      const c = i === hotI ? RED : INK, u = pu(i);
       const bu = aw * .56, bv = ah * .72, tu = aw * .34, tip = cw * 1.4;
       const back = quad(u - bu / 2, PH / 2 - bv / 2, bu, bv, 0), front = quad(u - bu / 2, PH / 2 - bv / 2, bu, bv, L1);
       const bootA = quad(u - tu / 2, PH / 2 - tu / 2, tu, tu, L1), bootB = quad(u - tip / 2, PH / 2 - tip / 2, tip, tip, L1 + L2);
@@ -128,5 +159,8 @@ const { variant = 'hero' } = Astro.props;
   };
   for (const el of document.querySelectorAll<SVGSVGElement>('svg[data-fibres]')) {
     const ro = new ResizeObserver(() => draw(el)); ro.observe(el);
+    // the hero cord lines up with the text column, so redraw when that column reflows (e.g. once fonts load)
+    const facts = el.closest('.hero')?.querySelector('.facts'); if (facts) ro.observe(facts);
+    document.fonts?.ready.then(() => draw(el));
   }
 </script>

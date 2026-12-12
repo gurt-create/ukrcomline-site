@@ -242,6 +242,13 @@ dl.spec dd{margin:0;font-weight:500}
 .docgroup+.docgroup{margin-top:28px}
 .docgroup h3{font-size:18px;margin:0 0 12px}.docgroup h3 a{color:inherit;text-decoration:none}.docgroup h3 a:hover{text-decoration:underline}
 .pdf-ic{flex:none;width:42px;height:50px;border-radius:4px;background:var(--red);color:#fff;font:700 12px Archivo,sans-serif;display:grid;place-items:center}
+.pdf-th{flex:none;position:relative;width:80px;aspect-ratio:210/297;border:1px solid var(--line);border-radius:3px;background:#fff;box-shadow:0 2px 6px rgba(15,39,71,.12);overflow:hidden;transition:transform .15s}
+.pdf-th img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.pdf-badge{position:absolute;left:0;bottom:0;padding:2px 6px;border-top-right-radius:3px;background:var(--red);color:#fff;font:700 10px/1.3 Archivo,sans-serif;letter-spacing:.03em}
+.pdfs a:hover .pdf-th{transform:translateY(-2px)}
+.pdf-tx{display:flex;flex-direction:column;gap:6px}
+.pdf-m{font-size:13px;color:var(--mute,#6b7280)}
+@media (max-width:560px){.pdf-th{width:64px}}
 .doc-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
 .doc-actions .btn.ghost{color:var(--dark)}
 .pdf-view{display:block;width:100%;height:min(85vh,1000px);border:1px solid var(--line);border-radius:8px;background:var(--plane)}

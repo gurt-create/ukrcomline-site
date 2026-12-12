@@ -1,7 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import { docs, documents, docUrl, docGroups, ungroupedDocuments } from '../../lib/content';
+import { existsSync, statSync } from 'node:fs';
+import { docs, documents, docUrl, docGroups, ungroupedDocuments, type Document } from '../../lib/content';
+// First-page preview made by scripts/pdf-thumbs.mjs before the build; without it the red «PDF» icon is shown.
+const thumb = (d: Document) => existsSync(`public/media/pdf-thumbs/${d.id}.webp`) ? `/media/pdf-thumbs/${encodeURIComponent(d.id)}.webp` : '';
+const size = (d: Document) => {
+  try { return `${(statSync(`public${decodeURIComponent(d.file)}`).size / 1048576).toFixed(1).replace('.', ',')} МБ`; } catch { return ''; }
+};
 ---
 <Base title="Технічна документація" description="Інструкції та описи обладнання Укрком Лайн у PDF, сертифікати УкрСЕПРО, листи партнерства Одескабель і TE Connectivity.">
   <PageHead title="Технічна документація" lead="Інструкції та описи обладнання в PDF, сертифікати відповідності та листи партнерства." crumbs={[{ label: 'Документація' }]} />
@@ -13,7 +19,7 @@ import { docs, documents, docUrl, docGroups, ungroupedDocuments } from '../../li
           <div class="docgroup" id={g.id}>
             <h3>{g.title}</h3>
             <ul class="pdfs">
-              {g.docs.map((d) => <li><a href={docUrl(d)}><span class="pdf-ic" aria-hidden="true">PDF</span><span>{d.title}</span></a></li>)}
+              {g.docs.map((d) => <li><a href={docUrl(d)}>{thumb(d) ? <span class="pdf-th" aria-hidden="true"><img src={thumb(d)} alt="" width="80" height="113" loading="lazy" decoding="async" /><span class="pdf-badge">PDF</span></span> : <span class="pdf-ic" aria-hidden="true">PDF</span>}<span class="pdf-tx"><span class="pdf-t">{d.title}</span><span class="pdf-m">PDF{size(d) && ` · ${size(d)}`}</span></span></a></li>)}
             </ul>
           </div>
         ))}
@@ -21,7 +27,7 @@ import { docs, documents, docUrl, docGroups, ungroupedDocuments } from '../../li
           <div class="docgroup">
             {docGroups.some((g) => g.docs.length) && <h3>Інші документи</h3>}
             <ul class="pdfs">
-              {ungroupedDocuments.map((d) => <li><a href={docUrl(d)}><span class="pdf-ic" aria-hidden="true">PDF</span><span>{d.title}</span></a></li>)}
+              {ungroupedDocuments.map((d) => <li><a href={docUrl(d)}>{thumb(d) ? <span class="pdf-th" aria-hidden="true"><img src={thumb(d)} alt="" width="80" height="113" loading="lazy" decoding="async" /><span class="pdf-badge">PDF</span></span> : <span class="pdf-ic" aria-hidden="true">PDF</span>}<span class="pdf-tx"><span class="pdf-t">{d.title}</span><span class="pdf-m">PDF{size(d) && ` · ${size(d)}`}</span></span></a></li>)}
             </ul>
           </div>
         )}

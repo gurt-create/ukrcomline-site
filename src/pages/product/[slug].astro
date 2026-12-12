@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Card from '../../components/Card.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
+import ProductGallery from '../../components/ProductGallery.astro';
 import { md } from '../../lib/md';
 import { products, bySlug, trail, catUrl, productUrl, productsIn, excerpt, type Product } from '../../lib/catalog';
 import { site } from '../../lib/site';
@@ -18,7 +19,7 @@ const related = path[0] ? productsIn(path[0].id).filter((x) => x.slug !== p.slug
 const desc = excerpt(p.short || p.description, 155) || `${p.name}. Запит ціни в Укрком Лайн.`;
 const ld = {
   '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: excerpt(p.description, 500),
-  image: p.images.map((i) => new URL(i, site.url).href), sku: p.sku || undefined,
+  image: [...p.images, ...(p.photos || []).map((x) => x.image)].filter(Boolean).map((i) => new URL(i, site.url).href), sku: p.sku || undefined,
   url: new URL(productUrl(p), site.url).href,
 };
 ---
@@ -26,10 +27,7 @@ const ld = {
   <PageHead title={p.name} crumbs={crumbs} />
   <section class="band">
     <div class="wrap prod">
-      <div class="gallery" data-gallery>
-        <div class="main">{p.images[0] ? <a id="main-link" href={p.images[0]} aria-label="Відкрити фото"><img id="main-img" src={p.images[0]} alt={p.name} /></a> : <span class="mute">Фото готується</span>}</div>
-        {p.images.length > 1 && <div class="thumbs">{p.images.map((im, i) => <button type="button" data-src={im} data-alt={p.name} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Фото ${i + 1}`}><img src={im} alt="" loading="lazy" /></button>)}</div>}
-      </div>
+      <ProductGallery name={p.name} images={p.images} photos={p.photos} />
       <div>
         {p.short && <div class="prose" set:html={md(p.short)} />}
         <div class="ask">
@@ -56,11 +54,3 @@ const ld = {
   )}
   <QuoteForm product={p.name} title="Запит ціни" />
 </Base>
-<script>
-  const main = document.getElementById('main-img') as HTMLImageElement | null;
-  document.querySelectorAll<HTMLButtonElement>('.thumbs button').forEach((b, _, all) => b.addEventListener('click', () => {
-    if (!main) return;
-    main.src = b.dataset.src!; document.getElementById('main-link')?.setAttribute('href', b.dataset.src!); main.alt = b.dataset.alt ?? '';
-    all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  }));
-</script>

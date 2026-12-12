@@ -8,5 +8,19 @@
     "/media/illustrations/adapter-optychnyj-sc-sc-simplex.svg"
   ],
   "downloads": [],
-  "order": 0
+  "order": 0,
+  "photos": [
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-simplex-sm-upc-synij.jpg",
+      "caption": "SM UPC: одномодовий, синій"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-simplex-sm-apc-zelenyj.jpg",
+      "caption": "SM APC: одномодовий, кутове полірування, зелений"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-simplex-mm-om3-akva.jpg",
+      "caption": "MM OM3/OM4: багатомодовий, аква"
+    }
+  ]
 }

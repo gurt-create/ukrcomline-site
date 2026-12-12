@@ -123,10 +123,18 @@ p{margin:0 0 12px}
 .gallery{display:grid;gap:10px;position:sticky;top:90px}
 .gallery .main{background:var(--plane);border-radius:10px;aspect-ratio:1;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
 .gallery .main img{width:100%;height:100%;object-fit:contain;padding:16px;mix-blend-mode:multiply}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap}
-.thumbs button{width:72px;height:72px;border:1px solid var(--line);border-radius:6px;background:var(--plane);padding:4px;cursor:pointer}
-.thumbs button[aria-pressed=true]{border-color:var(--ink)}
-.thumbs img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.gallery .main{position:relative}
+.pg-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);font:400 26px/1 system-ui,sans-serif;display:grid;place-items:center;padding:0 0 3px;cursor:pointer;opacity:.85;transition:opacity .15s,border-color .15s}
+.pg-nav:hover,.pg-nav:focus-visible{opacity:1;border-color:var(--ink)}
+.pg-prev{left:10px}.pg-next{right:10px}
+.pg-cap{margin:0;min-height:1.5em;font-size:14px;color:var(--mute);text-align:center}
+.pg-cap:empty{display:none}
+.pg-track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:2px 2px 6px}
+.pg-track button{flex:none;width:84px;height:84px;border:1px solid var(--line);border-radius:8px;background:var(--plane);padding:4px;cursor:pointer;scroll-snap-align:start;transition:border-color .15s}
+.pg-track button:hover{border-color:var(--mute)}
+.pg-track button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pg-track img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;border-radius:5px}
+@media(max-width:600px){.pg-track button{width:68px;height:68px}.pg-nav{width:34px;height:34px;font-size:22px}}
 .ask{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 28px;padding:16px;border:1px solid var(--line);border-radius:10px}
 @media(max-width:860px){.prod{grid-template-columns:minmax(0,1fr)}.gallery{position:static}}
 

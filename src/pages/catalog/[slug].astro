@@ -23,13 +23,14 @@ const desc = cat.description ? excerpt(cat.description, 155) : `${cat.name}: ${i
   <PageHead title={cat.name} crumbs={crumbs} />
   <section class="band">
     <div class="wrap">
-      {cat.description && <div class="prose" style="margin-bottom:28px" set:html={md(cat.description)} />}
       {cardsOnly && <div class="grid bal" style={balanced(kids.length)}>{kids.map((k) => <Card href={catUrl(k)} title={k.name} image={k.image} text={k.cardText?.trim()} meta={`${productsIn(k.id).length} поз.`} cta="Перейти →" />)}</div>}
       {!cardsOnly && kids.length > 0 && <nav class="sub" aria-label="Підкатегорії">{kids.map((k) => <a href={catUrl(k)}>{k.name} ({productsIn(k.id).length})</a>)}</nav>}
       {!cardsOnly && <div class="grid">
         {items.map((p) => <Card href={productUrl(p)} title={p.name} image={p.images[0]} text={excerpt(p.short || p.description, 110)} cta="Запит ціни →" />)}
       </div>}
       {!cardsOnly && items.length === 0 && <p class="mute">У цьому розділі поки немає позицій. Напишіть нам, і ми підберемо рішення.</p>}
+      {/* Опис розділу йде після карток, щоб продукцію було видно одразу; текст лишається на сторінці для пошуковиків. */}
+      {cat.description && <div class="prose cat-about" set:html={md(cat.description)} />}
     </div>
   </section>
   <QuoteForm />

@@ -19,7 +19,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
       {d.description && <div class="prose" set:html={md(d.description)} />}
       <div class="doc-actions">
         <a class="btn red" href={d.file} download={fileName}>Завантажити PDF</a>
-        <a class="btn ghost" href={d.file} target="_blank" rel="noopener">Відкрити у окремій вкладці</a>
+        <a class="btn ghost" href={d.file} target="_blank" rel="noopener">Відкрити в окремій вкладці</a>
         {product && <a class="btn ghost" href={productUrl(product)}>Товар: {product.name}</a>}
       </div>
       <object class="pdf-view" data={d.file} type="application/pdf" aria-label={d.title}>

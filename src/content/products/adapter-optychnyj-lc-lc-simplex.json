@@ -8,5 +8,19 @@
     "/media/illustrations/adapter-optychnyj-lc-lc-simplex.svg"
   ],
   "downloads": [],
-  "order": 2
+  "order": 2,
+  "photos": [
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-simplex-sm-upc-synij.jpg",
+      "caption": "SM UPC: одномодовий, синій"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-simplex-sm-apc-zelenyj.jpg",
+      "caption": "SM APC: одномодовий, кутове полірування, зелений"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-simplex-mm-om2-bezhevyj.jpg",
+      "caption": "MM OM2: багатомодовий, бежевий"
+    }
+  ]
 }

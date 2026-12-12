@@ -8,5 +8,19 @@
     "/media/illustrations/adapter-optychnyj-lc-lc-quad.svg"
   ],
   "downloads": [],
-  "order": 4
+  "order": 4,
+  "photos": [
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-quad-sm-upc-synij.jpg",
+      "caption": "SM UPC: одномодовий, синій"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-quad-sm-apc-zelenyj.jpg",
+      "caption": "SM APC: одномодовий, кутове полірування, зелений"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-quad-mm-om3-akva.jpg",
+      "caption": "MM OM3/OM4: багатомодовий, аква"
+    }
+  ]
 }

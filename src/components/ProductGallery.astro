@@ -1,0 +1,65 @@
+---
+// Product gallery: the main picture (product.images[0], usually the illustration) plus a carousel strip
+// under it with the other images and the real-product photos (product.photos, each with a caption).
+// Arrows on the main picture and under it, swipe on phones, click a thumbnail to show it. Click the main picture to zoom.
+type Photo = { image: string; caption?: string };
+interface Props { name: string; images: string[]; photos?: Photo[] }
+const { name, images, photos = [] } = Astro.props;
+const slides = [
+  ...images.map((src) => ({ src, caption: '' })),
+  ...photos.filter((p) => p?.image).map((p) => ({ src: p.image, caption: p.caption || '' })),
+];
+const first = slides[0];
+const alt = (s: { caption: string }) => (s.caption ? `${name}: ${s.caption}` : name);
+---
+<div class="gallery pg" data-gallery data-pg>
+  <div class="main">
+    {first ? (
+      <a class="pg-link" href={first.src} aria-label="Відкрити фото"><img class="pg-img" src={first.src} alt={alt(first)} /></a>
+    ) : <span class="mute">Фото готується</span>}
+    {slides.length > 1 && <>
+      <button type="button" class="pg-nav pg-prev" data-pg-step="-1" aria-label="Попереднє фото">‹</button>
+      <button type="button" class="pg-nav pg-next" data-pg-step="1" aria-label="Наступне фото">›</button>
+    </>}
+  </div>
+  {slides.length > 1 && <>
+    <p class="pg-cap" aria-live="polite">{first.caption}</p>
+    <div class="pg-strip">
+      <div class="pg-track">
+        {slides.map((s, i) => (
+          <button type="button" data-src={s.src} data-alt={alt(s)} data-cap={s.caption} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={s.caption || `Фото ${i + 1}`} title={s.caption || undefined}>
+            <img src={s.src} alt="" loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>
+  </>}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pg]').forEach((g) => {
+    const img = g.querySelector<HTMLImageElement>('.pg-img'), link = g.querySelector<HTMLAnchorElement>('.pg-link');
+    const cap = g.querySelector<HTMLElement>('.pg-cap'), track = g.querySelector<HTMLElement>('.pg-track');
+    const thumbs = [...g.querySelectorAll<HTMLButtonElement>('.pg-track button')];
+    if (!img || thumbs.length < 2) return;
+    let cur = 0;
+    const show = (n: number) => {
+      cur = (n + thumbs.length) % thumbs.length;
+      const b = thumbs[cur];
+      img.src = b.dataset.src!; img.alt = b.dataset.alt || '';
+      link?.setAttribute('href', b.dataset.src!);
+      if (cap) cap.textContent = b.dataset.cap || '';
+      thumbs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      // keep the active thumbnail visible without scrolling the page
+      if (track) track.scrollTo({ left: b.offsetLeft - (track.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+    };
+    thumbs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    g.querySelectorAll<HTMLButtonElement>('[data-pg-step]').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.pgStep))));
+    let x0 = 0, y0 = 0;
+    const main = g.querySelector<HTMLElement>('.main')!;
+    main.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    main.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+    });
+  });
+</script>

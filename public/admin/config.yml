@@ -35,6 +35,14 @@ collections:
       - { name: name, label: Назва, widget: string }
       - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /product/<адреса>/. Якщо змінити, стара адреса перенаправлятиме на нову.' }
       - { name: images, label: Фото, widget: list, field: { name: image, label: Фото, widget: image }, hint: 'Перше фото є головним.' }
+      - name: photos
+        label: Реальні фото (карусель під головним фото)
+        widget: list
+        required: false
+        hint: 'Фото справжнього товару, наприклад у різних кольорах. Показуються каруселлю під головним фото.'
+        fields:
+          - { name: image, label: Фото, widget: image }
+          - { name: caption, label: Підпис, widget: string, required: false, hint: 'Наприклад: SM APC, зелений' }
       - { name: short, label: Короткий опис, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
       - { name: description, label: Повний опис, widget: markdown, required: false }
       - name: downloads

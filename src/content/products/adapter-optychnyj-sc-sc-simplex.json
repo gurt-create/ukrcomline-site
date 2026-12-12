@@ -8,5 +8,19 @@
     "/media/illustrations/adapter-optychnyj-sc-sc-simplex.svg"
   ],
   "downloads": [],
-  "order": 0
+  "order": 0,
+  "photos": [
+    {
+      "image": "/media/illustrations/adapter-optychnyj-sc-sc-simplex.svg",
+      "caption": "SM UPC, синій (тимчасово ілюстрація, чекаємо фото)"
+    },
+    {
+      "image": "/media/illustrations/adapter-optychnyj-sc-sc-simplex-apc.svg",
+      "caption": "SM APC, зелений (тимчасово ілюстрація, чекаємо фото)"
+    },
+    {
+      "image": "/media/illustrations/adapter-optychnyj-sc-sc-simplex-om3.svg",
+      "caption": "MM OM3/OM4, аква (тимчасово ілюстрація, чекаємо фото)"
+    }
+  ]
 }

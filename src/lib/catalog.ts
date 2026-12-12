@@ -1,7 +1,7 @@
 export { plain, excerpt } from './md';
 
 export type Category = { id: string; name: string; slug: string; parent: string; main?: boolean; subcategories?: string[]; subcategoryCards?: boolean; image: string; icon?: string; cardText?: string; description: string; order: number; products?: string[] };
-export type Product = { id: string; name: string; slug: string; sku: string; categories: string[]; short: string; description: string; images: string[]; downloads: { title: string; file: string }[]; order: number };
+export type Product = { id: string; name: string; slug: string; sku: string; categories: string[]; short: string; description: string; images: string[]; photos?: { image: string; caption?: string }[]; downloads: { title: string; file: string }[]; order: number };
 
 // id = the entry's file name. It is set when the entry is created and never changes, so parent
 // links and product categories keep working when a slug (page address) is edited in the admin.

@@ -11,7 +11,7 @@
 <script>
   const box = document.getElementById('lb')!;
   const img = box.querySelector('img')!, cap = box.querySelector('figcaption')!;
-  const isImg = (u: string) => /\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(u);
+  const isImg = (u: string) => /\.(jpe?g|png|webp|gif|avif|svg)(\?|$)/i.test(u);
   let list: { src: string; alt: string }[] = [], i = 0, back: HTMLElement | null = null;
 
   function items(g: Element) {

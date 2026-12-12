@@ -16,4 +16,4 @@
 <polygon points="526.7,421.5 504.0,434.6 504.0,344.6 526.7,331.4" fill="#1c4488" stroke="#1b4285" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="439.0,397.1 504.0,434.6 504.0,344.6 439.0,307.1" fill="#275fbe" stroke="#1b4285" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="486.0,379.4 485.2,373.8 483.2,367.9 479.9,362.2 475.9,357.5 471.3,354.1 466.8,352.3 462.7,352.3 459.5,354.2 457.4,357.7 456.7,362.5 457.4,368.1 459.5,374.0 462.7,379.6 466.8,384.4 471.3,387.8 475.9,389.6 479.9,389.6 483.2,387.7 485.2,384.2" fill="#ffffff" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
-<text x="400" y="568" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2c3136">LC–SC · гібридний</text></svg>
+<text x="400" y="550" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2c3136">LC–SC · гібридний</text><text x="400" y="584" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-style="italic" fill="#6f7882">Схематичне зображення</text></svg>

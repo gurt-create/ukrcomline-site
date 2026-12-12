@@ -23,7 +23,8 @@ class Scene:
                 out.append(f'<polygon points="{pts}" fill="{fill}" stroke="{stroke or fill}" stroke-width="1" stroke-linejoin="round"/>')
         return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600"><rect width="800" height="600" fill="#fff"/>
 {chr(10).join(out)}
-<text x="400" y="568" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2c3136">{cap}</text></svg>'''
+<text x="400" y="550" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2c3136">{cap}</text>
+<text x="400" y="584" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-style="italic" fill="#6f7882">Схематичне зображення</text></svg>'''
 
 def box(sc,x0,x1,y0,y1,z0,z1,col,deco=None,edge=None):
     e=edge or shade(col,0.7)

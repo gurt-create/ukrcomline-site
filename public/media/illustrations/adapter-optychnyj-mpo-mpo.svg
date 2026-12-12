@@ -23,4 +23,4 @@
 <polygon points="582.0,399.5 564.4,409.6 564.4,340.5 582.0,330.4" fill="#272a2e" stroke="#26292d" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="514.0,380.5 564.4,409.6 564.4,340.5 514.0,311.5" fill="#373b41" stroke="#26292d" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="550.4,367.2 549.9,362.8 548.2,358.2 545.7,353.9 542.6,350.2 539.1,347.5 535.6,346.1 532.4,346.2 529.9,347.6 528.3,350.3 527.7,354.1 528.3,358.4 529.9,363.0 532.4,367.4 535.6,371.0 539.1,373.7 542.6,375.1 545.7,375.1 548.2,373.6 549.9,370.9" fill="#ffffff" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
-<text x="400" y="568" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2c3136">MPO/MTP – MPO/MTP</text></svg>
+<text x="400" y="550" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2c3136">MPO/MTP – MPO/MTP</text><text x="400" y="584" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-style="italic" fill="#6f7882">Схематичне зображення</text></svg>

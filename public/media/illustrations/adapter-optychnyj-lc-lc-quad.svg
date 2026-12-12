@@ -22,4 +22,4 @@
 <polygon points="594.9,408.6 576.0,419.5 576.0,345.5 594.9,334.6" fill="#1c4488" stroke="#1b4285" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="522.1,388.4 576.0,419.5 576.0,345.5 522.1,314.4" fill="#275fbe" stroke="#1b4285" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="561.1,374.0 560.5,369.4 558.7,364.5 556.0,359.8 552.7,355.9 548.9,353.0 545.2,351.5 541.8,351.6 539.1,353.1 537.4,356.0 536.8,360.0 537.4,364.7 539.1,369.6 541.8,374.3 545.2,378.2 548.9,381.1 552.7,382.5 556.0,382.5 558.7,380.9 560.5,378.0" fill="#ffffff" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
-<text x="400" y="568" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2c3136">LC–LC · квадро</text></svg>
+<text x="400" y="550" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2c3136">LC–LC · квадро</text><text x="400" y="584" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-style="italic" fill="#6f7882">Схематичне зображення</text></svg>

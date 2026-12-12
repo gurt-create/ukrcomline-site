@@ -2,6 +2,9 @@ import sys
 OUTDIR=sys.argv[1]
 src=open(sys.argv[2]).read(); sys.argv=[sys.argv[0],OUTDIR+"/_tmp"]
 exec(src[:src.index("items={}")])
+_svg=svg
+def svg(body,cap):  # pigtail tails reach lower, so both caption lines sit a bit lower than on patchcords
+    return _svg(body,cap).replace('y="550" text-anchor','y="564" text-anchor').replace('y="584" text-anchor','y="590" text-anchor')
 TIA=["#1f5fbf","#f08a24","#2e9e4f","#8a5a2b","#8f979f","#ffffff","#d62f2f","#222222","#f2d23c","#8e44ad","#e46aa6","#3cc1c7"]
 def buf(p,col,w):
     edge="#999" if col=="#ffffff" else "#00000040"

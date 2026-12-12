@@ -12,7 +12,8 @@ def svg(body,cap):
 </defs>
 <rect width="800" height="600" fill="#fff"/>
 {body}
-<text x="400" y="568" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2c3136">{cap}</text>
+<text x="400" y="550" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#2c3136">{cap}</text>
+<text x="400" y="584" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-style="italic" fill="#6f7882">Схематичне зображення</text>
 </svg>'''
 
 def rect(x,y,w,h,fill,rx=3,extra=""):

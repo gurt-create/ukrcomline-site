@@ -8,5 +8,11 @@
     "/media/illustrations/adapter-optychnyj-st-st-simplex.svg"
   ],
   "downloads": [],
-  "order": 6
+  "order": 6,
+  "photos": [
+    {
+      "image": "/media/products/adaptery/adapter-st-st-simplex-metal.jpg",
+      "caption": "Металевий корпус"
+    }
+  ]
 }

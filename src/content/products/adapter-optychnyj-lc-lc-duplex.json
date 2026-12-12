@@ -8,5 +8,19 @@
     "/media/illustrations/adapter-optychnyj-lc-lc-duplex.svg"
   ],
   "downloads": [],
-  "order": 3
+  "order": 3,
+  "photos": [
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-duplex-sm-upc-synij.jpg",
+      "caption": "SM UPC: одномодовий, синій"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-duplex-sm-apc-zelenyj.jpg",
+      "caption": "SM APC: одномодовий, кутове полірування, зелений"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-duplex-mm-om3-akva.jpg",
+      "caption": "MM OM3/OM4: багатомодовий, аква"
+    }
+  ]
 }

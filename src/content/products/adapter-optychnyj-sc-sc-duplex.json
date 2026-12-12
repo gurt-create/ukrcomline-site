@@ -8,5 +8,19 @@
     "/media/illustrations/adapter-optychnyj-sc-sc-duplex.svg"
   ],
   "downloads": [],
-  "order": 1
+  "order": 1,
+  "photos": [
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-duplex-sm-upc-synij.jpg",
+      "caption": "SM UPC: одномодовий, синій"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-duplex-sm-apc-zelenyj.jpg",
+      "caption": "SM APC: одномодовий, кутове полірування, зелений"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-duplex-mm-om3-akva.jpg",
+      "caption": "MM OM3/OM4: багатомодовий, аква"
+    }
+  ]
 }

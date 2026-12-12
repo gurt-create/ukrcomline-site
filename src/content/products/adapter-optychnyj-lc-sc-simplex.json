@@ -8,5 +8,11 @@
     "/media/illustrations/adapter-optychnyj-lc-sc-simplex.svg"
   ],
   "downloads": [],
-  "order": 9
+  "order": 9,
+  "photos": [
+    {
+      "image": "/media/products/adaptery/adapter-lc-sc-simplex-metal.jpg",
+      "caption": "Металевий корпус"
+    }
+  ]
 }

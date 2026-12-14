@@ -57,6 +57,22 @@ def cord(a,b,col_a,col_b,ckind,w,duplex,cap,size):
         ga,ea=placed(a,250,TY,col_a); gb,eb=placed(b,550,TY,col_b)
         pts=((250,ea-4),(250,525),(550,525),(550,eb-4))
         body=draw_cable(ucable(250,ea-4,550,eb-4,525),ckind,w)+ga+gb; dim_pts=pts
+    elif ckind=="round":
+        # outdoor duplex: both fibres in one round jacket, split into two short tails by a breakout sleeve near each end
+        xs_a=[222,278]; xs_b=[522,578]; tw=round(w*0.55); W=round(w*1.3)
+        gs=[placed(a,x,TY,col_a) for x in xs_a]+[placed(b,x,TY,col_b) for x in xs_b]
+        ea=max(e for _,e in gs[:2])-4; eb=max(e for _,e in gs[2:])-4; yj=max(ea,eb)+62
+        body=""
+        for xs,e,c in [(xs_a,ea,250),(xs_b,eb,550)]:
+            for x in xs: body+=draw_cable(f"M{x},{e} C{x},{e+34} {c},{yj-34} {c},{yj}",ckind,tw)
+        dim_pts=((250,yj),(250,530),(550,530),(550,yj))
+        body+=draw_cable(f"M250,{yj} C250,530 550,530 550,{yj}",ckind,W)
+        for c in (250,550):  # breakout sleeve
+            body+=rect(c-(W+12)/2,yj-14,W+12,30,BLK,6)+f'<rect x="{c-(W+12)/2}" y="{yj-14}" width="{W+12}" height="5" rx="2" fill="{GREY}"/>'
+        body+="".join(g for g,_ in gs)
+        if a=="LC": body+=f'<rect x="196" y="{TY+30}" width="108" height="46" rx="6" fill="{col_a}" fill-opacity=".55"/>'
+        if b=="LC": body+=f'<rect x="496" y="{TY+30}" width="108" height="46" rx="6" fill="{col_b}" fill-opacity=".55"/>'
+        w=W
     else:
         xs_a=[222,278]; xs_b=[522,578]; off=(w+3)/2; ca,cb=250,550; bot=500
         gs=[placed(a,x,TY,col_a) for x in xs_a]+[placed(b,x,TY,col_b) for x in xs_b]

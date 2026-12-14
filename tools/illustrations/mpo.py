@@ -78,7 +78,7 @@ def conversion(col,jk,w,size,cap):
     body+=callout(p,0.12,outer(jk,w),size,reach=0.6)
     return svg(body,cap)
 
-def fanout(n_mpo,kind,pairs,duplex,col,jk,ccol,w,size,cap,tails="хвости 2,0 мм"):
+def fanout(n_mpo,kind,pairs,duplex,col,jk,ccol,w,size,cap,tails="хвости Ø 2,0 мм"):
     ga,ea=mpo(150,40,col,sc=1.4)
     sx0,sx1,sy=300,370,478
     p=((150,ea-4),(150,sy),(200,sy),(sx0,sy))

@@ -120,7 +120,6 @@ p{margin:0 0 12px}
 .card .n{margin-top:auto;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;padding-top:6px}
 .card .n em{font-style:normal;color:var(--redink);font-weight:600;white-space:nowrap}
 .sub{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.grid.related{margin-bottom:28px}
 .sub a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:500;font-size:15px}
 .sub a:hover{border-color:var(--ink)}
 

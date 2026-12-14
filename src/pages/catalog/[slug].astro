@@ -5,13 +5,15 @@ import Card from '../../components/Card.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import { md } from '../../lib/md';
 import { balanced } from '../../lib/grid';
-import { categories, childrenOf, productsIn, trail, catUrl, productUrl, excerpt, type Category } from '../../lib/catalog';
+import { categories, bySlug, childrenOf, productsIn, trail, catUrl, productUrl, excerpt, type Category } from '../../lib/catalog';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { slug: c.slug }, props: { cat: c } }));
 }
 const { cat } = Astro.props as { cat: Category };
 const kids = childrenOf(cat.id);
+// "Пов'язані розділи": categories that live elsewhere in the catalogue but belong here too (e.g. MPO patch cords in ЦОД).
+const related = (cat.related || []).map((id) => bySlug.get(id)).filter((c): c is Category => !!c && c.id !== cat.id);
 const items = productsIn(cat.id);
 // "Лише картки підкатегорій": the page shows its subcategories as cards instead of every product inside them.
 const cardsOnly = !!cat.subcategoryCards && kids.length > 0;
@@ -25,6 +27,7 @@ const desc = cat.description ? excerpt(cat.description, 155) : `${cat.name}: ${i
     <div class="wrap">
       {cardsOnly && <div class="grid bal" style={balanced(kids.length)}>{kids.map((k) => <Card href={catUrl(k)} title={k.name} image={k.image} text={k.cardText?.trim()} meta={`${productsIn(k.id).length} поз.`} cta="Перейти →" />)}</div>}
       {!cardsOnly && kids.length > 0 && <nav class="sub" aria-label="Підкатегорії">{kids.map((k) => <a href={catUrl(k)}>{k.name} ({productsIn(k.id).length})</a>)}</nav>}
+      {related.length > 0 && <div class="grid related">{related.map((r) => <Card href={catUrl(r)} title={r.name} image={r.image} text={r.cardText?.trim()} meta={`${productsIn(r.id).length} поз.`} cta="Перейти →" />)}</div>}
       {!cardsOnly && <div class="grid">
         {items.map((p) => <Card href={productUrl(p)} title={p.name} image={p.images[0]} text={excerpt(p.short || p.description, 110)} cta="Запит ціни →" />)}
       </div>}

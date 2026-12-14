@@ -1,0 +1,18 @@
+{
+  "name": "Розгалужувачі MPO → LC/SC (fan-out)",
+  "slug": "patchkordy-mpo-fan-out",
+  "main": false,
+  "image": "",
+  "cardText": "",
+  "description": "",
+  "subcategories": [],
+  "products": [
+    "patchkord-mpo-8-4-lc-duplex",
+    "patchkord-mpo-12-6-lc-duplex",
+    "patchkord-mpo-12-12-sc",
+    "patchkord-mpo-16-8-lc-duplex",
+    "patchkord-mpo-24-12-lc-duplex"
+  ],
+  "order": 2,
+  "info": "  ▸ 5 товарів"
+}

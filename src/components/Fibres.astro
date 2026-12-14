@@ -9,7 +9,9 @@ const { variant = 'hero' } = Astro.props;
   // the front-left, drawn as a light outline on the navy band with one detail in brand red. The patch cords come
   // straight out of the ports towards the viewer and only then sweep away; glowing dots of light run along them.
   const INK = '#eef3f9';                 // outline colour (the icons' currentColor on dark)
-  const CORD = '#8fa8c9';                // cords: same line, quieter
+  // Cords and connectors in the fibre colour code (TIA-598), the same 12 colours as the stripe and the PDFs.
+  // Black and grey are lifted a little so they still read on the navy band.
+  const FIBRE = ['#1f6fd1', '#f28c28', '#2ea44f', '#8b5a2b', '#8a95a0', '#e4e8ec', '#d71920', '#5b636d', '#f5c400', '#7d3cc8', '#f08fb0', '#2ec4c9'];
   const RED = '#d71920';
   const BG = '#0f2747';
   const HOT = 6;                         // the port shown in red (the icons' single red detail)
@@ -105,6 +107,9 @@ const { variant = 'hero' } = Astro.props;
     }
 
     const hotI = LINK >= 0 ? LINK : HOT;  // the red cord; in the side layout it is the one that continues the rule
+    // Colour order runs blue, orange, green... along the ports; if the red cord is not the 7th port, red swaps
+    // places with the colour that would have been there.
+    const fib = (i: number) => FIBRE[i === hotI ? 6 : i === 6 ? hotI : i];
 
     // Ports (adapters) and port-number ticks.
     const pu = (i: number) => zu + gap * (i + .5);
@@ -132,7 +137,7 @@ const { variant = 'hero' } = Astro.props;
         link += `<g filter="url(#${id('glow')})">` + [0, 1, 2].map((j) => `<path class="pulse" pathLength="600" d="${dl}" ${line} stroke="#ff5a5f" stroke-width="${dot}" style="animation-delay:${f(-j * 1.4)}s"/>`).join('') + '</g>';
         continue;
       }
-      cords += `<path d="${d}" ${line} stroke="${hot ? RED : CORD}" stroke-opacity="${hot ? 1 : .55}" stroke-width="${hot ? lw : cw}"/>`;
+      cords += `<path d="${d}" ${line} stroke="${fib(i)}" stroke-opacity="${hot ? 1 : .9}" stroke-width="${hot ? lw : cw * 1.2}"/>`;
       for (const j of [0, 1]) {
         sparks += `<path class="pulse" pathLength="600" d="${d}" ${line} stroke="${hot ? '#ff5a5f' : '#dff1ff'}" stroke-width="${dot}" style="animation-delay:${f(-(i * .53 + j * 2.1) % 4.2)}s"/>`;
       }
@@ -146,7 +151,7 @@ const { variant = 'hero' } = Astro.props;
 
     // Plugged connectors: body box and tapered boot extruded out of the port, drawn right to left (left is nearer).
     for (let i = n - 1; i >= 0; i--) {
-      const c = i === hotI ? RED : INK, u = pu(i);
+      const c = fib(i), u = pu(i);
       const bu = aw * .56, bv = ah * .72, tu = aw * .34, tip = cw * 1.4;
       const back = quad(u - bu / 2, PH / 2 - bv / 2, bu, bv, 0), front = quad(u - bu / 2, PH / 2 - bv / 2, bu, bv, L1);
       const bootA = quad(u - tu / 2, PH / 2 - tu / 2, tu, tu, L1), bootB = quad(u - tip / 2, PH / 2 - tip / 2, tip, tip, L1 + L2);

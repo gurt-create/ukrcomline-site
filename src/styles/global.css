@@ -118,6 +118,26 @@ p{margin:0 0 12px}
 .card:hover .ph.icon img{transform:scale(1.06)}
 .card .bd p{font-size:14px;color:var(--mute);margin:0}
 .card .n{margin-top:auto;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;padding-top:6px}
+.cat-banner{display:grid;grid-template-columns:calc((100% - 48px) / 4) minmax(0,1fr) calc((100% - 48px) / 4);margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;transition:border-color .15s}
+.cat-banner:hover{border-color:var(--ink)}
+.cat-banner .ic{background:var(--plane);display:grid;place-items:center;min-height:190px}
+.cat-banner .ic img{width:min(130px,62%);height:auto;transition:transform .15s}
+.cat-banner:hover .ic img{transform:scale(1.06)}
+.cat-banner .bd{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px 28px}
+.cat-banner h3 a{color:inherit;text-decoration:none}
+.cat-banner h3 a:hover{color:var(--redink)}
+.cat-banner .bd p{font-size:15px;color:var(--mute);margin:0}
+.cat-banner .subs{display:flex;flex-wrap:wrap;gap:8px}
+.cat-banner .subs a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:500;font-size:14px;color:var(--ink)}
+.cat-banner .subs a:hover{border-color:var(--ink)}
+.cat-banner .subs span{color:var(--mute);margin-left:2px}
+.cat-banner .n{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.cat-banner .n a{color:var(--redink);font-weight:600;text-decoration:none;white-space:nowrap}
+.cat-banner .art{display:grid;place-items:center;border-left:1px solid var(--line)}
+.cat-banner .art img{width:100%;height:100%;max-height:220px;object-fit:contain;padding:8px}
+@media(max-width:1075px){.cat-banner{grid-template-columns:calc((100% - 32px) / 3) minmax(0,1fr)}.cat-banner .art{display:none}}
+@media(max-width:801px){.cat-banner{grid-template-columns:calc((100% - 16px) / 2) minmax(0,1fr)}.cat-banner .bd{padding:14px 16px 16px}}
+@media(max-width:528px){.cat-banner{grid-template-columns:minmax(0,1fr)}.cat-banner .ic{min-height:0;aspect-ratio:4/3}}
 .card .n em{font-style:normal;color:var(--redink);font-weight:600;white-space:nowrap}
 .sub{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .sub a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:500;font-size:15px}

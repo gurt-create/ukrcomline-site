@@ -10,6 +10,14 @@ const feature = products.find((p) => p.slug === home.featureProduct);
 // Patch cords block under ODF Line: the subcategory cards of "Оптичні патчкорди, пігтейли, адаптери".
 const patchParent = bySlug.get('opticheskie-komponenty');
 const patchCats = patchParent ? childrenOf(patchParent.id) : [];
+// PREVIEW: two layouts of the 9 catalogue cards, chosen at build time (PUBLIC_HOME_LAYOUT=five | banner).
+const layout = import.meta.env.PUBLIC_HOME_LAYOUT === 'five' ? 'five' : 'banner';
+// "banner": the splitters get a full-width banner under a 4 + 4 grid of the other categories.
+const banner = layout === 'banner' ? bySlug.get('optychni-splittery-pon') : undefined;
+const gridCats = topCategories.filter((c) => c !== banner);
+const bannerKids = banner ? childrenOf(banner.id) : [];
+// "five": 5 + 4 from 1076 px (where the balanced grid would give 3 × 3).
+const gridStyle = layout === 'five' ? balanced(gridCats.length).replace(/--c4:\d+/, '--c4:5') : balanced(gridCats.length);
 ---
 <Base>
   <section class="band hero">
@@ -45,9 +53,19 @@ const patchCats = patchParent ? childrenOf(patchParent.id) : [];
   <section class="band">
     <div class="wrap">
       <div class="head"><h2>Каталог продукції</h2><p>{home.catalogNote}</p></div>
-      <div class="grid bal" style={balanced(topCategories.length)}>
-        {topCategories.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} icon={c.icon} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
+      <div class="grid bal" style={gridStyle}>
+        {gridCats.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} icon={c.icon} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
       </div>
+      {banner && <div class="cat-banner">
+        <a class="ic" href={catUrl(banner)} tabindex="-1" aria-hidden="true">{banner.icon && <img src={banner.icon} width="150" height="150" alt="" />}</a>
+        <div class="bd">
+          <h3><a href={catUrl(banner)}>{banner.name}</a></h3>
+          {banner.cardText && <p>{banner.cardText}</p>}
+          <div class="subs">{bannerKids.map((k) => <a href={catUrl(k)}>{k.name} <span>{productsIn(k.id).length}</span></a>)}</div>
+          <span class="n"><span>{productsIn(banner.id).length} поз.</span><a href={catUrl(banner)}>Перейти →</a></span>
+        </div>
+        <a class="art" href={catUrl(banner)} tabindex="-1" aria-hidden="true"><img src={banner.image} alt="" loading="lazy" decoding="async" /></a>
+      </div>}
     </div>
   </section>
 

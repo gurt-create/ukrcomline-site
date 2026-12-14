@@ -45,12 +45,12 @@ def conn(kind,x,y,d,col,ring="#c0392b"):
         s+=R(0,16,y,10,CER,2)+R(12,58,y,40,GREY,6)+f'<rect x="{min(cx(24),cx(40))}" y="{y-20}" width="16" height="8" fill="{GREY_D}"/>'
         s+=boot(cx(58),y,-d,66,22,12,col); end=cx(124)
     elif kind=="HSC":  # hardened SC/APC
-        s+=R(0,20,y,14,CER,2)+R(14,40,y,46,GREEN,4)+R(36,120,y,62,BLK,8)+"".join(f'<line x1="{cx(44+k*7)}" y1="{y-28}" x2="{cx(44+k*7)}" y2="{y+28}" stroke="{BLK_L}" stroke-width="3"/>' for k in range(6))
+        s+=R(0,20,y,14,CER,2)+R(14,40,y,46,col,4)+R(36,120,y,62,BLK,8)+"".join(f'<line x1="{cx(44+k*7)}" y1="{y-28}" x2="{cx(44+k*7)}" y2="{y+28}" stroke="{BLK_L}" stroke-width="3"/>' for k in range(6))
         s+=R(120,132,y,54,ring,3)+boot(cx(132),y,-d,56,34,16,BLK); end=cx(188)
     elif kind=="HMSC":
-        s+=R(0,20,y,14,CER,2)+R(14,40,y,40,GREEN,4)+R(36,104,y,48,BLK,14)+R(104,116,y,44,GREY,3)+boot(cx(116),y,-d,56,30,16,BLK); end=cx(172)
+        s+=R(0,20,y,14,CER,2)+R(14,40,y,40,col,4)+R(36,104,y,48,BLK,14)+R(104,116,y,44,GREY,3)+boot(cx(116),y,-d,56,30,16,BLK); end=cx(172)
     elif kind=="HLC2":  # hardened LC duplex (ODVA)
-        s+=R(0,18,y-9,8,CER,2)+R(0,18,y+9,8,CER,2)+R(12,44,y,46,BLUE,4)+R(40,128,y,66,BLK,10)+R(128,140,y,58,GREY,3)
+        s+=R(0,18,y-9,8,CER,2)+R(0,18,y+9,8,CER,2)+R(12,44,y,46,col,4)+R(40,128,y,66,BLK,10)+R(128,140,y,58,GREY,3)
         s+="".join(f'<line x1="{cx(50+k*7)}" y1="{y-30}" x2="{cx(50+k*7)}" y2="{y+30}" stroke="{BLK_L}" stroke-width="3"/>' for k in range(6))
         s+=boot(cx(140),y,-d,60,40,20,BLK); end=cx(200)
     elif kind=="MPO":

@@ -125,6 +125,8 @@ out("hardened-mpo","MPO","MPO","round",20,"Ø 6–8 мм","посилений MP
 out("ftta-odva-lc-duplex","HLC2","LC","round",20,"Ø 5,0–7,0 мм","посилений LC-дуплекс (ODVA) – LC-дуплекс","",BLUE,[],"","")
 out("ftta-lc-duplex-breakout","LC","LC","round",20,"Ø 5,0–7,0 мм","LC-дуплекс – LC-дуплекс · FTTA","",BLUE,[],"","",duplex=True)
 
+CUSTOM_CAP="Індивідуальне замовлення: конектори чорні, в колір кабелю, для будь-якого волокна (одномодового SM чи багатомодового MM) і полірування (UPC чи APC)"
+CUSTOM_LINE="**Індивідуальне замовлення:** конектори в колір кабелю (чорні), для будь-якого типу волокна (одномодове SM чи багатомодове MM) і полірування (UPC чи APC)."
 n=0
 for slug,p in PRODUCTS.items():
     a,b,kind,w,dx=p["a"],p["b"],p["kind"],p["w"],p["duplex"]
@@ -142,6 +144,10 @@ for slug,p in PRODUCTS.items():
         jw=jword if kind is None else p["jacket"]
         cap=f"{head}, {conns} {cword}, {jw}"
         photos.append({"image":f"/media/illustrations/patchkordy/{slug}-{suf}.svg","caption":cap})
+    if kind is not None:  # outdoor: connectors in the cable colour, made to order
+        pic_cap="Чорні конектори, в колір кабелю · під замовлення"
+        open(f"{VAR_DIR}/{slug}-chorni-konektory.svg","w").write(cord(a,b,BLK,BLK,kind,w,dx,pic_cap,p["size"])); n+=1
+        photos.append({"image":f"/media/illustrations/patchkordy/{slug}-chorni-konektory.svg","caption":CUSTOM_CAP})
     if PRODUCTS_DIR:
         f=f"{PRODUCTS_DIR}/{slug}.json"; d=json.load(open(f))
         if photos: d["photos"]=photos
@@ -153,6 +159,9 @@ for slug,p in PRODUCTS.items():
             line=f"**Колір конекторів:** {p['colours']}"
             desc=re.sub(r"\n\n\*\*Колір конекторів:\*\*[^\n]*","",desc)
             desc=desc.replace("\n\n**Довжина:**",f"\n\n{line}\n\n**Довжина:**",1) if "\n\n**Довжина:**" in desc else desc+f"\n\n{line}"
+        desc=re.sub(r"\n\n\*\*Індивідуальне замовлення:\*\*[^\n]*","",desc)
+        if kind is not None:
+            desc=desc.replace("\n\n**Довжина:**",f"\n\n{CUSTOM_LINE}\n\n**Довжина:**",1) if "\n\n**Довжина:**" in desc else desc+f"\n\n{CUSTOM_LINE}"
         d["description"]=desc
         json.dump(d,open(f,"w"),ensure_ascii=False,indent=2); open(f,"a").write("\n")
 print(n)

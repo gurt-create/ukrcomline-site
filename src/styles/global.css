@@ -256,9 +256,9 @@ dl.spec dd{margin:0;font-weight:500}
 .perm{margin-top:14px;word-break:break-all}
 .qf-err{color:#ffb4b4;margin:10px 0 0;font-size:15px}.qf-err a{color:#fff}
 
-/* fibre colour code stripe (TIA-598), the same 12 colours as in the PDF documents:
+/* fibre colour code stripe (TIA-598), the PDF documents' colours without white (it vanished on the white header):
    a thin line under the main menu (stays visible while scrolling) and on top of the footer */
-:root{--fibre:linear-gradient(90deg,#1f6fd1 0 8.333%,#f28c28 0 16.667%,#2ea44f 0 25%,#8b5a2b 0 33.333%,#7a8590 0 41.667%,#e4e8ec 0 50%,#d71920 0 58.333%,#3a3f45 0 66.667%,#f5c400 0 75%,#7d3cc8 0 83.333%,#f08fb0 0 91.667%,#2ec4c9 0)}
+:root{--fibre:linear-gradient(90deg,#1f6fd1 0 9.091%,#f28c28 0 18.182%,#2ea44f 0 27.273%,#8b5a2b 0 36.364%,#7a8590 0 45.455%,#d71920 0 54.545%,#3a3f45 0 63.636%,#f5c400 0 72.727%,#7d3cc8 0 81.818%,#f08fb0 0 90.909%,#2ec4c9 0)}
 .site-h{border-bottom:0}
 .site-h::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--fibre)}
 .site-f{border-top:6px solid;border-image:var(--fibre) 1}

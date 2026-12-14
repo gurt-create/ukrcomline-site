@@ -54,7 +54,7 @@ def badge(x, y, letter):
 
 
 def duplex(cross):
-    """cross=True: A-B (crossover). Both ends drawn the same way up: A on top, B below."""
+    """cross=True: A-B (standard). End 2 is turned over, so A-B fibres run straight and A-A cross."""
     W, H = 760, 230
     ya, yb = 92, 156
     lx, rx = 34, W - 34               # ferrule tips
@@ -69,10 +69,11 @@ def duplex(cross):
         d = f"M{lx + 110},{y0} L{x0},{y0} C{mx},{y0} {mx},{y1} {x1},{y1} L{rx - 110},{y1}"
         return (f'<path d="{d}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="9" stroke-linecap="round"/>'
                 f'<path d="{d}" fill="none" stroke="{col}" stroke-width="6" stroke-linecap="round"/>')
+    # End 2 is drawn turned over, as a cord lying flat: B on top, A below.
     if cross:
-        b.append(fibre(ya, yb, FIB_A)); b.append(fibre(yb, ya, FIB_B))
-    else:
         b.append(fibre(ya, ya, FIB_A)); b.append(fibre(yb, yb, FIB_B))
+    else:
+        b.append(fibre(ya, yb, FIB_A)); b.append(fibre(yb, ya, FIB_B))
     # connectors + duplex clip
     for x, flip in ((lx, False), (rx, True)):
         s = -1 if flip else 1
@@ -81,12 +82,13 @@ def duplex(cross):
         b.append(lc(x, ya, flip)); b.append(lc(x, yb, flip))
         b.append(f'<rect x="{cx0}" y="{ya - 20}" width="{cx1 - cx0}" height="{yb - ya + 40}" rx="4" fill="none" stroke="#9aa8b8" stroke-width="1.5"/>')
         bx = x + s * 140
-        b.append(badge(bx, ya - 24, "A")); b.append(badge(bx, yb + 26, "B"))
+        top, bot = ("B", "A") if flip else ("A", "B")
+        b.append(badge(bx, ya - 24, top)); b.append(badge(bx, yb + 26, bot))
         # Tx / Rx beside the ferrules
         tx = x - s * 6
         anchor = "end" if not flip else "start"
-        b.append(text(tx, ya + 5, "Tx", 14, MUTE, 700, anchor))
-        b.append(text(tx, yb + 5, "Rx", 14, MUTE, 700, anchor))
+        b.append(text(tx, ya + 5, "Rx" if flip else "Tx", 14, MUTE, 700, anchor))
+        b.append(text(tx, yb + 5, "Tx" if flip else "Rx", 14, MUTE, 700, anchor))
     # verdict in the middle
     mid = W / 2
     if cross:
@@ -94,8 +96,8 @@ def duplex(cross):
     else:
         b.append(text(mid, 30, "Tx → Tx  ✗", 17, BAD, 800))
     b.append(text(mid, H - 14, "A → B,  B → A" if cross else "A → A,  B → B", 16, INK, 700))
-    title = ("Дуплексний патчкорд A–B (кросовий): A на одному кінці з'єднано з B на іншому"
-             if cross else "Дуплексний патчкорд A–A (прямий): A з'єднано з A, B з B")
+    title = ("Дуплексний патчкорд A–B (стандартний): A на одному кінці з'єднано з B на іншому"
+             if cross else "Дуплексний патчкорд A–A: A з'єднано з A, B з B")
     return svg(W, H, "".join(b), title)
 
 

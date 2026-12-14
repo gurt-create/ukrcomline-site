@@ -28,3 +28,9 @@ python3 tools/illustrations/patchcord_colors.py public/media/illustrations tools
 ```sh
 python3 tools/illustrations/mpo.py public/media/illustrations tools/illustrations/patchcords_and_flat_adapters.py tools/illustrations/patchcord_colors.py src/content/products
 ```
+
+Схеми полярності (дуплекс A–B / A–A, MPO тип A / B / C) для текстів під картками категорій патчкордів:
+
+```sh
+python3 tools/illustrations/polarity.py public/media/illustrations
+```

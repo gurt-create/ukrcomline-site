@@ -15,8 +15,9 @@ python3 tools/illustrations/adapters_isometric.py public/media/illustrations   #
 python3 tools/illustrations/pigtails.py public/media/illustrations tools/illustrations/patchcords_and_flat_adapters.py
 ```
 
-Кольорові варіанти патчкорда для каруселі на сторінці товару (поки лише LC-LC симплекс 2,0 мм):
+Патчкорди з розмірною виноскою діаметра оболонки і кольорові варіанти для каруселі на сторінках товарів
+(перезаписує головні ілюстрації патчкордів після першого скрипта, оновлює `photos` і рядок «Колір конекторів» у товарах):
 
 ```sh
-python3 tools/illustrations/patchcord_colors.py public/media/illustrations/patchkordy tools/illustrations/patchcords_and_flat_adapters.py
+python3 tools/illustrations/patchcord_colors.py public/media/illustrations tools/illustrations/patchcords_and_flat_adapters.py src/content/products
 ```

@@ -154,6 +154,13 @@ p{margin:0 0 12px}
 .prose table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0 18px;display:block;overflow-x:auto}
 .prose td,.prose th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
 .prose a{color:var(--redink)}
+.prose figure.pol{margin:14px 0 18px}
+.prose figure.pol a{display:block;cursor:zoom-in}
+.prose figure.pol img{width:100%;margin:0;border:1px solid var(--line);border-radius:8px}
+.prose figure.pol figcaption{font-size:14px;line-height:1.5;color:var(--mute);margin-top:6px}
+.prose figure.pol figcaption b{color:var(--ink)}
+.prose .pol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px;margin:14px 0}
+.prose .pol-grid figure.pol{margin:0}
 .prose.wide{max-width:none}
 .prose.gallery-like{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px 24px}
 

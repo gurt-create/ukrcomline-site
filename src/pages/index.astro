@@ -82,19 +82,3 @@ const patchCats = patchParent ? childrenOf(patchParent.id) : [];
   <QuoteForm />
 </Base>
 
-<script>
-  // Preview only: try the fibre colour stripe in three places (?smuzhka=a|b|c). A small switcher sits bottom-left.
-  const pick = (new URLSearchParams(location.search).get('smuzhka') || 'a').toLowerCase();
-  const v = ['a', 'b', 'c'].includes(pick) ? pick : 'a';
-  document.documentElement.dataset.smuzhka = v;
-  const box = document.createElement('nav');
-  box.className = 'smuzhka-pick'; box.setAttribute('aria-label', 'Варіант смужки');
-  box.append('Смужка:');
-  for (const k of ['a', 'b', 'c']) {
-    const a = document.createElement('a');
-    a.href = `?smuzhka=${k}`; a.textContent = k.toUpperCase();
-    if (k === v) a.setAttribute('aria-current', 'true');
-    box.append(a);
-  }
-  document.body.append(box);
-</script>

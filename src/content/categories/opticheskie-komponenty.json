@@ -4,16 +4,17 @@
   "main": true,
   "image": "/media/uploads/patchcords_in_data_center.jpg",
   "icon": "/media/icons/categories/patchkordy.svg",
-  "cardText": "Патчкорди LC, SC, FC, пігтейли LC, SC, FC, адаптери.",
+  "cardText": "Патчкорди LC, SC, FC, MPO/MTP, пігтейли LC, SC, FC, адаптери.",
   "description": "",
   "subcategories": [
     "patchkordy-vnutrishni",
     "patchkordy-zovnishni",
+    "patchkordy-mpo",
     "pigtejly",
     "optychni-adaptery"
   ],
   "subcategoryCards": true,
   "products": [],
   "order": 55,
-  "info": "  ▸ 4 підкатегорії"
+  "info": "  ▸ 5 підкатегорій"
 }

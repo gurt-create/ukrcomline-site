@@ -21,3 +21,10 @@ python3 tools/illustrations/pigtails.py public/media/illustrations tools/illustr
 ```sh
 python3 tools/illustrations/patchcord_colors.py public/media/illustrations tools/illustrations/patchcords_and_flat_adapters.py src/content/products
 ```
+
+Патчкорди та збірки MPO/MTP (магістральні, конверсійні, fan-out, шлейф) з кольоровими варіантами для каруселі
+(використовує функції з двох скриптів вище, оновлює `photos` у товарах MPO):
+
+```sh
+python3 tools/illustrations/mpo.py public/media/illustrations tools/illustrations/patchcords_and_flat_adapters.py tools/illustrations/patchcord_colors.py src/content/products
+```

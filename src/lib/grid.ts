@@ -4,3 +4,8 @@
 export function balanced(n: number): string {
   return [5, 4, 3, 2].map((m) => `--c${m}:${Math.max(1, Math.ceil(n / Math.ceil(n / m)))}`).join(';');
 }
+
+// Plain grid of up to `max` columns (fewer on narrow screens): full rows, an incomplete last row stays on the left (.grid.bal.left).
+export function upTo(max: number): string {
+  return [5, 4, 3, 2].map((m) => `--c${m}:${Math.min(m, max)}`).join(';');
+}

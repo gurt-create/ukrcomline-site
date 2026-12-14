@@ -4,7 +4,7 @@ import Fibres from '../components/Fibres.astro';
 import Card from '../components/Card.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import home from '../data/home.json';
-import { balanced } from '../lib/grid';
+import { balanced, upTo } from '../lib/grid';
 import { topCategories, productsIn, products, catUrl, bySlug, childrenOf } from '../lib/catalog';
 const feature = products.find((p) => p.slug === home.featureProduct);
 // Patch cords block under ODF Line: the subcategory cards of "Оптичні патчкорди, пігтейли, адаптери".
@@ -45,7 +45,7 @@ const patchCats = patchParent ? childrenOf(patchParent.id) : [];
   <section class="band">
     <div class="wrap">
       <div class="head"><h2>Каталог продукції</h2><p>{home.catalogNote}</p></div>
-      <div class="grid bal" style={balanced(topCategories.length)}>
+      <div class="grid bal left" style={upTo(4)}>
         {topCategories.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} icon={c.icon} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
       </div>
     </div>
@@ -81,4 +81,3 @@ const patchCats = patchParent ? childrenOf(patchParent.id) : [];
 
   <QuoteForm />
 </Base>
-

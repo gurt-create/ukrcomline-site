@@ -101,8 +101,9 @@ p{margin:0 0 12px}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
 .head p{max-width:60ch;color:var(--mute);margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-/* balanced category grid (src/lib/grid.ts): same column breakpoints as .grid (cards ≥230px), rows filled evenly, last row centred */
+/* balanced category grid (src/lib/grid.ts): same column breakpoints as .grid (cards ≥230px), rows filled evenly, last row centred (.left: last row on the left) */
 .grid.bal{display:flex;flex-wrap:wrap;justify-content:center;--c:1}
+.grid.bal.left{justify-content:flex-start}
 .grid.bal>*{flex:0 0 calc((100% - (var(--c) - 1) * 16px) / var(--c));min-width:0}
 @media(min-width:529px){.grid.bal{--c:var(--c2)}}
 @media(min-width:802px){.grid.bal{--c:var(--c3)}}

@@ -9,6 +9,19 @@ OUT=sys.argv[1]; BASE=open(sys.argv[2]).read(); COLS=open(sys.argv[3]).read()
 PRODUCTS_DIR=sys.argv[4] if len(sys.argv)>4 else None
 exec(BASE[:BASE.index("items={}")])
 exec(COLS[COLS.index("def dark("):COLS.index("BEIGE=")])
+_callout=callout
+def callout(pts,t,width,text,reach=1.6):
+    """Same callout; a shorter leader (reach) keeps the shelf clear of the fan-out tails."""
+    out=_callout(pts,t,width,text)
+    if reach==1.6: return out
+    (cx,cy),(tx,ty)=bez(pts,t); n=(tx*tx+ty*ty)**.5; nx,ny=ty/n,-tx/n
+    if nx<0: nx,ny=-nx,-ny
+    r=width/2; ext=34; bx,by=cx+nx*r,cy+ny*r
+    old=(bx+nx*ext*1.6,by+ny*ext*1.6); new=(bx+nx*ext*reach,by+ny*ext*reach)
+    for a,b in ((f"{old[0]:.1f}",f"{new[0]:.1f}"),(f"{old[1]:.1f}",f"{new[1]:.1f}")): out=out.replace(a,b)
+    shelf=max(118,len(text)*12.5+12)
+    out=out.replace(f'x2="{old[0]+shelf:.1f}"',f'x2="{new[0]+shelf:.1f}"').replace(f'x="{old[0]+6:.1f}"',f'x="{new[0]+6:.1f}"')
+    return out
 VAR_DIR=os.path.join(OUT,"patchkordy"); os.makedirs(VAR_DIR,exist_ok=True)
 
 ERIKA="#a8336f"; LIME="#9bc53d"; FERRULE="#e8e2d6"
@@ -62,7 +75,7 @@ def conversion(col,jk,w,size,cap):
         g,e=mpo(X,40,col,sc=1.2)
         tails+=draw_cable(f"M{sx1-4},{sy} C{X-40},{sy} {X},{sy-40} {X},{e-4}",jk,round(w*.75))+g+label(X,"MPO-12")
     body+=tails+sleeve(sx0-6,sx1+6,sy,w+14)+ga+label(190,"MPO-24")
-    body+=callout(p,0.12,outer(jk,w),size)
+    body+=callout(p,0.12,outer(jk,w),size,reach=0.6)
     return svg(body,cap)
 
 def fanout(n_mpo,kind,pairs,duplex,col,jk,ccol,w,size,cap,tails="хвости 2,0 мм"):
@@ -70,7 +83,7 @@ def fanout(n_mpo,kind,pairs,duplex,col,jk,ccol,w,size,cap,tails="хвости 2,
     sx0,sx1,sy=300,370,478
     p=((150,ea-4),(150,sy),(200,sy),(sx0,sy))
     body=draw_cable(f"M150,{ea-4} C150,{sy} 200,{sy} {sx0},{sy}",jk,w)
-    x0,x1=420,742; step=(x1-x0)/max(pairs-1,1)
+    x0,x1=455,742; step=(x1-x0)/max(pairs-1,1)
     k=min(0.62,(step*0.86)/(112 if duplex else 64))
     if pairs<=4: k=0.6
     conns=""; tw=max(3,round(10*k*1.1)); tl=""
@@ -81,7 +94,7 @@ def fanout(n_mpo,kind,pairs,duplex,col,jk,ccol,w,size,cap,tails="хвости 2,
         for tx in txs:
             tl+=draw_cable(f"M{tx:.1f},{e-2:.1f} C{tx:.1f},{sy-60} {sx1+30},{sy} {sx1-4},{sy}",jk,tw)
     body+=tl+sleeve(sx0-6,sx1+6,sy,w+14)+conns+ga+label(150,f"MPO-{n_mpo}")
-    body+=callout(p,0.12,outer(jk,w),size)
+    body+=callout(p,0.12,outer(jk,w),size,reach=0.6)
     body+=f'<text x="{sx1+16}" y="{sy+36}" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-style="italic" fill="#6f7882">{tails}</text>'
     return svg(body,cap)
 

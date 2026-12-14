@@ -50,6 +50,17 @@ def callout(pts,t,width,text):
             +arrow(ax,ay,nx,ny)+arrow(bx,by,-nx,-ny)
             +f'<text x="{ox+6:.1f}" y="{oy-8:.1f}" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="{INK}">{text}</text>')
 
+def duplex_clip(kind,c,TY,col):
+    """Semi-transparent clip that holds the two connectors of a duplex pair together."""
+    if kind=="LC": return f'<rect x="{c-54}" y="{TY+30}" width="108" height="46" rx="6" fill="{col}" fill-opacity=".55"/>'
+    if kind=="SC": return f'<rect x="{c-68}" y="{TY+44}" width="136" height="44" rx="6" fill="{col}" fill-opacity=".55"/>'
+    return ""
+
+END_NAMES={"HSC":"посилений SC","HMSC":"посилений Mini-SC","HLC2":"посилений LC","MPO":"MPO"}
+def end_label(x,kind):
+    return (f'<text x="{x}" y="26" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" '
+            f'font-weight="700" fill="{INK}">{END_NAMES.get(kind,kind)}</text>')
+
 def cord(a,b,col_a,col_b,ckind,w,duplex,cap,size):
     """Same layout as patchcord() in patchcords_and_flat_adapters.py, plus the size callout."""
     TY=40
@@ -70,8 +81,7 @@ def cord(a,b,col_a,col_b,ckind,w,duplex,cap,size):
         for c in (250,550):  # breakout sleeve
             body+=rect(c-(W+12)/2,yj-14,W+12,30,BLK,6)+f'<rect x="{c-(W+12)/2}" y="{yj-14}" width="{W+12}" height="5" rx="2" fill="{GREY}"/>'
         body+="".join(g for g,_ in gs)
-        if a=="LC": body+=f'<rect x="196" y="{TY+30}" width="108" height="46" rx="6" fill="{col_a}" fill-opacity=".55"/>'
-        if b=="LC": body+=f'<rect x="496" y="{TY+30}" width="108" height="46" rx="6" fill="{col_b}" fill-opacity=".55"/>'
+        body+=duplex_clip(a,250,TY,col_a)+duplex_clip(b,550,TY,col_b)
         w=W
     else:
         xs_a=[222,278]; xs_b=[522,578]; off=(w+3)/2; ca,cb=250,550; bot=500
@@ -85,9 +95,9 @@ def cord(a,b,col_a,col_b,ckind,w,duplex,cap,size):
             body+=draw_cable(path,ckind,w)
             if sgn==-1: dim_pts=((pa,yj),(pa,b2),(pb,b2),(pb,yj))
         body+="".join(g for g,_ in gs)
-        if a=="LC": body+=f'<rect x="196" y="{TY+30}" width="108" height="46" rx="6" fill="{col_a}" fill-opacity=".55"/>'
-        if b=="LC": body+=f'<rect x="496" y="{TY+30}" width="108" height="46" rx="6" fill="{col_b}" fill-opacity=".55"/>'
+        body+=duplex_clip(a,250,TY,col_a)+duplex_clip(b,550,TY,col_b)
     if size: body+=callout(dim_pts,0.8,outer(ckind,w),size)
+    if a!=b: body+=end_label(250,a)+end_label(550,b)   # hybrid: name the connector over each end
     return svg(body,cap)
 
 BEIGE="#d8c7a0"; ORANGE="#f08a24"; ERIKA="#a8336f"; LIME="#9bc53d"

@@ -1,0 +1,193 @@
+{
+  "name": "Патчкорд оптичний MPO–MPO магістральний, 8–24 волокна",
+  "slug": "patchkord-mpo-mpo",
+  "sku": "",
+  "short": "Магістральні патчкорди MPO–MPO (MTP) на 8, 12, 16 і 24 волокна, F–F або M–F, оболонка 3,0 або 4,5 мм. Одномодові та багатомодові, полярність A, B або C. Для ЦОД, касет MPO–LC і паралельних трансиверів. Довжина під замовлення.",
+  "description": "**Конектори:** MPO-8, MPO-12, MPO-16 або MPO-24 з обох боків (MPO або MTP); усі варіанти в таблиці модифікацій нижче\n\n**Тип:** магістральний (trunk), 8, 12, 16 або 24 волокна\n\n**Ферула:** MT-12 (1 ряд × 12 отворів; у MPO-8 задіяно 8 крайніх волокон, 4 центральні вільні), MT-16 (1 ряд × 16, ширша, штифти на 5,3 мм замість 4,6 мм) або MT-24 (2 ряди × 12)\n\n**Стать:** зазвичай F–F, без штифтів з обох боків: стикується з портами трансиверів і касет MPO, які мають штифти (male). Варіант M–F (штифти з одного боку) потрібен там, де порт без штифтів: деякі касети, панелі, подовження наявного кабелю. Варіант M–M виготовляється під проєкт: з трансиверами і стандартними касетами він не стикується.\n\n**Полярність (TIA-568):** тип A (пряма, волокно 1 → 1), тип B (дзеркальна, 1 → 12, найпоширеніша для паралельних 40G–400G) або тип C (попарна перехресна заміна; для MPO-8 і MPO-16 лише A або B).\n\n**Оболонка:** кругла 3,0 мм або міцніша 4,5 мм для прокладання поза шафою (MPO-12, MPO-24)\n\n**Тип волокна на вибір:**\n\n- Одномодове SM OS2 (G.652D / G.657A1), оболонка жовта\n- Багатомодове MM OM3, оболонка аква\n- Багатомодове MM OM4, оболонка аква або буряково-пурпурова (Erika Violet)\n- Багатомодове MM OM5, оболонка лайм\n\n**Полірування:**\n\n- SM: APC 8° (основний варіант) або UPC\n- MM: UPC (плоский торець)\n- MPO-16: APC 8° для всіх типів волокна (так задано стандартом MPO-16)\n\n**Колір корпусу MPO:** SM APC зелений, SM UPC синій, MM OM3/OM4 аква, MM OM4 Erika Violet буряково-пурпуровий, MM OM5 лаймовий. Хвостовик чорний.\n\n**Застосування:** з'єднання касет MPO–LC, панелей і обладнання, магістралі в ЦОД, паралельні трансивери 40G–800G (SR4, DR4, PSM4, SR8, DR8). Зовні MPO-24 не відрізняється від MPO-12, тому кількість волокон вказується в маркуванні патчкорда.\n\n**Втрати:** стандартні (до 0,75 дБ на з'єднання MPO) або низьковтратні Low Loss / Elite (до 0,35 дБ), для ЦОД з кількома з'єднаннями в тракті.\n\n**Довжина:** будь-яка, під замовлення. Типово 0,5; 1; 2; 3; 5; 10; 15; 20; 30 м, довші магістралі також під замовлення.\n\nМатеріал оболонки: LSZH (основний) або PVC, уточнюйте при замовленні.\n\n**Увага:** ключ MPO-16 зміщений, з MPO-12 і MPO-24 він не стикується.",
+  "images": [
+    "/media/illustrations/patchkord-mpo-8-mpo-8-3-0mm.svg"
+  ],
+  "downloads": [],
+  "order": 0,
+  "photos": [
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-8-mpo-8-3-0mm-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд MPO-8 – MPO-8, 3,0 мм. SM APC: одномодовий, кутове полірування 8°, корпус MPO зелений, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-8-mpo-8-3-0mm-sm-upc-synij.svg",
+      "caption": "Патчкорд MPO-8 – MPO-8, 3,0 мм. SM UPC: одномодовий, корпус MPO синій, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-8-mpo-8-3-0mm-mm-om3-akva.svg",
+      "caption": "Патчкорд MPO-8 – MPO-8, 3,0 мм. MM OM3/OM4: багатомодовий, корпус MPO аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-8-mpo-8-3-0mm-mm-om4-erika.svg",
+      "caption": "Патчкорд MPO-8 – MPO-8, 3,0 мм. MM OM4: багатомодовий, корпус MPO буряково-пурпуровий, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-8-mpo-8-3-0mm-mm-om5-lajm.svg",
+      "caption": "Патчкорд MPO-8 – MPO-8, 3,0 мм. MM OM5: багатомодовий широкосмуговий, корпус MPO лаймовий, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-mpo-12-mpo-12-3-0mm.svg",
+      "caption": "Патчкорд MPO-12 – MPO-12, 3,0 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-mpo-12-3-0mm-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд MPO-12 – MPO-12, 3,0 мм. SM APC: одномодовий, кутове полірування 8°, корпус MPO зелений, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-mpo-12-3-0mm-sm-upc-synij.svg",
+      "caption": "Патчкорд MPO-12 – MPO-12, 3,0 мм. SM UPC: одномодовий, корпус MPO синій, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-mpo-12-3-0mm-mm-om3-akva.svg",
+      "caption": "Патчкорд MPO-12 – MPO-12, 3,0 мм. MM OM3/OM4: багатомодовий, корпус MPO аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-mpo-12-3-0mm-mm-om4-erika.svg",
+      "caption": "Патчкорд MPO-12 – MPO-12, 3,0 мм. MM OM4: багатомодовий, корпус MPO буряково-пурпуровий, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-mpo-12-3-0mm-mm-om5-lajm.svg",
+      "caption": "Патчкорд MPO-12 – MPO-12, 3,0 мм. MM OM5: багатомодовий широкосмуговий, корпус MPO лаймовий, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-mpo-12-mpo-12-4-5mm.svg",
+      "caption": "Патчкорд MPO-12 – MPO-12, 4,5 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-mpo-12-4-5mm-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд MPO-12 – MPO-12, 4,5 мм. SM APC: одномодовий, кутове полірування 8°, корпус MPO зелений, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-mpo-12-4-5mm-sm-upc-synij.svg",
+      "caption": "Патчкорд MPO-12 – MPO-12, 4,5 мм. SM UPC: одномодовий, корпус MPO синій, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-mpo-12-4-5mm-mm-om3-akva.svg",
+      "caption": "Патчкорд MPO-12 – MPO-12, 4,5 мм. MM OM3/OM4: багатомодовий, корпус MPO аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-mpo-12-4-5mm-mm-om4-erika.svg",
+      "caption": "Патчкорд MPO-12 – MPO-12, 4,5 мм. MM OM4: багатомодовий, корпус MPO буряково-пурпуровий, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-mpo-12-4-5mm-mm-om5-lajm.svg",
+      "caption": "Патчкорд MPO-12 – MPO-12, 4,5 мм. MM OM5: багатомодовий широкосмуговий, корпус MPO лаймовий, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-mpo-16-mpo-16-3-0mm.svg",
+      "caption": "Патчкорд MPO-16 – MPO-16, 3,0 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-16-mpo-16-3-0mm-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд MPO-16 – MPO-16, 3,0 мм. SM APC: одномодовий, кутове полірування 8°, корпус MPO зелений, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-16-mpo-16-3-0mm-mm-apc-om3-akva.svg",
+      "caption": "Патчкорд MPO-16 – MPO-16, 3,0 мм. MM OM3/OM4: багатомодовий, кутове полірування 8°, корпус MPO аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-16-mpo-16-3-0mm-mm-apc-om4-erika.svg",
+      "caption": "Патчкорд MPO-16 – MPO-16, 3,0 мм. MM OM4: багатомодовий, кутове полірування 8°, корпус MPO буряково-пурпуровий, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-16-mpo-16-3-0mm-mm-apc-om5-lajm.svg",
+      "caption": "Патчкорд MPO-16 – MPO-16, 3,0 мм. MM OM5: багатомодовий широкосмуговий, кутове полірування 8°, корпус MPO лаймовий, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-mpo-24-mpo-24.svg",
+      "caption": "Патчкорд MPO-24 – MPO-24, 3,0 / 4,5 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-24-mpo-24-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд MPO-24 – MPO-24, 3,0 / 4,5 мм. SM APC: одномодовий, кутове полірування 8°, корпус MPO зелений, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-24-mpo-24-sm-upc-synij.svg",
+      "caption": "Патчкорд MPO-24 – MPO-24, 3,0 / 4,5 мм. SM UPC: одномодовий, корпус MPO синій, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-24-mpo-24-mm-om3-akva.svg",
+      "caption": "Патчкорд MPO-24 – MPO-24, 3,0 / 4,5 мм. MM OM3/OM4: багатомодовий, корпус MPO аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-24-mpo-24-mm-om4-erika.svg",
+      "caption": "Патчкорд MPO-24 – MPO-24, 3,0 / 4,5 мм. MM OM4: багатомодовий, корпус MPO буряково-пурпуровий, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-24-mpo-24-mm-om5-lajm.svg",
+      "caption": "Патчкорд MPO-24 – MPO-24, 3,0 / 4,5 мм. MM OM5: багатомодовий широкосмуговий, корпус MPO лаймовий, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-mpo-male-mpo-female.svg",
+      "caption": "Патчкорд MPO male – MPO female, 12 / 24 волокна, 3,0 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-male-mpo-female-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд MPO male – MPO female, 12 / 24 волокна, 3,0 мм. SM APC: одномодовий, кутове полірування 8°, корпус MPO зелений, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-male-mpo-female-sm-upc-synij.svg",
+      "caption": "Патчкорд MPO male – MPO female, 12 / 24 волокна, 3,0 мм. SM UPC: одномодовий, корпус MPO синій, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-male-mpo-female-mm-om3-akva.svg",
+      "caption": "Патчкорд MPO male – MPO female, 12 / 24 волокна, 3,0 мм. MM OM3/OM4: багатомодовий, корпус MPO аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-male-mpo-female-mm-om4-erika.svg",
+      "caption": "Патчкорд MPO male – MPO female, 12 / 24 волокна, 3,0 мм. MM OM4: багатомодовий, корпус MPO буряково-пурпуровий, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-male-mpo-female-mm-om5-lajm.svg",
+      "caption": "Патчкорд MPO male – MPO female, 12 / 24 волокна, 3,0 мм. MM OM5: багатомодовий широкосмуговий, корпус MPO лаймовий, оболонка лайм"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Патчкорд MPO-8 – MPO-8, 3,0 мм",
+      "fibers": 8,
+      "sheath": "3,0 мм",
+      "polish": "SM: APC 8° або UPC; MM: UPC",
+      "note": "F–F; MT-12, задіяно 8 крайніх волокон; під SR4, DR4, PSM4"
+    },
+    {
+      "name": "Патчкорд MPO-12 – MPO-12, 3,0 мм",
+      "fibers": 12,
+      "sheath": "3,0 мм",
+      "polish": "SM: APC 8° або UPC; MM: UPC",
+      "note": "F–F; найпоширеніший: касети MPO–LC, панелі, обладнання"
+    },
+    {
+      "name": "Патчкорд MPO-12 – MPO-12, 4,5 мм",
+      "fibers": 12,
+      "sheath": "4,5 мм, міцніша",
+      "polish": "SM: APC 8° або UPC; MM: UPC",
+      "note": "F–F; поза шафою: лотки, фальшпідлога, між шафами"
+    },
+    {
+      "name": "Патчкорд MPO-16 – MPO-16, 3,0 мм",
+      "fibers": 16,
+      "sheath": "3,0 мм",
+      "polish": "APC 8° для всіх типів волокна",
+      "note": "F–F; MT-16, під 400G/800G SR8 і DR8; зі MPO-12/24 не стикується"
+    },
+    {
+      "name": "Патчкорд MPO-24 – MPO-24, 3,0 / 4,5 мм",
+      "fibers": 24,
+      "sheath": "3,0 або 4,5 мм",
+      "polish": "SM: APC 8° або UPC; MM: UPC",
+      "note": "F–F; MT-24 (2 ряди × 12), один MPO-24 замість двох MPO-12"
+    },
+    {
+      "name": "Патчкорд MPO male – MPO female, 12 / 24 волокна, 3,0 мм",
+      "sheath": "3,0 мм",
+      "polish": "SM: APC 8° або UPC; MM: UPC",
+      "note": "12 або 24 волокна; M–F: для портів без штифтів, подовження кабелів"
+    }
+  ]
+}

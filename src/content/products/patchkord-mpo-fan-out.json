@@ -1,0 +1,163 @@
+{
+  "name": "Патчкорд-розгалужувач (fan-out) MPO → LC / SC",
+  "slug": "patchkord-mpo-fan-out",
+  "sku": "",
+  "short": "Розгалужувальні патчкорди (fan-out, «гідра») MPO-8, MPO-12, MPO-16 і MPO-24 на LC-дуплекс або SC. Розбивають паралельні порти 40G–800G на окремі канали і підключають MPO-магістраль до LC/SC-обладнання без касети. Довжина під замовлення.",
+  "description": "**Конектори:** MPO-8, MPO-12, MPO-16 або MPO-24 (MPO або MTP) з одного боку, LC-дуплекс або SC з іншого (див. таблицю модифікацій нижче)\n\n**Тип:** розгалужувальний (fan-out, breakout), 8, 12, 16 або 24 волокна\n\n**Ферула MPO:** MT-12 (у MPO-8 задіяно 8 крайніх волокон), MT-16 (1 ряд × 16) або MT-24 (2 ряди × 12)\n\n**Стать MPO:** female (без штифтів), male під замовлення\n\n**Полярність:** пряма (волокно 1 → хвіст 1) або зі зміною волокон у дуплексних парах. Уся лінія (патчкорд, магістраль, касета) має бути зібрана за одним методом.\n\n**Кабель:** кругла 3,0 мм (для MPO-12 і MPO-24 також 4,5 мм); розгалуження в пластиковому або металевому корпусі; хвости діаметром Ø 2,0 мм\n\n**Тип волокна на вибір:**\n\n- Одномодове SM OS2 (G.652D / G.657A1), оболонка жовта\n- Багатомодове MM OM3, оболонка аква\n- Багатомодове MM OM4, оболонка аква або буряково-пурпурова (Erika Violet)\n- Багатомодове MM OM5, оболонка лайм\n\n**Полірування:**\n\n- SM: APC 8° (основний варіант) або UPC\n- MM: UPC (плоский торець)\n- LC і SC: як MPO\n- MPO-16: APC 8° для всіх типів волокна, LC: APC (SM) або UPC (MM)\n\n**Колір конекторів:** MPO і LC/SC у колір за типом волокна і поліруванням: SM APC зелені, SM UPC сині, MM OM3/OM4 аква, MM OM4 Erika Violet буряково-пурпурові, MM OM5 лаймові.\n\n**Застосування:** розбиває порти паралельних трансиверів 40G–800G на окремі канали і підключає MPO-магістраль напряму до LC- чи SC-обладнання без касети. Хвости LC можуть бути симплекс або дуплекс (uniboot), уточнюйте при замовленні. Під проєкт виготовляються також розгалужувачі MPO-12 → 12 × FC і MPO-8 → 4 × SC-дуплекс.\n\n**Втрати:** стандартні (до 0,75 дБ на з'єднання MPO) або низьковтратні Low Loss / Elite (до 0,35 дБ), для ЦОД з кількома з'єднаннями в тракті.\n\n**Довжина:** будь-яка, під замовлення; довжина хвостів зазвичай 0,3–1 м.\n\nМатеріал оболонки: LSZH (основний) або PVC, уточнюйте при замовленні.\n\n**Увага:** ключ MPO-16 зміщений, з MPO-12 і MPO-24 він не стикується.",
+  "images": [
+    "/media/illustrations/patchkord-mpo-8-4-lc-duplex.svg"
+  ],
+  "downloads": [],
+  "order": 0,
+  "photos": [
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-8-4-lc-duplex-sm-apc-zelenyj.svg",
+      "caption": "Fan-out MPO-8 – 4 × LC-дуплекс. SM APC: одномодовий, кутове полірування 8°, корпус MPO зелений, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-8-4-lc-duplex-sm-upc-synij.svg",
+      "caption": "Fan-out MPO-8 – 4 × LC-дуплекс. SM UPC: одномодовий, корпус MPO синій, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-8-4-lc-duplex-mm-om3-akva.svg",
+      "caption": "Fan-out MPO-8 – 4 × LC-дуплекс. MM OM3/OM4: багатомодовий, корпус MPO аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-8-4-lc-duplex-mm-om4-erika.svg",
+      "caption": "Fan-out MPO-8 – 4 × LC-дуплекс. MM OM4: багатомодовий, корпус MPO буряково-пурпуровий, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-8-4-lc-duplex-mm-om5-lajm.svg",
+      "caption": "Fan-out MPO-8 – 4 × LC-дуплекс. MM OM5: багатомодовий широкосмуговий, корпус MPO лаймовий, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-mpo-12-6-lc-duplex.svg",
+      "caption": "Fan-out MPO-12 – 6 × LC-дуплекс"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-6-lc-duplex-sm-apc-zelenyj.svg",
+      "caption": "Fan-out MPO-12 – 6 × LC-дуплекс. SM APC: одномодовий, кутове полірування 8°, корпус MPO зелений, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-6-lc-duplex-sm-upc-synij.svg",
+      "caption": "Fan-out MPO-12 – 6 × LC-дуплекс. SM UPC: одномодовий, корпус MPO синій, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-6-lc-duplex-mm-om3-akva.svg",
+      "caption": "Fan-out MPO-12 – 6 × LC-дуплекс. MM OM3/OM4: багатомодовий, корпус MPO аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-6-lc-duplex-mm-om4-erika.svg",
+      "caption": "Fan-out MPO-12 – 6 × LC-дуплекс. MM OM4: багатомодовий, корпус MPO буряково-пурпуровий, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-6-lc-duplex-mm-om5-lajm.svg",
+      "caption": "Fan-out MPO-12 – 6 × LC-дуплекс. MM OM5: багатомодовий широкосмуговий, корпус MPO лаймовий, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-mpo-12-12-sc.svg",
+      "caption": "Fan-out MPO-12 – 12 × SC"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-12-sc-sm-apc-zelenyj.svg",
+      "caption": "Fan-out MPO-12 – 12 × SC. SM APC: одномодовий, кутове полірування 8°, корпус MPO зелений, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-12-sc-sm-upc-synij.svg",
+      "caption": "Fan-out MPO-12 – 12 × SC. SM UPC: одномодовий, корпус MPO синій, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-12-sc-mm-om3-akva.svg",
+      "caption": "Fan-out MPO-12 – 12 × SC. MM OM3/OM4: багатомодовий, корпус MPO аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-12-sc-mm-om4-erika.svg",
+      "caption": "Fan-out MPO-12 – 12 × SC. MM OM4: багатомодовий, корпус MPO буряково-пурпуровий, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-12-12-sc-mm-om5-lajm.svg",
+      "caption": "Fan-out MPO-12 – 12 × SC. MM OM5: багатомодовий широкосмуговий, корпус MPO лаймовий, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-mpo-16-8-lc-duplex.svg",
+      "caption": "Fan-out MPO-16 – 8 × LC-дуплекс"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-16-8-lc-duplex-sm-apc-zelenyj.svg",
+      "caption": "Fan-out MPO-16 – 8 × LC-дуплекс. SM APC: одномодовий, кутове полірування 8°, корпус MPO зелений, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-16-8-lc-duplex-mm-apc-om3-akva.svg",
+      "caption": "Fan-out MPO-16 – 8 × LC-дуплекс. MM OM3/OM4: багатомодовий, кутове полірування 8°, корпус MPO аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-16-8-lc-duplex-mm-apc-om4-erika.svg",
+      "caption": "Fan-out MPO-16 – 8 × LC-дуплекс. MM OM4: багатомодовий, кутове полірування 8°, корпус MPO буряково-пурпуровий, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-16-8-lc-duplex-mm-apc-om5-lajm.svg",
+      "caption": "Fan-out MPO-16 – 8 × LC-дуплекс. MM OM5: багатомодовий широкосмуговий, кутове полірування 8°, корпус MPO лаймовий, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-mpo-24-12-lc-duplex.svg",
+      "caption": "Fan-out MPO-24 – 12 × LC-дуплекс"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-24-12-lc-duplex-sm-apc-zelenyj.svg",
+      "caption": "Fan-out MPO-24 – 12 × LC-дуплекс. SM APC: одномодовий, кутове полірування 8°, корпус MPO зелений, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-24-12-lc-duplex-sm-upc-synij.svg",
+      "caption": "Fan-out MPO-24 – 12 × LC-дуплекс. SM UPC: одномодовий, корпус MPO синій, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-24-12-lc-duplex-mm-om3-akva.svg",
+      "caption": "Fan-out MPO-24 – 12 × LC-дуплекс. MM OM3/OM4: багатомодовий, корпус MPO аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-24-12-lc-duplex-mm-om4-erika.svg",
+      "caption": "Fan-out MPO-24 – 12 × LC-дуплекс. MM OM4: багатомодовий, корпус MPO буряково-пурпуровий, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-mpo-24-12-lc-duplex-mm-om5-lajm.svg",
+      "caption": "Fan-out MPO-24 – 12 × LC-дуплекс. MM OM5: багатомодовий широкосмуговий, корпус MPO лаймовий, оболонка лайм"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Fan-out MPO-8 – 4 × LC-дуплекс",
+      "connectors": "MPO-8 – 4 × LC-дуплекс",
+      "fibers": 8,
+      "sheath": "3,0 мм",
+      "note": "порт 40G/100G SR4, PSM4 → 4 × 10G/25G"
+    },
+    {
+      "name": "Fan-out MPO-12 – 6 × LC-дуплекс",
+      "connectors": "MPO-12 – 6 × LC-дуплекс",
+      "fibers": 12,
+      "sheath": "3,0 або 4,5 мм",
+      "note": "найпоширеніший; хвости LC симплекс або дуплекс (uniboot)"
+    },
+    {
+      "name": "Fan-out MPO-12 – 12 × SC",
+      "connectors": "MPO-12 – 12 × SC",
+      "fibers": 12,
+      "sheath": "3,0 мм",
+      "note": "для панелей і обладнання з портами SC"
+    },
+    {
+      "name": "Fan-out MPO-16 – 8 × LC-дуплекс",
+      "connectors": "MPO-16 – 8 × LC-дуплекс",
+      "fibers": 16,
+      "sheath": "3,0 мм",
+      "note": "порт 400G/800G SR8, DR8 → 8 × 50G/100G; MPO-16 лише APC"
+    },
+    {
+      "name": "Fan-out MPO-24 – 12 × LC-дуплекс",
+      "connectors": "MPO-24 – 12 × LC-дуплекс",
+      "fibers": 24,
+      "sheath": "3,0 або 4,5 мм",
+      "note": "один MPO-24 на 12 дуплексних портів LC"
+    }
+  ]
+}

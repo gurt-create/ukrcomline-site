@@ -1,0 +1,90 @@
+{
+  "name": "Адаптер оптичний дуплекс і квадро SC, LC",
+  "slug": "adapter-optychnyj-duplex-quad",
+  "sku": "",
+  "short": "Оптичні адаптери (прохідні розетки) дуплекс SC-SC і LC-LC та квадро LC-LC на 4 волокна. Оптичні панелі та кроси, панелі високої щільності, ЦОД. Одномодові та багатомодові, UPC або APC.",
+  "description": "**Конектори:** SC – SC або LC – LC (див. таблицю модифікацій нижче)\n\n**Тип:** дуплекс (2 волокна) або квадро LC (4 волокна)\n\n**Корпус:** пластиковий, з фланцем або без; LC-дуплекс ставиться в отвір SC-симплекс і буває із захисною шторкою, LC-квадро ставиться в отвір SC-дуплекс\n\n**Застосування:** оптичні панелі та кроси з дуплексними з'єднаннями, панелі високої щільності, ЦОД. Квадро LC подвоює кількість портів у панелі під SC-дуплекс.\n\n**Тип волокна:**\n\n- Одномодове SM: центрувальна втулка з кераміки (діоксид цирконію)\n- Багатомодове MM OM2, OM3 / OM4\n\n**Полірування конекторів:**\n\n- UPC\n- APC (лише для одномодового волокна, корпус зелений)\n\n**Колір корпусу:** SM UPC синій, SM APC зелений, MM OM2 бежевий або чорний, MM OM3/OM4 аква.\n\nАдаптер APC з'єднує лише конектори APC: поєднувати UPC і APC не можна.",
+  "images": [
+    "/media/illustrations/adapter-optychnyj-sc-sc-duplex.svg"
+  ],
+  "downloads": [],
+  "order": 0,
+  "photos": [
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-duplex-sm-upc-synij.jpg",
+      "caption": "Адаптер SC-SC, дуплекс. SM UPC: одномодовий, синій"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-duplex-sm-apc-zelenyj.jpg",
+      "caption": "Адаптер SC-SC, дуплекс. SM APC: одномодовий, кутове полірування, зелений"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-duplex-mm-om3-akva.jpg",
+      "caption": "Адаптер SC-SC, дуплекс. MM OM3/OM4: багатомодовий, аква"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-duplex-mm-om4-erika.jpg",
+      "caption": "Адаптер SC-SC, дуплекс. MM OM4: багатомодовий, буряково-пурпуровий (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/adapter-optychnyj-lc-lc-duplex.svg",
+      "caption": "Адаптер LC-LC, дуплекс"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-duplex-sm-upc-synij.jpg",
+      "caption": "Адаптер LC-LC, дуплекс. SM UPC: одномодовий, синій"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-duplex-sm-apc-zelenyj.jpg",
+      "caption": "Адаптер LC-LC, дуплекс. SM APC: одномодовий, кутове полірування, зелений"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-duplex-mm-om3-akva.jpg",
+      "caption": "Адаптер LC-LC, дуплекс. MM OM3/OM4: багатомодовий, аква"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-duplex-mm-om4-erika.jpg",
+      "caption": "Адаптер LC-LC, дуплекс. MM OM4: багатомодовий, буряково-пурпуровий (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/adapter-optychnyj-lc-lc-quad.svg",
+      "caption": "Адаптер LC-LC, квадро (4 волокна)"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-quad-sm-upc-synij.jpg",
+      "caption": "Адаптер LC-LC, квадро (4 волокна). SM UPC: одномодовий, синій"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-quad-sm-apc-zelenyj.jpg",
+      "caption": "Адаптер LC-LC, квадро (4 волокна). SM APC: одномодовий, кутове полірування, зелений"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-quad-mm-om3-akva.jpg",
+      "caption": "Адаптер LC-LC, квадро (4 волокна). MM OM3/OM4: багатомодовий, аква"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-quad-mm-om4-erika.jpg",
+      "caption": "Адаптер LC-LC, квадро (4 волокна). MM OM4: багатомодовий, буряково-пурпуровий (Erika Violet)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Адаптер SC-SC, дуплекс",
+      "connectors": "SC – SC",
+      "fibers": 2,
+      "note": "пластиковий, з фланцем або без"
+    },
+    {
+      "name": "Адаптер LC-LC, дуплекс",
+      "connectors": "LC – LC",
+      "fibers": 2,
+      "note": "посадка під отвір SC-симплекс; буває зі шторкою"
+    },
+    {
+      "name": "Адаптер LC-LC, квадро (4 волокна)",
+      "connectors": "LC – LC",
+      "fibers": 4,
+      "note": "посадка під отвір SC-дуплекс, подвоює кількість портів"
+    }
+  ]
+}

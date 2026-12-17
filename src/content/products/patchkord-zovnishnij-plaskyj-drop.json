@@ -1,0 +1,96 @@
+{
+  "name": "Патчкорд оптичний зовнішній на пласкому drop-кабелі 2×3 мм",
+  "slug": "patchkord-zovnishnij-plaskyj-drop",
+  "sku": "",
+  "short": "Зовнішні оптичні патчкорди на пласкому drop-кабелі 2×3 мм з конекторами SC, LC і FC, симплекс. Абонентські підключення FTTH/PON: від муфти, вуличного терміналу або поверхового щитка до квартири чи будинку. Довжина під замовлення.",
+  "description": "**Конектори:** SC – SC, LC – SC, LC – LC, FC – FC / SC / LC (див. таблицю модифікацій нижче)\n\n**Тип:** симплекс\n\n**Кабель:** Плаский drop-кабель 2×3 мм з силовими елементами (FRP або сталь), оболонка LSZH або PE, стійка до УФ, розмір 2×3 мм\n\n**Застосування:** Абонентські підключення FTTH/PON: від муфти, вуличного терміналу або поверхового щитка до квартири чи будинку.\n\n**Тип волокна:**\n\n- Одномодове SM G.657A1 / G.657A2\n\n**Полірування конекторів:**\n\n- APC (стандарт для PON)\n- UPC\n- UPC-APC: різне полірування на кінцях, для патчкордів LC-SC\n\n**Колір конекторів:** UPC сині, APC зелені.\n\n**Індивідуальне замовлення:** конектори в колір кабелю (чорні), для будь-якого типу волокна (одномодове SM чи багатомодове MM) і полірування (UPC чи APC).\n\n**Довжина:** будь-яка, під замовлення.",
+  "images": [
+    "/media/illustrations/patchkord-zovnishnij-sc-sc-drop.svg"
+  ],
+  "downloads": [],
+  "order": 0,
+  "photos": [
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-sc-sc-drop-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд зовнішній SC-SC, плаский drop 2×3 мм. SM APC: одномодовий, кутове полірування, конектори SC/APC зелені, кабель чорний"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-sc-sc-drop-sm-upc-synij.svg",
+      "caption": "Патчкорд зовнішній SC-SC, плаский drop 2×3 мм. SM UPC: одномодовий, конектори SC/UPC сині, кабель чорний"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-sc-sc-drop-chorni-konektory.svg",
+      "caption": "Патчкорд зовнішній SC-SC, плаский drop 2×3 мм. Індивідуальне замовлення: конектори чорні, в колір кабелю, для будь-якого волокна (одномодового SM чи багатомодового MM) і полірування (UPC чи APC)"
+    },
+    {
+      "image": "/media/illustrations/patchkord-zovnishnij-lc-sc-drop.svg",
+      "caption": "Патчкорд зовнішній LC-SC, плаский drop 2×3 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-lc-sc-drop-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд зовнішній LC-SC, плаский drop 2×3 мм. SM APC: одномодовий, кутове полірування, конектори LC/APC і SC/APC зелені, кабель чорний"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-lc-sc-drop-sm-upc-synij.svg",
+      "caption": "Патчкорд зовнішній LC-SC, плаский drop 2×3 мм. SM UPC: одномодовий, конектори LC/UPC і SC/UPC сині, кабель чорний"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-lc-sc-drop-chorni-konektory.svg",
+      "caption": "Патчкорд зовнішній LC-SC, плаский drop 2×3 мм. Індивідуальне замовлення: конектори чорні, в колір кабелю, для будь-якого волокна (одномодового SM чи багатомодового MM) і полірування (UPC чи APC)"
+    },
+    {
+      "image": "/media/illustrations/patchkord-zovnishnij-lc-lc-drop.svg",
+      "caption": "Патчкорд зовнішній LC-LC, плаский drop 2×3 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-lc-lc-drop-sm-upc-synij.svg",
+      "caption": "Патчкорд зовнішній LC-LC, плаский drop 2×3 мм. SM UPC: одномодовий, конектори LC/UPC сині, кабель чорний"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-lc-lc-drop-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд зовнішній LC-LC, плаский drop 2×3 мм. SM APC: одномодовий, кутове полірування, конектори LC/APC зелені, кабель чорний"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-lc-lc-drop-chorni-konektory.svg",
+      "caption": "Патчкорд зовнішній LC-LC, плаский drop 2×3 мм. Індивідуальне замовлення: конектори чорні, в колір кабелю, для будь-якого волокна (одномодового SM чи багатомодового MM) і полірування (UPC чи APC)"
+    },
+    {
+      "image": "/media/illustrations/patchkord-zovnishnij-fc-drop.svg",
+      "caption": "Патчкорд зовнішній FC – FC / SC / LC, плаский drop 2×3 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-fc-drop-sm-upc-synij.svg",
+      "caption": "Патчкорд зовнішній FC – FC / SC / LC, плаский drop 2×3 мм. SM UPC: одномодовий, конектори UPC сині, кабель чорний"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-fc-drop-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд зовнішній FC – FC / SC / LC, плаский drop 2×3 мм. SM APC: одномодовий, кутове полірування, конектори APC зелені, кабель чорний"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-fc-drop-chorni-konektory.svg",
+      "caption": "Патчкорд зовнішній FC – FC / SC / LC, плаский drop 2×3 мм. Індивідуальне замовлення: конектори чорні, в колір кабелю, для будь-якого волокна (одномодового SM чи багатомодового MM) і полірування (UPC чи APC)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Патчкорд зовнішній SC-SC, плаский drop 2×3 мм",
+      "connectors": "SC – SC",
+      "polish": "APC (стандарт для PON), UPC"
+    },
+    {
+      "name": "Патчкорд зовнішній LC-SC, плаский drop 2×3 мм",
+      "connectors": "LC – SC",
+      "polish": "UPC, APC, UPC-APC"
+    },
+    {
+      "name": "Патчкорд зовнішній LC-LC, плаский drop 2×3 мм",
+      "connectors": "LC – LC",
+      "polish": "UPC, APC"
+    },
+    {
+      "name": "Патчкорд зовнішній FC – FC / SC / LC, плаский drop 2×3 мм",
+      "connectors": "FC – FC / SC / LC",
+      "polish": "UPC, APC"
+    }
+  ]
+}

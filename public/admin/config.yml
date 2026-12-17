@@ -62,6 +62,7 @@ collections:
         summary: '{{fields.name}}'
         fields:
           - { name: name, label: Марка, widget: string }
+          - { name: connectors, label: 'Конектори (наприклад LC – SC)', widget: string, required: false }
           - { name: fibers, label: Кількість волокон, widget: number, value_type: int, required: false }
           - { name: tension, label: 'Допустиме зусилля, кН (наприклад 2,7)', widget: string, required: false }
           - { name: attenuation, label: 'Загасання 1310 / 1550 нм, дБ/км (наприклад 0,36 / 0,22)', widget: string, required: false }
@@ -70,6 +71,8 @@ collections:
           - { name: conductor, label: 'Діаметр жили, мм (наприклад 0,51)', widget: string, required: false }
           - { name: bandwidth, label: 'Смуга частот, МГц', widget: string, required: false }
           - { name: sheath, label: 'Оболонка (наприклад PVC, внутрішній)', widget: string, required: false }
+          - { name: fiber, label: 'Волокно (наприклад SM G.657A1, MM OM3 / OM4)', widget: string, required: false }
+          - { name: polish, label: 'Полірування (наприклад UPC, APC)', widget: string, required: false }
           - { name: length, label: 'Поставка (наприклад 305 м)', widget: string, required: false }
           - { name: note, label: Особливості, widget: string, required: false }
           - { name: splice, label: 'Макс. діаметр зростка (A), мм', widget: number, value_type: int, required: false }

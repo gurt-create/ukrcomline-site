@@ -1,0 +1,68 @@
+{
+  "name": "Патчкорд оптичний зовнішній з посиленим конектором",
+  "slug": "patchkord-zovnishnij-posylenyj-konektor",
+  "sku": "",
+  "short": "Зовнішні оптичні патчкорди з посиленими конекторами SC/APC (сумісні з OptiTap), Mini-SC і MPO, ступінь захисту IP67/IP68. Підключення до вуличних терміналів і муфт FTTH без їх відкриття. Довжина під замовлення.",
+  "description": "**Конектори:** посилений SC/APC (сумісний з OptiTap), посилений Mini-SC (або інший тип) чи посилений MPO з одного боку; SC/APC, посилений SC/APC або MPO з іншого (див. таблицю модифікацій нижче)\n\n**Тип:** симплекс; варіант MPO на 12 волокон\n\n**Кабель:** Круглий або плаский кабель, оболонка PE або LSZH, стійка до УФ; посилений конектор зі ступенем захисту IP67/IP68, розмір 3,0–5,0 мм (MPO: 6–8 мм)\n\n**Застосування:** Підключення до вуличних терміналів і муфт FTTH без їх відкриття.\n\n**Тип волокна:**\n\n- Одномодове SM G.657A1 / G.657A2 (MPO: G.657A1)\n\n**Полірування конекторів:**\n\n- APC\n\n**Індивідуальне замовлення:** конектори в колір кабелю (чорні), для будь-якого типу волокна (одномодове SM чи багатомодове MM) і полірування (UPC чи APC).\n\n**Довжина:** будь-яка, під замовлення.",
+  "images": [
+    "/media/illustrations/patchkord-zovnishnij-hardened-sc-apc-sc-apc.svg"
+  ],
+  "downloads": [],
+  "order": 0,
+  "photos": [
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-hardened-sc-apc-sc-apc-chorni-konektory.svg",
+      "caption": "Патчкорд зовнішній посилений SC/APC (OptiTap) – SC/APC. Індивідуальне замовлення: конектори чорні, в колір кабелю, для будь-якого волокна (одномодового SM чи багатомодового MM) і полірування (UPC чи APC)"
+    },
+    {
+      "image": "/media/illustrations/patchkord-zovnishnij-hardened-sc-apc-hardened-sc-apc.svg",
+      "caption": "Патчкорд зовнішній посилений SC/APC – посилений SC/APC (OptiTap)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-hardened-sc-apc-hardened-sc-apc-chorni-konektory.svg",
+      "caption": "Патчкорд зовнішній посилений SC/APC – посилений SC/APC (OptiTap). Індивідуальне замовлення: конектори чорні, в колір кабелю, для будь-якого волокна (одномодового SM чи багатомодового MM) і полірування (UPC чи APC)"
+    },
+    {
+      "image": "/media/illustrations/patchkord-zovnishnij-hardened-mini-sc-sc-apc.svg",
+      "caption": "Патчкорд зовнішній посилений Mini-SC – SC/APC"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-hardened-mini-sc-sc-apc-chorni-konektory.svg",
+      "caption": "Патчкорд зовнішній посилений Mini-SC – SC/APC. Індивідуальне замовлення: конектори чорні, в колір кабелю, для будь-якого волокна (одномодового SM чи багатомодового MM) і полірування (UPC чи APC)"
+    },
+    {
+      "image": "/media/illustrations/patchkord-zovnishnij-hardened-mpo.svg",
+      "caption": "Патчкорд зовнішній посилений MPO – посилений MPO / MPO"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-hardened-mpo-chorni-konektory.svg",
+      "caption": "Патчкорд зовнішній посилений MPO – посилений MPO / MPO. Індивідуальне замовлення: конектори чорні, в колір кабелю, для будь-якого волокна (одномодового SM чи багатомодового MM) і полірування (UPC чи APC)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Патчкорд зовнішній посилений SC/APC (OptiTap) – SC/APC",
+      "connectors": "посилений SC/APC (сумісний з OptiTap) – SC/APC",
+      "fibers": 1,
+      "sheath": "3,0–5,0 мм"
+    },
+    {
+      "name": "Патчкорд зовнішній посилений SC/APC – посилений SC/APC (OptiTap)",
+      "connectors": "посилений SC/APC – посилений SC/APC (сумісні з OptiTap)",
+      "fibers": 1,
+      "sheath": "3,0–5,0 мм"
+    },
+    {
+      "name": "Патчкорд зовнішній посилений Mini-SC – SC/APC",
+      "connectors": "посилений Mini-SC (або інший тип) – SC/APC",
+      "fibers": 1,
+      "sheath": "3,0–5,0 мм"
+    },
+    {
+      "name": "Патчкорд зовнішній посилений MPO – посилений MPO / MPO",
+      "connectors": "посилений MPO – посилений MPO / MPO",
+      "fibers": 12,
+      "sheath": "6–8 мм"
+    }
+  ]
+}

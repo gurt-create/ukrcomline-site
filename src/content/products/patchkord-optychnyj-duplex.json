@@ -1,0 +1,182 @@
+{
+  "name": "Патчкорд оптичний дуплекс LC, SC",
+  "slug": "patchkord-optychnyj-duplex",
+  "sku": "",
+  "short": "Оптичні патчкорди дуплекс (два волокна, плаский кабель zip-cord) LC-LC, SC-SC і LC-SC, оболонки 2,0 або 3,0 мм. Одномодові та багатомодові, полірування UPC або APC. Для внутрішнього застосування. Довжина під замовлення.",
+  "description": "**Конектори:** LC – LC, SC – SC, LC – SC (усі поєднання з оболонками в таблиці модифікацій нижче)\n\n**Тип:** дуплекс (два волокна)\n\n**Оболонка:** два волокна в оболонках 2,0 або 3,0 мм, з'єднані у плаский кабель (zip-cord)\n\n**Тип волокна на вибір:**\n\n- Одномодове SM OS2 (G.652D / G.657A1), оболонка жовта\n- Багатомодове MM OM2, оболонка помаранчева\n- Багатомодове MM OM3 / OM4, оболонка аква\n- Багатомодове MM OM4 Erika Violet, оболонка буряково-пурпурова\n- Багатомодове MM OM5, оболонка лайм\n\n**Полірування конекторів:**\n\n- UPC\n- APC (лише для одномодового волокна)\n- UPC-APC: різне полірування на кінцях, лише для одномодового волокна і патчкордів LC-SC\n\n**Колір конекторів:** SM UPC сині, SM APC зелені, MM OM2 бежеві, MM OM3/OM4 аква, MM OM4 Erika Violet буряково-пурпурові, MM OM5 лаймові.\n\n**Довжина:** будь-яка, під замовлення.\n\nМатеріал оболонки (LSZH або PVC) уточнюйте при замовленні.",
+  "images": [
+    "/media/illustrations/patchkord-lc-lc-duplex-2-0mm.svg"
+  ],
+  "downloads": [],
+  "order": 0,
+  "photos": [
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-lc-duplex-2-0mm-sm-upc-synij.svg",
+      "caption": "Патчкорд LC-LC, дуплекс, 2×2,0 мм. SM UPC: одномодовий, конектори LC/UPC сині, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-lc-duplex-2-0mm-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд LC-LC, дуплекс, 2×2,0 мм. SM APC: одномодовий, кутове полірування, конектори LC/APC зелені, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-lc-duplex-2-0mm-mm-om2-bezhevyj.svg",
+      "caption": "Патчкорд LC-LC, дуплекс, 2×2,0 мм. MM OM2: багатомодовий, конектори LC/UPC бежеві, оболонка помаранчева"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-lc-duplex-2-0mm-mm-om3-akva.svg",
+      "caption": "Патчкорд LC-LC, дуплекс, 2×2,0 мм. MM OM3/OM4: багатомодовий, конектори LC/UPC аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-lc-duplex-2-0mm-mm-om4-erika.svg",
+      "caption": "Патчкорд LC-LC, дуплекс, 2×2,0 мм. MM OM4: багатомодовий, конектори LC/UPC буряково-пурпурові, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-lc-duplex-2-0mm-mm-om5-lajm.svg",
+      "caption": "Патчкорд LC-LC, дуплекс, 2×2,0 мм. MM OM5: багатомодовий широкосмуговий, конектори LC/UPC лаймові, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-sc-sc-duplex-2-0mm.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×2,0 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-sc-sc-duplex-2-0mm-sm-upc-synij.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×2,0 мм. SM UPC: одномодовий, конектори SC/UPC сині, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-sc-sc-duplex-2-0mm-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×2,0 мм. SM APC: одномодовий, кутове полірування, конектори SC/APC зелені, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-sc-sc-duplex-2-0mm-mm-om2-bezhevyj.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×2,0 мм. MM OM2: багатомодовий, конектори SC/UPC бежеві, оболонка помаранчева"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-sc-sc-duplex-2-0mm-mm-om3-akva.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×2,0 мм. MM OM3/OM4: багатомодовий, конектори SC/UPC аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-sc-sc-duplex-2-0mm-mm-om4-erika.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×2,0 мм. MM OM4: багатомодовий, конектори SC/UPC буряково-пурпурові, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-sc-sc-duplex-2-0mm-mm-om5-lajm.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×2,0 мм. MM OM5: багатомодовий широкосмуговий, конектори SC/UPC лаймові, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-sc-sc-duplex-3-0mm.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×3,0 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-sc-sc-duplex-3-0mm-sm-upc-synij.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×3,0 мм. SM UPC: одномодовий, конектори SC/UPC сині, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-sc-sc-duplex-3-0mm-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×3,0 мм. SM APC: одномодовий, кутове полірування, конектори SC/APC зелені, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-sc-sc-duplex-3-0mm-mm-om2-bezhevyj.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×3,0 мм. MM OM2: багатомодовий, конектори SC/UPC бежеві, оболонка помаранчева"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-sc-sc-duplex-3-0mm-mm-om3-akva.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×3,0 мм. MM OM3/OM4: багатомодовий, конектори SC/UPC аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-sc-sc-duplex-3-0mm-mm-om4-erika.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×3,0 мм. MM OM4: багатомодовий, конектори SC/UPC буряково-пурпурові, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-sc-sc-duplex-3-0mm-mm-om5-lajm.svg",
+      "caption": "Патчкорд SC-SC, дуплекс, 2×3,0 мм. MM OM5: багатомодовий широкосмуговий, конектори SC/UPC лаймові, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-lc-sc-duplex-2-0mm.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×2,0 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-sc-duplex-2-0mm-sm-upc-synij.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×2,0 мм. SM UPC: одномодовий, конектори LC/UPC і SC/UPC сині, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-sc-duplex-2-0mm-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×2,0 мм. SM APC: одномодовий, кутове полірування, конектори LC/APC і SC/APC зелені, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-sc-duplex-2-0mm-mm-om2-bezhevyj.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×2,0 мм. MM OM2: багатомодовий, конектори LC/UPC і SC/UPC бежеві, оболонка помаранчева"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-sc-duplex-2-0mm-mm-om3-akva.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×2,0 мм. MM OM3/OM4: багатомодовий, конектори LC/UPC і SC/UPC аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-sc-duplex-2-0mm-mm-om4-erika.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×2,0 мм. MM OM4: багатомодовий, конектори LC/UPC і SC/UPC буряково-пурпурові, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-sc-duplex-2-0mm-mm-om5-lajm.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×2,0 мм. MM OM5: багатомодовий широкосмуговий, конектори LC/UPC і SC/UPC лаймові, оболонка лайм"
+    },
+    {
+      "image": "/media/illustrations/patchkord-lc-sc-duplex-3-0mm.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×3,0 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-sc-duplex-3-0mm-sm-upc-synij.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×3,0 мм. SM UPC: одномодовий, конектори LC/UPC і SC/UPC сині, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-sc-duplex-3-0mm-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×3,0 мм. SM APC: одномодовий, кутове полірування, конектори LC/APC і SC/APC зелені, оболонка жовта"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-sc-duplex-3-0mm-mm-om2-bezhevyj.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×3,0 мм. MM OM2: багатомодовий, конектори LC/UPC і SC/UPC бежеві, оболонка помаранчева"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-sc-duplex-3-0mm-mm-om3-akva.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×3,0 мм. MM OM3/OM4: багатомодовий, конектори LC/UPC і SC/UPC аква, оболонка аква"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-sc-duplex-3-0mm-mm-om4-erika.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×3,0 мм. MM OM4: багатомодовий, конектори LC/UPC і SC/UPC буряково-пурпурові, оболонка буряково-пурпурова (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-lc-sc-duplex-3-0mm-mm-om5-lajm.svg",
+      "caption": "Патчкорд LC-SC, дуплекс, 2×3,0 мм. MM OM5: багатомодовий широкосмуговий, конектори LC/UPC і SC/UPC лаймові, оболонка лайм"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Патчкорд LC-LC, дуплекс, 2×2,0 мм",
+      "connectors": "LC – LC",
+      "sheath": "2×2,0 мм",
+      "polish": "UPC, APC"
+    },
+    {
+      "name": "Патчкорд SC-SC, дуплекс, 2×2,0 мм",
+      "connectors": "SC – SC",
+      "sheath": "2×2,0 мм",
+      "polish": "UPC, APC"
+    },
+    {
+      "name": "Патчкорд SC-SC, дуплекс, 2×3,0 мм",
+      "connectors": "SC – SC",
+      "sheath": "2×3,0 мм",
+      "polish": "UPC, APC"
+    },
+    {
+      "name": "Патчкорд LC-SC, дуплекс, 2×2,0 мм",
+      "connectors": "LC – SC",
+      "sheath": "2×2,0 мм",
+      "polish": "UPC, APC, UPC-APC"
+    },
+    {
+      "name": "Патчкорд LC-SC, дуплекс, 2×3,0 мм",
+      "connectors": "LC – SC",
+      "sheath": "2×3,0 мм",
+      "polish": "UPC, APC, UPC-APC"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "name": "Адаптер оптичний симплекс SC, LC, FC, ST",
+  "slug": "adapter-optychnyj-simplex",
+  "sku": "",
+  "short": "Оптичні адаптери (прохідні розетки) симплекс SC-SC, LC-LC, FC-FC і ST-ST для оптичних панелей, кросів, розподільчих коробок і вимірювального обладнання. Одномодові та багатомодові, UPC або APC.",
+  "description": "**Конектори:** SC – SC, LC – LC, FC – FC або ST – ST (див. таблицю модифікацій нижче)\n\n**Тип:** симплекс\n\n**Корпус:** SC і LC пластикові (SC з фланцем або без), FC і ST металеві; фланець FC квадратний, D-подібний або круглий, уточнюйте при замовленні\n\n**Застосування:** SC найпоширеніший адаптер для оптичних панелей, кросів і розподільчих коробок; LC для компактних одиночних портів; FC для вимірювального обладнання, телеком-вузлів і CATV; ST для обслуговування наявних мереж, переважно багатомодових.\n\n**Тип волокна:**\n\n- Одномодове SM: центрувальна втулка з кераміки (діоксид цирконію)\n- Багатомодове MM OM2, OM3 / OM4 (ST: переважно MM OM2, OM3)\n\n**Полірування конекторів:**\n\n- UPC\n- APC (лише для одномодового волокна, корпус зелений; ST лише UPC)\n\n**Колір корпусу:** SM UPC синій, SM APC зелений, MM OM2 бежевий або чорний, MM OM3/OM4 аква.\n\nАдаптер APC з'єднує лише конектори APC: поєднувати UPC і APC не можна.",
+  "images": [
+    "/media/illustrations/adapter-optychnyj-sc-sc-simplex.svg"
+  ],
+  "downloads": [],
+  "order": 0,
+  "photos": [
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-simplex-sm-upc-synij.jpg",
+      "caption": "Адаптер SC-SC, симплекс. SM UPC: одномодовий, синій"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-simplex-sm-apc-zelenyj.jpg",
+      "caption": "Адаптер SC-SC, симплекс. SM APC: одномодовий, кутове полірування, зелений"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-simplex-mm-om3-akva.jpg",
+      "caption": "Адаптер SC-SC, симплекс. MM OM3/OM4: багатомодовий, аква"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-sc-sc-simplex-mm-om4-erika.jpg",
+      "caption": "Адаптер SC-SC, симплекс. MM OM4: багатомодовий, буряково-пурпуровий (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/adapter-optychnyj-lc-lc-simplex.svg",
+      "caption": "Адаптер LC-LC, симплекс"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-simplex-sm-upc-synij.jpg",
+      "caption": "Адаптер LC-LC, симплекс. SM UPC: одномодовий, синій"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-simplex-sm-apc-zelenyj.jpg",
+      "caption": "Адаптер LC-LC, симплекс. SM APC: одномодовий, кутове полірування, зелений"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-simplex-mm-om3-akva.jpg",
+      "caption": "Адаптер LC-LC, симплекс. MM OM3/OM4: багатомодовий, аква"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-lc-simplex-mm-om4-erika.jpg",
+      "caption": "Адаптер LC-LC, симплекс. MM OM4: багатомодовий, буряково-пурпуровий (Erika Violet)"
+    },
+    {
+      "image": "/media/illustrations/adapter-optychnyj-fc-fc-simplex.svg",
+      "caption": "Адаптер FC-FC, симплекс"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-fc-fc-simplex-metal.jpg",
+      "caption": "Адаптер FC-FC, симплекс. Металевий корпус"
+    },
+    {
+      "image": "/media/illustrations/adapter-optychnyj-st-st-simplex.svg",
+      "caption": "Адаптер ST-ST, симплекс"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-st-st-simplex-metal.jpg",
+      "caption": "Адаптер ST-ST, симплекс. Металевий корпус"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Адаптер SC-SC, симплекс",
+      "connectors": "SC – SC",
+      "polish": "UPC, APC",
+      "note": "пластиковий, з фланцем або без; найпоширеніший"
+    },
+    {
+      "name": "Адаптер LC-LC, симплекс",
+      "connectors": "LC – LC",
+      "polish": "UPC, APC",
+      "note": "пластиковий, посадка під LC-симплекс"
+    },
+    {
+      "name": "Адаптер FC-FC, симплекс",
+      "connectors": "FC – FC",
+      "polish": "UPC, APC",
+      "note": "металевий; фланець квадратний, D-подібний або круглий"
+    },
+    {
+      "name": "Адаптер ST-ST, симплекс",
+      "connectors": "ST – ST",
+      "polish": "UPC",
+      "note": "металевий, фланець або гайка; переважно MM"
+    }
+  ]
+}

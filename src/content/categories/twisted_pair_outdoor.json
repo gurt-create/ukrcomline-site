@@ -8,16 +8,16 @@
   "subcategories": [],
   "products": [
     "kpp-vp",
-    "kppe-vp",
-    "kppeo-vp-100-4x2x0-51-sf-utp-cat-5e",
-    "kppeot-vp-100-4x2x0-51-sf-utp-cat-5e",
-    "kppeblshp-vp-100-4x2x0-51-f-utp-cat-5e",
-    "kppet-vp-100-4x2x0-51-f-utp-cat-5e",
-    "kppblshp-vp-100-4x2x0-51-u-utp-cat-5e",
     "kppt-vp",
     "kppp-vpe-500-4x2x0-56-u-ftp-cat-6a",
+    "kppe-vp",
+    "kppet-vp-100-4x2x0-51-f-utp-cat-5e",
     "kpppe-vpe-500-4x2x0-56-f-ftp-cat-6a",
-    "kpppo-vpe"
+    "kppeo-vp-100-4x2x0-51-sf-utp-cat-5e",
+    "kppeot-vp-100-4x2x0-51-sf-utp-cat-5e",
+    "kpppo-vpe",
+    "kppblshp-vp-100-4x2x0-51-u-utp-cat-5e",
+    "kppeblshp-vp-100-4x2x0-51-f-utp-cat-5e"
   ],
   "order": 10,
   "info": "  ▸ 11 товарів"

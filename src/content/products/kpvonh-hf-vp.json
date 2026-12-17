@@ -7,7 +7,12 @@
   "images": [
     "/media/odeskabel/cat6-u-utp-indoor.webp"
   ],
-  "downloads": [],
+  "downloads": [
+    {
+      "title": "Сертифікат відповідності на кабелі КПВ (Одескабель, 2025)",
+      "file": "/docs/kpv-sertyfikat-2025/"
+    }
+  ],
   "variants": [
     {
       "name": "КПВонг-HF-ВП (250) 4*2*0,54 (U/UTP-cat.6 LSOH)",

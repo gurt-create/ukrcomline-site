@@ -419,6 +419,14 @@
     {
       "from": "/product/kpppo-vpe-1000-4x2x0-58-s-ftp-cat-7a/",
       "to": "/product/kpppo-vpe/"
+    },
+    {
+      "from": "/product/kppblshp-vp-100-4x2x0-51-u-utp-cat-5e/",
+      "to": "/catalog/twisted_pair_cable/"
+    },
+    {
+      "from": "/product/kppeblshp-vp-100-4x2x0-51-f-utp-cat-5e/",
+      "to": "/catalog/twisted_pair_cable/"
     }
   ]
 }

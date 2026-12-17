@@ -47,3 +47,9 @@ export function trail(slug: string): Category[] {
 }
 export const catUrl = (c: Category) => `/catalog/${c.slug}/`;
 export const productUrl = (p: Product) => `/product/${p.slug}/`;
+
+// Manufacturer logo for a product: from the «виробник» subcategory (brand + logo) that lists it.
+export function brandLogo(productId: string): { logo?: string; logoAlt?: string } {
+  const b = categories.find((c) => c.brand && c.logo && (c.products || []).includes(productId));
+  return b ? { logo: b.logo, logoAlt: b.label || b.name } : {};
+}

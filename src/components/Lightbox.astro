@@ -5,12 +5,12 @@
 <div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Перегляд фото">
   <button type="button" class="lb-x" data-lb="close" aria-label="Закрити">×</button>
   <button type="button" class="lb-nav lb-prev" data-lb="prev" aria-label="Попереднє фото">‹</button>
-  <figure><img alt="" /><figcaption></figcaption></figure>
+  <figure><span class="lb-pic"><img class="lb-img" alt="" /><img class="brand-logo" alt="" hidden /></span><figcaption></figcaption></figure>
   <button type="button" class="lb-nav lb-next" data-lb="next" aria-label="Наступне фото">›</button>
 </div>
 <script>
   const box = document.getElementById('lb')!;
-  const img = box.querySelector('img')!, cap = box.querySelector('figcaption')!;
+  const img = box.querySelector<HTMLImageElement>('.lb-img')!, logo = box.querySelector<HTMLImageElement>('.brand-logo')!, cap = box.querySelector('figcaption')!;
   const isImg = (u: string) => /\.(jpe?g|png|webp|gif|avif|svg)(\?|$)/i.test(u);
   let list: { src: string; alt: string }[] = [], i = 0, back: HTMLElement | null = null;
 
@@ -32,6 +32,9 @@
   }
   function open(g: Element, src: string, from: HTMLElement) {
     list = items(g); if (!list.length) return;
+    // A product gallery of a manufacturer with a logo shows that logo on every photo here too.
+    const lg = (g as HTMLElement).dataset.logo;
+    logo.hidden = !lg; if (lg) { logo.src = lg; logo.alt = (g as HTMLElement).dataset.logoAlt || ''; } else logo.removeAttribute('src');
     back = from; box.hidden = false; document.documentElement.style.overflow = 'hidden';
     show(Math.max(0, list.findIndex((x) => x.src === src)));
     (box.querySelector('.lb-x') as HTMLElement).focus();

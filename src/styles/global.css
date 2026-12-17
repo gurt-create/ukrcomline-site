@@ -299,3 +299,8 @@ dl.spec dd{margin:0;font-weight:500}
 .site-f{border-top:6px solid;border-image:var(--fibre) 1}
 .card .ph{position:relative}
 .card .ph img.brand-logo{position:absolute;top:10px;left:10px;width:auto;height:18px;max-width:40%;padding:0;object-fit:contain;opacity:.75;mix-blend-mode:multiply;pointer-events:none}
+.gallery .main img.brand-logo{position:absolute;top:16px;left:16px;z-index:1;width:auto;height:26px;max-width:40%;padding:0;object-fit:contain;opacity:.75;mix-blend-mode:multiply;pointer-events:none}
+.lb .lb-pic{position:relative;display:inline-block;min-width:0;max-width:100%}
+.lb .lb-pic img.lb-img{display:block}
+.lb .lb-pic img.brand-logo{position:absolute;top:3%;left:3%;width:auto;height:clamp(16px,3.5vh,32px);max-width:35%;max-height:none;border-radius:0;box-shadow:none;object-fit:contain;opacity:.75;pointer-events:none}
+.lb .lb-pic img.brand-logo[hidden]{display:none}

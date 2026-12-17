@@ -70,6 +70,8 @@ collections:
           - { name: conductor, label: 'Діаметр жили, мм (наприклад 0,51)', widget: string, required: false }
           - { name: bandwidth, label: 'Смуга частот, МГц', widget: string, required: false }
           - { name: sheath, label: 'Оболонка (наприклад PVC, внутрішній)', widget: string, required: false }
+          - { name: fiber, label: 'Волокно (наприклад SM G.657A1, MM OM3 / OM4)', widget: string, required: false }
+          - { name: polish, label: 'Полірування (наприклад UPC, APC)', widget: string, required: false }
           - { name: length, label: 'Поставка (наприклад 305 м)', widget: string, required: false }
           - { name: note, label: Особливості, widget: string, required: false }
           - { name: splice, label: 'Макс. діаметр зростка (A), мм', widget: number, value_type: int, required: false }
@@ -79,7 +81,7 @@ collections:
           - { name: kit, label: 'Розгалужувальний комплект (наприклад BOKT-1000-6)', widget: string, required: false }
           - { name: ratios, label: 'Поділ (наприклад 1×2 … 1×32; 2×2 … 2×16)', widget: string, required: false }
           - { name: leads, label: 'Виводи, мм (наприклад 0,9)', widget: string, required: false }
-          - { name: connectors, label: 'Конектори (наприклад SC/APC, LC/UPC або без)', widget: string, required: false }
+          - { name: connectors, label: 'Конектори (наприклад SC/APC, LC – SC або без)', widget: string, required: false }
           - { name: dims, label: 'Типові розміри', widget: string, required: false }
           - { name: place, label: 'Де ставлять', widget: string, required: false }
           - { name: sku, label: Артикул, widget: string, required: false }

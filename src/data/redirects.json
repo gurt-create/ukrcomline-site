@@ -429,6 +429,390 @@
       "to": "/catalog/twisted_pair_cable/"
     },
     {
+      "from": "/catalog/patchkordy-vnutrishni-lc-lc/",
+      "to": "/catalog/patchkordy-vnutrishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-vnutrishni-sc-sc/",
+      "to": "/catalog/patchkordy-vnutrishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-vnutrishni-fc-fc/",
+      "to": "/catalog/patchkordy-vnutrishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-vnutrishni-lc-sc/",
+      "to": "/catalog/patchkordy-vnutrishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-vnutrishni-lc-fc/",
+      "to": "/catalog/patchkordy-vnutrishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-vnutrishni-sc-fc/",
+      "to": "/catalog/patchkordy-vnutrishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-vnutrishni-simplex/",
+      "to": "/catalog/patchkordy-vnutrishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-vnutrishni-duplex/",
+      "to": "/catalog/patchkordy-vnutrishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-vnutrishni-2-0mm/",
+      "to": "/catalog/patchkordy-vnutrishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-vnutrishni-3-0mm/",
+      "to": "/catalog/patchkordy-vnutrishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-zovnishni-flat-drop/",
+      "to": "/catalog/patchkordy-zovnishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-zovnishni-round-drop/",
+      "to": "/catalog/patchkordy-zovnishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-zovnishni-armored/",
+      "to": "/catalog/patchkordy-zovnishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-zovnishni-hardened/",
+      "to": "/catalog/patchkordy-zovnishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-zovnishni-ftta/",
+      "to": "/catalog/patchkordy-zovnishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-zovnishni-lc/",
+      "to": "/catalog/patchkordy-zovnishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-zovnishni-sc/",
+      "to": "/catalog/patchkordy-zovnishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-zovnishni-fc/",
+      "to": "/catalog/patchkordy-zovnishni/"
+    },
+    {
+      "from": "/catalog/patchkordy-mpo-mpo/",
+      "to": "/catalog/patchkordy-mpo/"
+    },
+    {
+      "from": "/catalog/patchkordy-mpo-fan-out/",
+      "to": "/catalog/patchkordy-mpo/"
+    },
+    {
+      "from": "/catalog/pigtejly-sc/",
+      "to": "/catalog/pigtejly/"
+    },
+    {
+      "from": "/catalog/pigtejly-lc/",
+      "to": "/catalog/pigtejly/"
+    },
+    {
+      "from": "/catalog/pigtejly-fc/",
+      "to": "/catalog/pigtejly/"
+    },
+    {
+      "from": "/catalog/pigtejly-0-9mm/",
+      "to": "/catalog/pigtejly/"
+    },
+    {
+      "from": "/catalog/pigtejly-2-0mm/",
+      "to": "/catalog/pigtejly/"
+    },
+    {
+      "from": "/catalog/pigtejly-nabory/",
+      "to": "/catalog/pigtejly/"
+    },
+    {
+      "from": "/catalog/optychni-adaptery-sc/",
+      "to": "/catalog/optychni-adaptery/"
+    },
+    {
+      "from": "/catalog/optychni-adaptery-lc/",
+      "to": "/catalog/optychni-adaptery/"
+    },
+    {
+      "from": "/catalog/optychni-adaptery-fc/",
+      "to": "/catalog/optychni-adaptery/"
+    },
+    {
+      "from": "/catalog/optychni-adaptery-hybrid/",
+      "to": "/catalog/optychni-adaptery/"
+    },
+    {
+      "from": "/catalog/optychni-adaptery-simplex/",
+      "to": "/catalog/optychni-adaptery/"
+    },
+    {
+      "from": "/catalog/optychni-adaptery-duplex-quad/",
+      "to": "/catalog/optychni-adaptery/"
+    },
+    {
+      "from": "/product/patchkord-lc-lc-simplex-2-0mm/",
+      "to": "/product/patchkord-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/patchkord-sc-sc-simplex-2-0mm/",
+      "to": "/product/patchkord-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/patchkord-sc-sc-simplex-3-0mm/",
+      "to": "/product/patchkord-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/patchkord-fc-fc-simplex-2-0mm/",
+      "to": "/product/patchkord-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/patchkord-fc-fc-simplex-3-0mm/",
+      "to": "/product/patchkord-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/patchkord-lc-sc-simplex-2-0mm/",
+      "to": "/product/patchkord-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/patchkord-lc-sc-simplex-3-0mm/",
+      "to": "/product/patchkord-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/patchkord-lc-fc-simplex-2-0mm/",
+      "to": "/product/patchkord-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/patchkord-lc-fc-simplex-3-0mm/",
+      "to": "/product/patchkord-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/patchkord-sc-fc-simplex-2-0mm/",
+      "to": "/product/patchkord-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/patchkord-sc-fc-simplex-3-0mm/",
+      "to": "/product/patchkord-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/patchkord-lc-lc-duplex-2-0mm/",
+      "to": "/product/patchkord-optychnyj-duplex/"
+    },
+    {
+      "from": "/product/patchkord-sc-sc-duplex-2-0mm/",
+      "to": "/product/patchkord-optychnyj-duplex/"
+    },
+    {
+      "from": "/product/patchkord-sc-sc-duplex-3-0mm/",
+      "to": "/product/patchkord-optychnyj-duplex/"
+    },
+    {
+      "from": "/product/patchkord-lc-sc-duplex-2-0mm/",
+      "to": "/product/patchkord-optychnyj-duplex/"
+    },
+    {
+      "from": "/product/patchkord-lc-sc-duplex-3-0mm/",
+      "to": "/product/patchkord-optychnyj-duplex/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-sc-sc-drop/",
+      "to": "/product/patchkord-zovnishnij-plaskyj-drop/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-lc-sc-drop/",
+      "to": "/product/patchkord-zovnishnij-plaskyj-drop/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-lc-lc-drop/",
+      "to": "/product/patchkord-zovnishnij-plaskyj-drop/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-fc-drop/",
+      "to": "/product/patchkord-zovnishnij-plaskyj-drop/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-sc-sc-round-drop/",
+      "to": "/product/patchkord-zovnishnij-kruglyj-drop/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-lc-sc-round-drop/",
+      "to": "/product/patchkord-zovnishnij-kruglyj-drop/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-sc-sc-armored/",
+      "to": "/product/patchkord-zovnishnij-bronovanyj/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-lc-lc-armored/",
+      "to": "/product/patchkord-zovnishnij-bronovanyj/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-lc-sc-armored/",
+      "to": "/product/patchkord-zovnishnij-bronovanyj/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-fc-armored/",
+      "to": "/product/patchkord-zovnishnij-bronovanyj/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-hardened-sc-apc-sc-apc/",
+      "to": "/product/patchkord-zovnishnij-posylenyj-konektor/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-hardened-sc-apc-hardened-sc-apc/",
+      "to": "/product/patchkord-zovnishnij-posylenyj-konektor/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-hardened-mini-sc-sc-apc/",
+      "to": "/product/patchkord-zovnishnij-posylenyj-konektor/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-hardened-mpo/",
+      "to": "/product/patchkord-zovnishnij-posylenyj-konektor/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-ftta-odva-lc-duplex/",
+      "to": "/product/patchkord-zovnishnij-ftta/"
+    },
+    {
+      "from": "/product/patchkord-zovnishnij-ftta-lc-duplex-breakout/",
+      "to": "/product/patchkord-zovnishnij-ftta/"
+    },
+    {
+      "from": "/product/patchkord-mpo-8-mpo-8-3-0mm/",
+      "to": "/product/patchkord-mpo-mpo/"
+    },
+    {
+      "from": "/product/patchkord-mpo-12-mpo-12-3-0mm/",
+      "to": "/product/patchkord-mpo-mpo/"
+    },
+    {
+      "from": "/product/patchkord-mpo-12-mpo-12-4-5mm/",
+      "to": "/product/patchkord-mpo-mpo/"
+    },
+    {
+      "from": "/product/patchkord-mpo-16-mpo-16-3-0mm/",
+      "to": "/product/patchkord-mpo-mpo/"
+    },
+    {
+      "from": "/product/patchkord-mpo-24-mpo-24/",
+      "to": "/product/patchkord-mpo-mpo/"
+    },
+    {
+      "from": "/product/patchkord-mpo-male-mpo-female/",
+      "to": "/product/patchkord-mpo-mpo/"
+    },
+    {
+      "from": "/product/patchkord-mpo-8-4-lc-duplex/",
+      "to": "/product/patchkord-mpo-fan-out/"
+    },
+    {
+      "from": "/product/patchkord-mpo-12-6-lc-duplex/",
+      "to": "/product/patchkord-mpo-fan-out/"
+    },
+    {
+      "from": "/product/patchkord-mpo-12-12-sc/",
+      "to": "/product/patchkord-mpo-fan-out/"
+    },
+    {
+      "from": "/product/patchkord-mpo-16-8-lc-duplex/",
+      "to": "/product/patchkord-mpo-fan-out/"
+    },
+    {
+      "from": "/product/patchkord-mpo-24-12-lc-duplex/",
+      "to": "/product/patchkord-mpo-fan-out/"
+    },
+    {
+      "from": "/product/pigtejl-sc-0-9mm/",
+      "to": "/product/pigtejl-optychnyj-0-9mm/"
+    },
+    {
+      "from": "/product/pigtejl-sc-apc-0-9mm/",
+      "to": "/product/pigtejl-optychnyj-0-9mm/"
+    },
+    {
+      "from": "/product/pigtejl-lc-0-9mm/",
+      "to": "/product/pigtejl-optychnyj-0-9mm/"
+    },
+    {
+      "from": "/product/pigtejl-fc-0-9mm/",
+      "to": "/product/pigtejl-optychnyj-0-9mm/"
+    },
+    {
+      "from": "/product/pigtejl-st-0-9mm/",
+      "to": "/product/pigtejl-optychnyj-0-9mm/"
+    },
+    {
+      "from": "/product/pigtejl-sc-2-0mm/",
+      "to": "/product/pigtejl-optychnyj-2-0mm/"
+    },
+    {
+      "from": "/product/pigtejl-lc-2-0mm/",
+      "to": "/product/pigtejl-optychnyj-2-0mm/"
+    },
+    {
+      "from": "/product/pigtejl-fc-2-0mm/",
+      "to": "/product/pigtejl-optychnyj-2-0mm/"
+    },
+    {
+      "from": "/product/pigtejl-nabir-12-sc/",
+      "to": "/product/pigtejl-nabir-12/"
+    },
+    {
+      "from": "/product/pigtejl-nabir-12-lc/",
+      "to": "/product/pigtejl-nabir-12/"
+    },
+    {
+      "from": "/product/pigtejl-nabir-12-fc/",
+      "to": "/product/pigtejl-nabir-12/"
+    },
+    {
+      "from": "/product/adapter-optychnyj-sc-sc-simplex/",
+      "to": "/product/adapter-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/adapter-optychnyj-lc-lc-simplex/",
+      "to": "/product/adapter-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/adapter-optychnyj-fc-fc-simplex/",
+      "to": "/product/adapter-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/adapter-optychnyj-st-st-simplex/",
+      "to": "/product/adapter-optychnyj-simplex/"
+    },
+    {
+      "from": "/product/adapter-optychnyj-sc-sc-duplex/",
+      "to": "/product/adapter-optychnyj-duplex-quad/"
+    },
+    {
+      "from": "/product/adapter-optychnyj-lc-lc-duplex/",
+      "to": "/product/adapter-optychnyj-duplex-quad/"
+    },
+    {
+      "from": "/product/adapter-optychnyj-lc-lc-quad/",
+      "to": "/product/adapter-optychnyj-duplex-quad/"
+    },
+    {
+      "from": "/product/adapter-optychnyj-sc-fc-simplex/",
+      "to": "/product/adapter-optychnyj-gibrydnyj/"
+    },
+    {
+      "from": "/product/adapter-optychnyj-lc-sc-simplex/",
+      "to": "/product/adapter-optychnyj-gibrydnyj/"
+    },
+    {
+      "from": "/product/adapter-optychnyj-lc-fc-simplex/",
+      "to": "/product/adapter-optychnyj-gibrydnyj/"
+    },
+    {
       "from": "/product/plc-splitter-bare-fiber/",
       "to": "/product/plc-splitter-u-trubtsi/"
     },

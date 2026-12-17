@@ -1,0 +1,58 @@
+{
+  "name": "Патчкорд оптичний зовнішній на круглому drop-кабелі",
+  "slug": "patchkord-zovnishnij-kruglyj-drop",
+  "sku": "",
+  "short": "Зовнішні оптичні патчкорди SC-SC і LC-SC на круглому кабелі з кевларовими силовими елементами, 3,0–5,0 мм, симплекс. Зовнішні та внутрішньо-зовнішні з'єднання, прокладання в захисних трубках. Довжина під замовлення.",
+  "description": "**Конектори:** SC – SC, LC – SC (див. таблицю модифікацій нижче)\n\n**Тип:** симплекс\n\n**Кабель:** Круглий кабель з кевларовими силовими елементами, оболонка PE або LSZH, стійка до УФ, розмір 3,0 мм (SC-SC) або 3,0–5,0 мм (LC-SC)\n\n**Застосування:** Зовнішні та внутрішньо-зовнішні з'єднання, прокладання в захисних трубках.\n\n**Тип волокна:**\n\n- Одномодове SM G.657A1 / G.657A2\n\n**Полірування конекторів:**\n\n- APC\n- UPC\n- UPC-APC: різне полірування на кінцях, для патчкордів LC-SC\n\n**Колір конекторів:** UPC сині, APC зелені.\n\n**Індивідуальне замовлення:** конектори в колір кабелю (чорні), для будь-якого типу волокна (одномодове SM чи багатомодове MM) і полірування (UPC чи APC).\n\n**Довжина:** будь-яка, під замовлення.",
+  "images": [
+    "/media/illustrations/patchkord-zovnishnij-sc-sc-round-drop.svg"
+  ],
+  "downloads": [],
+  "order": 0,
+  "photos": [
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-sc-sc-round-drop-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд зовнішній SC-SC, круглий drop 3,0 мм. SM APC: одномодовий, кутове полірування, конектори SC/APC зелені, кабель чорний"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-sc-sc-round-drop-sm-upc-synij.svg",
+      "caption": "Патчкорд зовнішній SC-SC, круглий drop 3,0 мм. SM UPC: одномодовий, конектори SC/UPC сині, кабель чорний"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-sc-sc-round-drop-chorni-konektory.svg",
+      "caption": "Патчкорд зовнішній SC-SC, круглий drop 3,0 мм. Індивідуальне замовлення: конектори чорні, в колір кабелю, для будь-якого волокна (одномодового SM чи багатомодового MM) і полірування (UPC чи APC)"
+    },
+    {
+      "image": "/media/illustrations/patchkord-zovnishnij-lc-sc-round-drop.svg",
+      "caption": "Патчкорд зовнішній LC-SC, круглий drop 3,0–5,0 мм"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-lc-sc-round-drop-sm-apc-zelenyj.svg",
+      "caption": "Патчкорд зовнішній LC-SC, круглий drop 3,0–5,0 мм. SM APC: одномодовий, кутове полірування, конектори LC/APC і SC/APC зелені, кабель чорний"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-lc-sc-round-drop-sm-upc-synij.svg",
+      "caption": "Патчкорд зовнішній LC-SC, круглий drop 3,0–5,0 мм. SM UPC: одномодовий, конектори LC/UPC і SC/UPC сині, кабель чорний"
+    },
+    {
+      "image": "/media/illustrations/patchkordy/patchkord-zovnishnij-lc-sc-round-drop-chorni-konektory.svg",
+      "caption": "Патчкорд зовнішній LC-SC, круглий drop 3,0–5,0 мм. Індивідуальне замовлення: конектори чорні, в колір кабелю, для будь-якого волокна (одномодового SM чи багатомодового MM) і полірування (UPC чи APC)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Патчкорд зовнішній SC-SC, круглий drop 3,0 мм",
+      "connectors": "SC – SC",
+      "sheath": "3,0 мм",
+      "polish": "APC, UPC"
+    },
+    {
+      "name": "Патчкорд зовнішній LC-SC, круглий drop 3,0–5,0 мм",
+      "connectors": "LC – SC",
+      "sheath": "3,0–5,0 мм",
+      "polish": "UPC, APC, UPC-APC"
+    }
+  ],
+  "variantsTitle": "Модифікації",
+  "variantsLabel": "Модифікація"
+}

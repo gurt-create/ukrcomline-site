@@ -29,9 +29,9 @@ const downloads = [...ownDocs.map((d) => ({ title: d.title, file: docUrl(d) })),
 const variants = p.variants || [];
 const cols = ([
   ['fibers', 'Волокон'], ['tension', 'Зусилля, кН'], ['attenuation', 'Загасання 1310 / 1550 нм, дБ/км'],
-  ['cable', 'Екран, категорія'], ['pairs', 'Пар'], ['conductor', 'Жила, мм'], ['bandwidth', 'Смуга, МГц'], ['sheath', 'Оболонка'], ['length', 'Поставка'], ['note', 'Особливості'],
+  ['cable', 'Екран, категорія'], ['pairs', 'Пар'], ['conductor', 'Жила, мм'], ['bandwidth', 'Смуга, МГц'], ['sheath', 'Оболонка'], ['length', 'Поставка'],
   ['splice', 'Макс. Ø зростка A, мм'], ['cablemin', 'Мін. Ø кабелю B, мм'], ['cutback', 'Між зрізами L, мм'], ['branch', 'Сума Ø відгалужень 2/3/4 каб., мм'], ['kit', 'Комплект BOKT'],
-  ['ratios', 'Поділ'], ['leads', 'Виводи, мм'], ['connectors', 'Конектори'], ['dims', 'Типові розміри'], ['place', 'Де ставлять'],
+  ['ratios', 'Поділ'], ['leads', 'Виводи, мм'], ['connectors', 'Конектори'], ['fiber', 'Волокно'], ['polish', 'Полірування'], ['dims', 'Типові розміри'], ['place', 'Де ставлять'], ['note', 'Особливості'],
   ['sku', 'Артикул'],
 ] as const).filter(([k]) => variants.some((v) => v[k] !== undefined && v[k] !== ''));
 // Long text columns wrap instead of widening the table.

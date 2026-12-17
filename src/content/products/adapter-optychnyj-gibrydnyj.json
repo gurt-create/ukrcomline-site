@@ -1,0 +1,49 @@
+{
+  "name": "Адаптер оптичний гібридний SC-FC, LC-SC, LC-FC",
+  "slug": "adapter-optychnyj-gibrydnyj",
+  "sku": "",
+  "short": "Гібридні оптичні адаптери (прохідні розетки) SC-FC, LC-SC і LC-FC, симплекс: з'єднання патчкордів з різними конекторами і підключення до портів приладів чи панелей. Одномодові та багатомодові, UPC або APC.",
+  "description": "**Конектори:** SC – FC, LC – SC або LC – FC (див. таблицю модифікацій нижче)\n\n**Тип:** симплекс\n\n**Корпус:** металевий (SC-FC з квадратним фланцем або без), LC-SC також пластиковий з посадкою під SC\n\n**Застосування:** підключення патчкорда з одним типом конектора до порту приладу чи панелі з іншим, з'єднання патчкордів LC, SC і FC між собою.\n\n**Тип волокна:**\n\n- Одномодове SM: центрувальна втулка з кераміки (діоксид цирконію)\n- Багатомодове MM OM2, OM3 / OM4\n\n**Полірування конекторів:**\n\n- UPC\n- APC (лише для одномодового волокна, корпус зелений)\n\n**Колір корпусу:** SM UPC синій, SM APC зелений, MM OM2 бежевий або чорний, MM OM3/OM4 аква.\n\nАдаптер APC з'єднує лише конектори APC: поєднувати UPC і APC не можна.",
+  "images": [
+    "/media/illustrations/adapter-optychnyj-sc-fc-simplex.svg"
+  ],
+  "downloads": [],
+  "order": 0,
+  "photos": [
+    {
+      "image": "/media/illustrations/adapter-optychnyj-lc-sc-simplex.svg",
+      "caption": "Адаптер гібридний LC-SC, симплекс"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-sc-simplex-metal.jpg",
+      "caption": "Адаптер гібридний LC-SC, симплекс. Металевий корпус"
+    },
+    {
+      "image": "/media/illustrations/adapter-optychnyj-lc-fc-simplex.svg",
+      "caption": "Адаптер гібридний LC-FC, симплекс"
+    },
+    {
+      "image": "/media/products/adaptery/adapter-lc-fc-simplex-metal.jpg",
+      "caption": "Адаптер гібридний LC-FC, симплекс. Металевий корпус"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Адаптер гібридний SC-FC, симплекс",
+      "connectors": "SC – FC",
+      "note": "металевий, квадратний фланець або без"
+    },
+    {
+      "name": "Адаптер гібридний LC-SC, симплекс",
+      "connectors": "LC – SC",
+      "note": "пластиковий або металевий, посадка під SC"
+    },
+    {
+      "name": "Адаптер гібридний LC-FC, симплекс",
+      "connectors": "LC – FC",
+      "note": "металевий"
+    }
+  ],
+  "variantsTitle": "Модифікації",
+  "variantsLabel": "Модифікація"
+}

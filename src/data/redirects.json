@@ -35,6 +35,242 @@
     {
       "from": "/product/https-ukrcomline-com-ua-product-category-fist_fact_fgs_commscope/",
       "to": "/product/fiberguide-fiber-management-systems-commscope/"
+    },
+    {
+      "from": "/product/okt-d-0-5-p-1e1-0-36f3-5-0-22n18-1/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-0-5-p-2e1-0-36f3-5-0-22n18-2/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-0-5-p-4e1-0-36f3-5-0-22n18-4/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-0-p-12e1-0-36f3-5-0-22n18-12/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-0-p-1e1-0-36f3-5-0-22n18-1/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-0-p-2e1-0-36f3-5-0-22n18-2/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-0-p-2x12e1-0-36f3-5-0-22n18-24/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-0-p-2x8e1-0-36f3-5-0-22n18-16/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-0-p-4e1-0-36f3-5-0-22n18-4/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-0-p-8e1-0-36f3-5-0-22n18-8/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-5-p-12e1-0-36f3-5-0-22n18-12/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-5-p-2e1-0-36f3-5-0-22n18-2/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-5-p-2x12e1-0-36f3-5-0-22n18-24/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-5-p-2x8e1-0-36f3-5-0-22n18-16/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-5-p-4e1-0-36f3-5-0-22n18-4/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-1-5-p-8e1-0-36f3-5-0-22n18-8/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-2-7-p-12e1-0-36f3-5-0-22n18-12/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-2-7-p-2e1-0-36f3-5-0-22n18-2/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-2-7-p-2x12e1-0-36f3-5-0-22n18-24/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-2-7-p-2x8e1-0-36f3-5-0-22n18-16/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-2-7-p-3x12e1-0-36f3-5-0-22n18-36/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-2-7-p-4e1-0-36f3-5-0-22n18-4/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt-d-2-7-p-8e1-0-36f3-5-0-22n18-8/",
+      "to": "/product/okt-d/"
+    },
+    {
+      "from": "/product/okt8-m-1-5-p-12e1-0-36f3-5-0-22n18-12/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/product/okt8-m-1-5-p-2e1-0-36f3-5-0-22n18-2/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/product/okt8-m-1-5-p-4e1-0-36f3-5-0-22n18-4/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/product/okt8-m-1-5-p-8e1-0-36f3-5-0-22n18-8/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/product/okt8-m-2-7-p-12e1-0-40f3-5-0-30n19-12/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/product/okt8-m-2-7-p-4e1-0-36f3-5-0-22n18-4/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/product/okt8-m-2-7-p-8e1-0-40f3-5-0-30n19-8/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/product/okt8-m-4-0-p-12e1-0-40f3-5-0-30n19-12/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/product/okt8-m-4-0-p-2x12e1-0-40f3-5-0-30n19-24/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/product/okt8-m-4-0-p-2x8e1-0-40f3-5-0-30n19-16/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/product/okt8-m-4-0-p-4e1-0-36f3-5-0-22n18-4/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/product/okt8-m-4-0-p-8e1-0-40f3-5-0-30n19-8/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/product/oktbh-m-1-5-p-12e1-0-36f3-5-0-22n18-12/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product/oktbh-m-1-5-p-2x12e1-0-40f3-5-0-30n19-24/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product/oktbh-m-1-5-p-2x8e1-0-40f3-5-0-30n19-16/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product/oktbh-m-1-5-p-3x12e1-0-40f3-5-0-30n19-36/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product/oktbh-m-1-5-p-4e1-0-36f3-5-0-22n18-4/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product/oktbh-m-1-5-p-8e1-0-36f3-5-0-22n18-8/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product/oktbh-m-2-7-p-12e1-0-36f3-5-0-22n18-12/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product/oktbh-m-2-7-p-2x12e1-0-40f3-5-0-30n19-24/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product/oktbh-m-2-7-p-2x8e1-0-40f3-5-0-30n19-16/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product/oktbh-m-2-7-p-3x12e1-0-40f3-5-0-30n19-36/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product/oktbh-m-2-7-p-4e1-0-36f3-5-0-22n18-4/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product/oktbh-m-2-7-p-8e1-0-36f3-5-0-22n18-8/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product/oklbh-4-da-2-7-p-1x4e2d/",
+      "to": "/product/oklbg-4-da/"
+    },
+    {
+      "from": "/product/oklbh-4-da-2-7-p-2x4e2d/",
+      "to": "/product/oklbg-4-da/"
+    },
+    {
+      "from": "/product/oklbh-4-da-2-7-p-3x4e2d/",
+      "to": "/product/oklbg-4-da/"
+    },
+    {
+      "from": "/product/oklbh-4-da-2-7-p-4x4e2d/",
+      "to": "/product/oklbg-4-da/"
+    },
+    {
+      "from": "/product/oklbh-4-da-2-7-p-6x4e2d/",
+      "to": "/product/oklbg-4-da/"
+    },
+    {
+      "from": "/product/homeguide-01f/",
+      "to": "/product/homeguide/"
+    },
+    {
+      "from": "/product/homeguide-02f/",
+      "to": "/product/homeguide/"
+    },
+    {
+      "from": "/product/homeguide-04f/",
+      "to": "/product/homeguide/"
+    },
+    {
+      "from": "/product/homeguide-08f/",
+      "to": "/product/homeguide/"
+    },
+    {
+      "from": "/product/homeguide-12f/",
+      "to": "/product/homeguide/"
+    },
+    {
+      "from": "/product/homeguide-16f/",
+      "to": "/product/homeguide/"
+    },
+    {
+      "from": "/product/homeguide-24f/",
+      "to": "/product/homeguide/"
     }
   ]
 }

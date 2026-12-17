@@ -1,0 +1,47 @@
+{
+  "name": "Оптичний кабель HOMEGUIDE",
+  "slug": "homeguide",
+  "sku": "",
+  "short": "Оптичний кабель HOMEGUIDE: від 1 до 24 волокон. 7 модифікацій в таблиці нижче.",
+  "description": "Модифікації HOMEGUIDE відрізняються лише кількістю волокон: від 1 до 24. Позначення в марці (01F, 02F … 24F) означає кількість волокон.\n\nЦіну, наявність і довжину уточнюйте у відділі продажів: вкажіть потрібну марку з таблиці в запиті.",
+  "images": [],
+  "downloads": [],
+  "variants": [
+    {
+      "name": "HOMEGUIDE 01F",
+      "sku": "8731425",
+      "fibers": 1
+    },
+    {
+      "name": "HOMEGUIDE 02F",
+      "sku": "8731426",
+      "fibers": 2
+    },
+    {
+      "name": "HOMEGUIDE 04F",
+      "sku": "8731427",
+      "fibers": 4
+    },
+    {
+      "name": "HOMEGUIDE 08F",
+      "sku": "8731428",
+      "fibers": 8
+    },
+    {
+      "name": "HOMEGUIDE 12F",
+      "sku": "8731429",
+      "fibers": 12
+    },
+    {
+      "name": "HOMEGUIDE 16F",
+      "sku": "8731430",
+      "fibers": 16
+    },
+    {
+      "name": "HOMEGUIDE 24F",
+      "sku": "8731431",
+      "fibers": 24
+    }
+  ],
+  "order": 206
+}

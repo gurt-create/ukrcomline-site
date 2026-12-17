@@ -53,6 +53,19 @@ collections:
           - { name: title, label: Назва, widget: string }
           - { name: file, label: Файл, widget: file }
       - { name: sku, label: Артикул, widget: string, required: false }
+      - name: variants
+        label: Модифікації (таблиця на сторінці товару)
+        label_singular: Модифікацію
+        widget: list
+        required: false
+        hint: 'Для товарів, які відрізняються лише кількістю волокон, зусиллям тощо: одна сторінка з таблицею замість окремих сторінок. Порожні колонки не показуються.'
+        summary: '{{fields.name}}'
+        fields:
+          - { name: name, label: Марка, widget: string }
+          - { name: fibers, label: Кількість волокон, widget: number, value_type: int, required: false }
+          - { name: tension, label: 'Допустиме зусилля, кН (наприклад 2,7)', widget: string, required: false }
+          - { name: attenuation, label: 'Загасання 1310 / 1550 нм, дБ/км (наприклад 0,36 / 0,22)', widget: string, required: false }
+          - { name: sku, label: Артикул, widget: string, required: false }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 
   - name: categories

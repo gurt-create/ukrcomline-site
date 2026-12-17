@@ -271,6 +271,162 @@
     {
       "from": "/product/homeguide-24f/",
       "to": "/product/homeguide/"
+    },
+    {
+      "from": "/product/kpv-vp-100-2x2x0-50-u-utp-cat-5/",
+      "to": "/product/kpv-vp/"
+    },
+    {
+      "from": "/product/kpv-vp-100-4x2x0-49-u-utp-cat-5e/",
+      "to": "/product/kpv-vp/"
+    },
+    {
+      "from": "/product/kpv-vp-350-4x2x0-51-u-utp-cat-5e/",
+      "to": "/product/kpv-vp/"
+    },
+    {
+      "from": "/product/kpv-vp-250-4x2x0-54-u-utp-cat-6/",
+      "to": "/product/kpv-vp/"
+    },
+    {
+      "from": "/product/kpv-vp-250-4x2x0-57-u-utp-cat-6/",
+      "to": "/product/kpv-vp/"
+    },
+    {
+      "from": "/product/kpve-vp-100-2x2x0-51-f-utp-cat-5/",
+      "to": "/product/kpve-vp/"
+    },
+    {
+      "from": "/product/kpve-vp-100-4x2x0-48-f-utp-cat-5e-sl/",
+      "to": "/product/kpve-vp/"
+    },
+    {
+      "from": "/product/kpve-vp-200-4x2x0-51-f-utp-cat-5e/",
+      "to": "/product/kpve-vp/"
+    },
+    {
+      "from": "/product/kpve-vp-250-4x2x0-54-f-utp-cat-6/",
+      "to": "/product/kpve-vp/"
+    },
+    {
+      "from": "/product/kpve-vp-250-4x2x0-57-f-utp-cat-6/",
+      "to": "/product/kpve-vp/"
+    },
+    {
+      "from": "/product/kpvonh-hf-vp-250-4x2x0-54-u-utp-cat-6-lsoh/",
+      "to": "/product/kpvonh-hf-vp/"
+    },
+    {
+      "from": "/product/kpvonh-hf-vp-250-4x2x0-57-u-utp-cat-6-lsoh/",
+      "to": "/product/kpvonh-hf-vp/"
+    },
+    {
+      "from": "/product/kpvonh-hfe-vp-200-4x2x0-51-f-utp-cat-5e-lsoh/",
+      "to": "/product/kpvonh-hfe-vp/"
+    },
+    {
+      "from": "/product/kpvonh-hfe-vp-250-4x2x0-54-f-utp-cat-6-lsoh/",
+      "to": "/product/kpvonh-hfe-vp/"
+    },
+    {
+      "from": "/product/kpvonh-hfe-vp-250-4x2x0-57-f-utp-cat-6-lsoh/",
+      "to": "/product/kpvonh-hfe-vp/"
+    },
+    {
+      "from": "/product/kppve-vpe-500-4x2x0-56-f-ftp-cat-6a/",
+      "to": "/product/kppve-vpe/"
+    },
+    {
+      "from": "/product/kppve-vpe-600-4x2x0-56-f-ftp-cat-7/",
+      "to": "/product/kppve-vpe/"
+    },
+    {
+      "from": "/product/kppvo-vpe-500-4x2x0-56-s-ftp-cat-6a/",
+      "to": "/product/kppvo-vpe/"
+    },
+    {
+      "from": "/product/kppvo-vpe-600-4x2x0-56-s-ftp-cat-7/",
+      "to": "/product/kppvo-vpe/"
+    },
+    {
+      "from": "/product/kppvonh-hfe-vpe-500-4x2x0-56-f-ftp-cat-6a-lsoh/",
+      "to": "/product/kppvonh-hfe-vpe/"
+    },
+    {
+      "from": "/product/kppvonh-hfe-vpe-600-4x2x0-56-f-ftp-cat-7-lsoh/",
+      "to": "/product/kppvonh-hfe-vpe/"
+    },
+    {
+      "from": "/product/kppvonh-hfo-vpe-500-4x2x0-56-s-ftp-cat-6a-lsoh/",
+      "to": "/product/kppvonh-hfo-vpe/"
+    },
+    {
+      "from": "/product/kppvonh-hfo-vpe-600-4x2x0-56-s-ftp-cat-7-lsoh/",
+      "to": "/product/kppvonh-hfo-vpe/"
+    },
+    {
+      "from": "/product/kpp-vp-100-2x2x0-50-u-utp-cat-5/",
+      "to": "/product/kpp-vp/"
+    },
+    {
+      "from": "/product/kpp-vp-100-4x2x0-49-u-utp-cat-5e-sl/",
+      "to": "/product/kpp-vp/"
+    },
+    {
+      "from": "/product/kpp-vp-100-4x2x0-51-u-utp-cat-5e/",
+      "to": "/product/kpp-vp/"
+    },
+    {
+      "from": "/product/kpp-vp-100-4x2x0-51-plus-2x0-75-mm2-u-utp-cat-5e/",
+      "to": "/product/kpp-vp/"
+    },
+    {
+      "from": "/product/kpp-vp-250-4x2x0-54-u-utp-cat-6/",
+      "to": "/product/kpp-vp/"
+    },
+    {
+      "from": "/product/kpp-vp-250-4x2x0-57-u-utp-cat-6/",
+      "to": "/product/kpp-vp/"
+    },
+    {
+      "from": "/product/kppe-vp-100-4x2x0-51-f-utp-cat-5e/",
+      "to": "/product/kppe-vp/"
+    },
+    {
+      "from": "/product/kppe-vp-100-4x2x0-51-plus-2x0-75-mm2-f-utp-cat-5e/",
+      "to": "/product/kppe-vp/"
+    },
+    {
+      "from": "/product/kppe-vp-250-4x2x0-54-f-utp-cat-6/",
+      "to": "/product/kppe-vp/"
+    },
+    {
+      "from": "/product/kppe-vp-250-4x2x0-57-f-utp-cat-6/",
+      "to": "/product/kppe-vp/"
+    },
+    {
+      "from": "/product/kppt-vp-100-2x2x0-50-u-utp-cat-5/",
+      "to": "/product/kppt-vp/"
+    },
+    {
+      "from": "/product/kppt-vp-100-4x2x0-51-u-utp-cat-5e/",
+      "to": "/product/kppt-vp/"
+    },
+    {
+      "from": "/product/kpppo-vpe-600-4x2x0-56-s-ftp-cat-7/",
+      "to": "/product/kpppo-vpe/"
+    },
+    {
+      "from": "/product/kpppo-vpe-1000-4x2x0-58-s-ftp-cat-7a/",
+      "to": "/product/kpppo-vpe/"
+    },
+    {
+      "from": "/product/kppblshp-vp-100-4x2x0-51-u-utp-cat-5e/",
+      "to": "/catalog/twisted_pair_cable/"
+    },
+    {
+      "from": "/product/kppeblshp-vp-100-4x2x0-51-f-utp-cat-5e/",
+      "to": "/catalog/twisted_pair_cable/"
     }
   ]
 }

@@ -41,9 +41,18 @@ def strip_text(doc, remove):
 class Writer:
     def __init__(self, page, color=(0, 0, 0)):
         self.page, self.color = page, color
-        for k, v in FONTS.items():
-            page.insert_font(fontname=k, fontfile=v)
         self.overflow = []
+        # шрифти вбудовуються лише ті, що справді використано на сторінці (інакше файл роздувається)
+        if not getattr(page, '_ua_fonts', None):
+            page._ua_fonts = set()
+            orig = page.insert_text
+
+            def insert_text(pos, text, fontname='helv', **kw):
+                if fontname in FONTS and fontname not in page._ua_fonts:
+                    page.insert_font(fontname=fontname, fontfile=FONTS[fontname])
+                    page._ua_fonts.add(fontname)
+                return orig(pos, text, fontname=fontname, **kw)
+            page.insert_text = insert_text
 
     def width(self, text, font, size):
         return _F[font].text_length(text, fontsize=size)

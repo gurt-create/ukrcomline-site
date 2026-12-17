@@ -7,7 +7,12 @@
   "images": [
     "/media/odeskabel/cat5e-sf-utp-indoor.webp"
   ],
-  "downloads": [],
+  "downloads": [
+    {
+      "title": "Сертифікат відповідності на кабелі КПВ (Одескабель, 2025)",
+      "file": "/docs/kpv-sertyfikat-2025/"
+    }
+  ],
   "order": 116,
   "variants": [
     {

@@ -22,3 +22,13 @@ NODE_PATH=$(npm root -g) node tools/docs-ua/render-flow.cjs "$PWD/tools/docs-ua/
 Нижній колонтитул із номерами сторінок малює Chromium, тому шрифти з `fonts/` треба встановити в систему
 (`cp tools/docs-ua/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f`).
 Назва PDF-файлу збігається з оригіналом, тож посилання на сайті не змінюються.
+
+## Переклад зі збереженням оригінального вигляду (`xaga500-orig/`)
+
+Для документів, які мають лишитися в оригінальному оформленні виробника, з оригінального PDF прибирається лише текст
+(фото й креслення не змінюються), а на ті самі місця пишеться український текст шрифтами Liberation. Потрібен PyMuPDF.
+
+```sh
+python3 tools/docs-ua/xaga500-orig/build_opys.py      # public/media/dae-uploads/XAGA500.pdf
+python3 tools/docs-ua/xaga500-orig/build_install.py   # public/media/dae-uploads/XAGA500-install.pdf
+```

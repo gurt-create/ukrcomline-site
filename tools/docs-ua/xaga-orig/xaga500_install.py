@@ -1,5 +1,5 @@
 """XAGA 500-SU. Інструкція з монтажу: український переклад оригінальної інструкції Tyco Electronics Raychem
-(TC 195/SIP/SU/2) з тим самим макетом. Запуск: python3 tools/docs-ua/xaga500-orig/build_install.py"""
+(TC 195/SIP/SU/2) з тим самим макетом. Запуск: python3 tools/docs-ua/xaga-orig/xaga500_install.py"""
 import os, sys
 import pymupdf
 HERE = os.path.dirname(os.path.abspath(__file__))

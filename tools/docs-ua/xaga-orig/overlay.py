@@ -58,13 +58,13 @@ class Writer:
             x -= w
         self.page.insert_text((x, y), text, fontname=font, fontsize=size, color=self.color)
 
-    def wrap(self, text, width, font, size):
+    def wrap(self, text, width, font, size, first=0):
         out = []
         for hard in text.split('\n'):
             cur = ''
             for word in hard.split(' '):
                 cand = (cur + ' ' + word) if cur else word
-                if self.width(cand, font, size) <= width or not cur:
+                if self.width(cand, font, size) <= width - (first if not out else 0) or not cur:
                     cur = cand
                 else:
                     out.append(cur)
@@ -72,20 +72,27 @@ class Writer:
             out.append(cur)
         return out
 
-    def para(self, x, y, w, text, size=9, lh=None, font='serif', justify=False, maxy=None):
-        """Абзац з перенесенням слів; y це базова лінія першого рядка. Повертає наступну базову лінію."""
+    def para(self, x, y, w, text, size=9, lh=None, font='serif', justify=False, maxy=None, lead=None):
+        """Абзац з перенесенням слів; y це базова лінія першого рядка. Повертає наступну базову лінію.
+        lead: жирний початок абзацу (номер кроку, «Примітка:»)."""
         lh = lh or size * 1.2
-        lines = self.wrap(text, w, font, size)
+        first = 0
+        if lead:
+            bf = font + 'b'
+            self.page.insert_text((x, y), lead, fontname=bf, fontsize=size, color=self.color)
+            first = self.width(lead + ' ', bf, size)
+        lines = self.wrap(text, w, font, size, first)
         for i, ln in enumerate(lines):
+            xs = x + (first if i == 0 else 0)
             if justify and i < len(lines) - 1 and ' ' in ln:
                 words = ln.split(' ')
                 gap = (w - sum(self.width(t, font, size) for t in words)) / max(1, len(words) - 1)
-                xx = x
+                xx = xs
                 for t in words:
                     self.page.insert_text((xx, y), t, fontname=font, fontsize=size, color=self.color)
                     xx += self.width(t, font, size) + gap
             else:
-                self.page.insert_text((x, y), ln, fontname=font, fontsize=size, color=self.color)
+                self.page.insert_text((xs, y), ln, fontname=font, fontsize=size, color=self.color)
             y += lh
         if maxy and y - lh > maxy + 0.5:
             self.overflow.append((text[:40], round(y - lh, 1), maxy))

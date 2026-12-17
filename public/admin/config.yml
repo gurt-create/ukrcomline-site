@@ -103,8 +103,9 @@ collections:
       - { name: main, label: 'Головна / підкатегорія', field: main }
     fields:
       - { name: name, label: Назва, widget: string }
-      - { name: brand, label: 'Підрозділ-виробник (окремий ряд кнопок «Виробництво» в батьківській категорії)', widget: boolean, required: false, default: false }
+      - { name: brand, label: 'Головний фільтр (окремий виділений ряд кнопок над іншими фільтрами в батьківській категорії, напр. «Виробництво» або «Спосіб прокладання»)', widget: boolean, required: false, default: false }
       - { name: label, label: 'Коротка назва для кнопки (необовʼязково)', widget: string, required: false }
+      - { name: brandsTitle, label: 'Підпис виділеного ряду фільтрів (за замовчуванням «Виробництво:»)', hint: 'Для батьківської категорії: напр. «Спосіб прокладання:».', widget: string, required: false }
       - { name: logo, label: 'Логотип виробника (SVG/PNG)', hint: 'Невеликий значок у верхньому лівому куті фото всіх товарів цієї категорії та її підкатегорій (картки й сторінки товару).', widget: image, required: false }
       - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Якщо змінити, підкатегорії й товари залишаться на місці, а стара адреса перенаправлятиме на нову.' }
       - { name: main, label: 'Головна категорія (картка на сторінці «Каталог»)', widget: boolean, default: false, required: false }

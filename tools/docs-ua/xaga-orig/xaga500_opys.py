@@ -1,5 +1,5 @@
 """XAGA 500-SU. Загальний опис: український переклад оригінального листа Tyco Electronics (TC 195/DS/SU/4)
-з тим самим макетом. Запуск: python3 tools/docs-ua/xaga500-orig/build_opys.py"""
+з тим самим макетом. Запуск: python3 tools/docs-ua/xaga-orig/xaga500_opys.py"""
 import os, sys
 import pymupdf
 HERE = os.path.dirname(os.path.abspath(__file__))

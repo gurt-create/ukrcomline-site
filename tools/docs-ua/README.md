@@ -23,12 +23,14 @@ NODE_PATH=$(npm root -g) node tools/docs-ua/render-flow.cjs "$PWD/tools/docs-ua/
 (`cp tools/docs-ua/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f`).
 Назва PDF-файлу збігається з оригіналом, тож посилання на сайті не змінюються.
 
-## Переклад зі збереженням оригінального вигляду (`xaga500-orig/`)
+## Переклад зі збереженням оригінального вигляду (`xaga-orig/`: XAGA 500 і XAGA 1000)
 
 Для документів, які мають лишитися в оригінальному оформленні виробника, з оригінального PDF прибирається лише текст
 (фото й креслення не змінюються), а на ті самі місця пишеться український текст шрифтами Liberation. Потрібен PyMuPDF.
 
 ```sh
-python3 tools/docs-ua/xaga500-orig/build_opys.py      # public/media/dae-uploads/XAGA500.pdf
-python3 tools/docs-ua/xaga500-orig/build_install.py   # public/media/dae-uploads/XAGA500-install.pdf
+python3 tools/docs-ua/xaga-orig/xaga500_opys.py      # public/media/dae-uploads/XAGA500.pdf
+python3 tools/docs-ua/xaga-orig/xaga500_install.py   # public/media/dae-uploads/XAGA500-install.pdf
+python3 tools/docs-ua/xaga-orig/xaga1000_opys.py     # public/media/dae-uploads/XAGA-1000.pdf
+python3 tools/docs-ua/xaga-orig/xaga1000_install.py  # public/media/dae-uploads/XAGA-1000-install.pdf
 ```

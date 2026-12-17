@@ -24,91 +24,91 @@
   "order": 0,
   "variants": [
     {
-      "name": "XAGA 500-43/8-150-SU",
+      "name": "XAGA 500-43/8-150",
       "splice": 43,
       "cablemin": 8,
       "cutback": 150,
       "kit": "BOKT-5S-43/8-75/15"
     },
     {
-      "name": "XAGA 500-43/8-300-SU",
+      "name": "XAGA 500-43/8-300",
       "splice": 43,
       "cablemin": 8,
       "cutback": 300,
       "kit": "BOKT-5S-43/8-75/15"
     },
     {
-      "name": "XAGA 500-55/12-150-SU",
+      "name": "XAGA 500-55/12-150",
       "splice": 55,
       "cablemin": 12,
       "cutback": 150,
       "kit": "BOKT-5S-43/8-75/15"
     },
     {
-      "name": "XAGA 500-55/12-300-SU",
+      "name": "XAGA 500-55/12-300",
       "splice": 55,
       "cablemin": 12,
       "cutback": 300,
       "kit": "BOKT-5S-43/8-75/15"
     },
     {
-      "name": "XAGA 500-75/15-240-SU",
+      "name": "XAGA 500-75/15-240",
       "splice": 75,
       "cablemin": 15,
       "cutback": 240,
       "kit": "BOKT-5S-43/8-75/15"
     },
     {
-      "name": "XAGA 500-75/15-300-SU",
+      "name": "XAGA 500-75/15-300",
       "splice": 75,
       "cablemin": 15,
       "cutback": 300,
       "kit": "BOKT-5S-43/8-75/15"
     },
     {
-      "name": "XAGA 500-75/15-400-SU",
+      "name": "XAGA 500-75/15-400",
       "splice": 75,
       "cablemin": 15,
       "cutback": 400,
       "kit": "BOKT-5S-43/8-75/15"
     },
     {
-      "name": "XAGA 500-100/25-260-SU",
+      "name": "XAGA 500-100/25-260",
       "splice": 100,
       "cablemin": 25,
       "cutback": 260,
       "kit": "BOKT-5M-92/25-125/30"
     },
     {
-      "name": "XAGA 500-100/25-460-SU",
+      "name": "XAGA 500-100/25-460",
       "splice": 100,
       "cablemin": 25,
       "cutback": 460,
       "kit": "BOKT-5M-92/25-125/30"
     },
     {
-      "name": "XAGA 500-100/25-500-SU",
+      "name": "XAGA 500-100/25-500",
       "splice": 100,
       "cablemin": 25,
       "cutback": 500,
       "kit": "BOKT-5M-92/25-125/30"
     },
     {
-      "name": "XAGA 500-125/30-265-SU",
+      "name": "XAGA 500-125/30-265",
       "splice": 125,
       "cablemin": 30,
       "cutback": 265,
       "kit": "BOKT-5M-92/25-125/30"
     },
     {
-      "name": "XAGA 500-125/30-460-SU",
+      "name": "XAGA 500-125/30-460",
       "splice": 125,
       "cablemin": 30,
       "cutback": 460,
       "kit": "BOKT-5M-92/25-125/30"
     },
     {
-      "name": "XAGA 500-125/30-500-SU",
+      "name": "XAGA 500-125/30-500",
       "splice": 125,
       "cablemin": 30,
       "cutback": 500,

@@ -8,6 +8,10 @@ from overlay import strip_text, Writer
 BOLD = re.compile('Bold|Heavy|Black', re.I)
 
 
+def _rgb(c):
+    return ((c >> 16 & 255) / 255, (c >> 8 & 255) / 255, (c & 255) / 255)
+
+
 def layout(page):
     """Параметри кожного текстового блоку сторінки: {id: dict}."""
     out = {}
@@ -33,7 +37,8 @@ def layout(page):
             color=((c >> 16 & 255) / 255, (c >> 8 & 255) / 255, (c & 255) / 255),
             x1=max(l['bbox'][2] for l in lines), lines=len(lines), bbox=b['bbox'],
             pos=[(l['bbox'][0], l['spans'][0]['origin'][1]) for l in lines],
-            spans=[(s['bbox'][0], s['origin'][1]) for l in lines for s in l['spans'] if s['text'].strip()])
+            spans=[(s['bbox'][0], s['origin'][1]) for l in lines for s in l['spans'] if s['text'].strip()],
+            scol=[_rgb(s['color']) for l in lines for s in l['spans'] if s['text'].strip()])
     return out
 
 
@@ -44,8 +49,13 @@ def render(w, L, text, o, fam):
     font = o.get('font', fam + ('b' if o.get('bold', L['bold']) else ''))
     if isinstance(text, list):  # по рядку оригіналу на кожен елемент, у тих самих місцях
         w.color = o.get('color', L['color'])
-        for (lx, ly), t in zip(L['spans' if o.get('spans') else 'pos'], text):
+        n = len(L['spans' if o.get('spans') else 'pos'])
+        if n != len(text):
+            w.overflow.append(('COUNT ' + text[0][:30], len(text), n))
+        for k, ((lx, ly), t) in enumerate(zip(L['spans' if o.get('spans') else 'pos'], text)):
             if t:
+                if o.get('spans') and 'color' not in o:
+                    w.color = L['scol'][k]
                 w.line(lx, ly, t, size, font)
         return y
     width = o.get('w', L['w'] + o.get('slack', 4))
@@ -66,9 +76,15 @@ def render(w, L, text, o, fam):
         m = re.match(r'\*\*(.+?)\*\*\s*(.*)', para)
         if m:
             lead, para = m.group(1), m.group(2)
+        nm = re.match(r'(\d+(?:\.\d+)+\.?)\s+(.*)', para) if o.get('nind') and not lead else None
+        if nm:
+            w.line(x, y, nm.group(1), size, fam + 'b' if o.get('mb') else font)
+            y = w.para(x, y, width, nm.group(2), size, lh, font, indent=o['nind'],
+                       justify=o.get('justify', False))
+            continue
         mk = re.match(r'([•\-–]|\d+\.|\d+\.\d+)\s+(.*)', para) if o.get('list', True) and not lead else None
         if mk and o.get('ind'):
-            w.line(x, y, mk.group(1), size, font)
+            w.line(x, y, mk.group(1), size, fam + 'b' if o.get('mb') else font)
             y = w.para(x + o['ind'], y, width - o['ind'], mk.group(2), size, lh, font)
         else:
             y = w.para(x, y, width, para, size, lh, font, lead=lead, justify=o.get('justify', False))

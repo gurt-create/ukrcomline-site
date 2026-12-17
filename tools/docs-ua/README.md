@@ -40,10 +40,16 @@ python3 tools/docs-ua/xaga-orig/xaga1000_install.py  # public/media/dae-uploads/
 - `fosc400_opys.py` — FOSC 400. Загальний опис (брошура Tyco, рос. → укр., блоковий рушій `blocks.py`).
 - `foscb_install.py` — FOSC-B. Інструкція з монтажу (інструкція УКРКОМ ЛАЙН, рос. → укр., контакти оновлено з `src/data/site.json`).
 - `fosc400_order.py` — FOSC-400. Інформація для замовлення (FOSC Ordering Guide, англ. → укр., порядковий рушій `linerep.py`).
+- `fosc400a4_install.py`, `fosc400b_install.py` — інструкції з монтажу FOSC-400A4 і FOSC-400B2/B4 (рос. → укр.,
+  `blocks.py`; у B2/B4 прибрано московський офіс).
+
+`overlay.py` вбудовує в сторінку лише ті шрифти, які на ній використано, тому файли не роздуваються.
 
 ```bash
 pip install pymupdf
 python3 tools/docs-ua/xaga-orig/fosc400_opys.py
 python3 tools/docs-ua/xaga-orig/foscb_install.py
 python3 tools/docs-ua/xaga-orig/fosc400_order.py
+python3 tools/docs-ua/xaga-orig/fosc400a4_install.py
+python3 tools/docs-ua/xaga-orig/fosc400b_install.py
 ```

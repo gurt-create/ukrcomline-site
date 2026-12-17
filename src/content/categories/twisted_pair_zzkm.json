@@ -1,0 +1,15 @@
+{
+  "name": "Вита пара ЗЗКМ",
+  "slug": "twisted_pair_zzkm",
+  "main": false,
+  "image": "/media/zzkm/zzkm-cat5e-u-utp.webp",
+  "cardText": "",
+  "description": "",
+  "subcategories": [],
+  "products": [
+    "zzkm-cat5e-4x2x24-awg",
+    "zzkm-cat6-f-utp-4x2x23-awg-pe"
+  ],
+  "order": 2,
+  "info": "  ▸ 2 товари"
+}

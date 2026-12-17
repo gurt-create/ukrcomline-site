@@ -1,7 +1,9 @@
 export { plain, excerpt, summary, plural } from './md';
 
 export type Category = { id: string; name: string; slug: string; parent: string; main?: boolean; subcategories?: string[]; subcategoryCards?: boolean; related?: string[]; relatedLast?: boolean; image: string; icon?: string; cardText?: string; description: string; order: number; products?: string[] };
-export type Product = { id: string; name: string; slug: string; sku: string; categories: string[]; short: string; description: string; images: string[]; photos?: { image: string; caption?: string }[]; downloads: { title: string; file: string }[]; order: number };
+export type Product = { id: string; name: string; slug: string; sku: string; categories: string[]; short: string; description: string; images: string[]; photos?: { image: string; caption?: string }[]; downloads: { title: string; file: string }[]; variants?: Variant[]; order: number };
+// Modifications of one product (e.g. cable variants that differ only by fibre count or tensile force): one page, one table.
+export type Variant = { name: string; sku?: string; fibers?: number; tension?: string; attenuation?: string };
 
 // id = the entry's file name. It is set when the entry is created and never changes, so parent
 // links and product categories keep working when a slug (page address) is edited in the admin.

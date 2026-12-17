@@ -25,11 +25,23 @@ const desc = !lead ? `${p.name}. Запит ціни в Укрком Лайн.` 
 const ownDocs = documents.filter((d) => d.product === p.slug);
 const ownFiles = new Set(ownDocs.map((d) => d.file));
 const downloads = [...ownDocs.map((d) => ({ title: d.title, file: docUrl(d) })), ...(p.downloads || []).filter((d) => !ownFiles.has(d.file))];
-const ld = {
-  '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: excerpt(p.description || p.short, 500),
-  image: [...p.images, ...(p.photos || []).map((x) => x.image)].filter(Boolean).map((i) => new URL(i, site.url).href), sku: p.sku || undefined,
-  url: new URL(productUrl(p), site.url).href,
-};
+// Modifications table: a column is shown only when at least one row has a value for it.
+const variants = p.variants || [];
+const cols = ([
+  ['fibers', 'Волокон'], ['tension', 'Зусилля, кН'], ['attenuation', 'Загасання 1310 / 1550 нм, дБ/км'], ['sku', 'Артикул'],
+] as const).filter(([k]) => variants.some((v) => v[k] !== undefined && v[k] !== ''));
+const images = [...p.images, ...(p.photos || []).map((x) => x.image)].filter(Boolean).map((i) => new URL(i, site.url).href);
+const url = new URL(productUrl(p), site.url).href;
+const ld = variants.length
+  ? {
+    '@context': 'https://schema.org', '@type': 'ProductGroup', name: p.name, description: excerpt(p.description || p.short, 500),
+    image: images, url, productGroupID: p.slug,
+    hasVariant: variants.map((v) => ({ '@type': 'Product', name: v.name, sku: v.sku || undefined, url })),
+  }
+  : {
+    '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: excerpt(p.description || p.short, 500),
+    image: images, sku: p.sku || undefined, url,
+  };
 ---
 <Base title={p.name} description={desc} image={p.images[0]} jsonld={ld}>
   <PageHead title={p.name} crumbs={crumbs} />
@@ -52,6 +64,25 @@ const ld = {
       </div>
     </div>
   </section>
+  {variants.length > 0 && (
+    <section class="band plane" id="variants">
+      <div class="wrap">
+        <h2 style="margin-bottom:16px">Модифікації {p.name.replace(/^Оптичний кабель /, '')}</h2>
+        <div class="vt-wrap">
+          <table class="vt">
+            <thead><tr><th>Марка</th>{cols.map(([, label]) => <th>{label}</th>)}<th><span class="sr">Запит</span></th></tr></thead>
+            <tbody>{variants.map((v) => (
+              <tr>
+                <td class="vt-name">{v.name}</td>
+                {cols.map(([k]) => <td data-label={cols.find((c) => c[0] === k)![1]}>{v[k] ?? '—'}</td>)}
+                <td><a class="vt-ask" href="#quote" data-variant={v.name}>Запит ціни</a></td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
   {related.length > 0 && (
     <section class="band plane">
       <div class="wrap">
@@ -62,3 +93,12 @@ const ld = {
   )}
   <QuoteForm product={p.name} title="Запит ціни" />
 </Base>
+<script>
+  // «Запит ціни» in a table row puts that exact modification into the form's «Товар» field.
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('.vt-ask')) {
+    a.addEventListener('click', () => {
+      const f = document.getElementById('q-product') as HTMLInputElement | null;
+      if (f && a.dataset.variant) f.value = a.dataset.variant;
+    });
+  }
+</script>

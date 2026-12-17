@@ -218,6 +218,28 @@ dl.spec dd{margin:0;font-weight:500}
 .doc .ph{aspect-ratio:3/4;background:var(--plane);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:block}
 .doc .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
 .doc:hover span:last-child{color:var(--redink)}
+/* modifications table (one product page for several cable variants) */
+.vt-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.vt{border-collapse:collapse;width:100%;font-size:15px}
+.vt th,.vt td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.vt th{font-size:13px;color:var(--mute);font-weight:600;background:#fafbfc}
+.vt tbody tr:last-child td{border-bottom:0}
+.vt tbody tr:hover{background:#f6f7f8}
+.vt .vt-name{font-weight:600;white-space:normal;min-width:16em}
+.vt-ask{color:var(--redink);font-weight:600;text-decoration:none}
+.vt-ask:hover{text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:700px){
+  .vt thead{display:none}
+  .vt,.vt tbody,.vt tr,.vt td{display:block;width:100%}
+  .vt tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .vt tbody tr:last-child{border-bottom:0}
+  .vt td{border:0;padding:2px 0;white-space:normal}
+  .vt td[data-label]{display:inline-block;width:auto;margin-right:14px;font-size:14px}
+  .vt td[data-label]::before{content:attr(data-label) ": ";color:var(--mute)}
+  .vt .vt-name{min-width:0;margin-bottom:4px}
+  .vt-ask{display:inline-block;margin-top:2px}
+}
 .dl{margin:0 0 24px}
 .dl h2{font-size:20px;margin-bottom:8px}
 .dl ul{list-style:none;padding:0;margin:0}

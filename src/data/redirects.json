@@ -31,6 +31,10 @@
     {
       "from": "/product/окад/",
       "to": "/catalog/opticheskij-kabel/"
+    },
+    {
+      "from": "/product/https-ukrcomline-com-ua-product-category-fist_fact_fgs_commscope/",
+      "to": "/product/fiberguide-fiber-management-systems-commscope/"
     }
   ]
 }

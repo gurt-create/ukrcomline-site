@@ -3,5 +3,6 @@
   "code": "fosc-b4-s12-install",
   "file": "/media/docs/FOSC-B4-S12-INSTALL-UA.pdf",
   "description": "",
-  "order": 1
+  "order": 1,
+  "product": "fosc-400"
 }

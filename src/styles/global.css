@@ -227,7 +227,7 @@ dl.spec dd{margin:0;font-weight:500}
 .vt-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
 .vt{border-collapse:collapse;width:100%;font-size:15px}
 .vt th,.vt td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-.vt th{font-size:13px;color:var(--mute);font-weight:600;background:#fafbfc}
+.vt th{font-size:13px;color:var(--mute);font-weight:600;background:#fafbfc;white-space:normal;vertical-align:bottom}
 .vt tbody tr:last-child td{border-bottom:0}
 .vt tbody tr:hover{background:#f6f7f8}
 .vt .vt-name{font-weight:600;white-space:normal;min-width:16em}

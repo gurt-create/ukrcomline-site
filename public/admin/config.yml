@@ -72,6 +72,11 @@ collections:
           - { name: sheath, label: 'Оболонка (наприклад PVC, внутрішній)', widget: string, required: false }
           - { name: length, label: 'Поставка (наприклад 305 м)', widget: string, required: false }
           - { name: note, label: Особливості, widget: string, required: false }
+          - { name: splice, label: 'Макс. діаметр зростка (A), мм', widget: number, value_type: int, required: false }
+          - { name: cablemin, label: 'Мін. діаметр кабелю (B), мм', widget: number, value_type: int, required: false }
+          - { name: cutback, label: 'Відстань між зрізами оболонок (L), мм', widget: number, value_type: int, required: false }
+          - { name: branch, label: 'Макс. сума діаметрів відгалужених кабелів, 2 / 3 / 4 каб., мм (наприклад 82 / 70 / 58)', widget: string, required: false }
+          - { name: kit, label: 'Розгалужувальний комплект (наприклад BOKT-1000-6)', widget: string, required: false }
           - { name: sku, label: Артикул, widget: string, required: false }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 

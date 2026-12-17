@@ -34,3 +34,16 @@ python3 tools/docs-ua/xaga-orig/xaga500_install.py   # public/media/dae-uploads/
 python3 tools/docs-ua/xaga-orig/xaga1000_opys.py     # public/media/dae-uploads/XAGA-1000.pdf
 python3 tools/docs-ua/xaga-orig/xaga1000_install.py  # public/media/dae-uploads/XAGA-1000-install.pdf
 ```
+
+### FOSC-400 (той самий підхід)
+
+- `fosc400_opys.py` — FOSC 400. Загальний опис (брошура Tyco, рос. → укр., блоковий рушій `blocks.py`).
+- `foscb_install.py` — FOSC-B. Інструкція з монтажу (інструкція УКРКОМ ЛАЙН, рос. → укр., контакти оновлено з `src/data/site.json`).
+- `fosc400_order.py` — FOSC-400. Інформація для замовлення (FOSC Ordering Guide, англ. → укр., порядковий рушій `linerep.py`).
+
+```bash
+pip install pymupdf
+python3 tools/docs-ua/xaga-orig/fosc400_opys.py
+python3 tools/docs-ua/xaga-orig/foscb_install.py
+python3 tools/docs-ua/xaga-orig/fosc400_order.py
+```

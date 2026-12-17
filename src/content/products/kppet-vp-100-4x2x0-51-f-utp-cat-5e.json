@@ -8,5 +8,16 @@
     "/media/odeskabel/cat5e-f-utp-outdoor-messenger.webp"
   ],
   "downloads": [],
-  "order": 130
+  "order": 130,
+  "variants": [
+    {
+      "name": "КППЕт-ВП (100) 4*2*0,51 (F/UTP-cat.5E)",
+      "sku": "49312",
+      "cable": "F/UTP, кат. 5E",
+      "pairs": 4,
+      "conductor": "0,51",
+      "bandwidth": "100",
+      "sheath": "ПЕ, зовнішній, з тросом"
+    }
+  ]
 }

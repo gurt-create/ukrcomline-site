@@ -13,5 +13,16 @@
       "file": "/media/zzkm/zzkm-cat6-f-utp-4x2x23awg.pdf"
     }
   ],
-  "order": 901
+  "order": 901,
+  "variants": [
+    {
+      "name": "ЗЗКМ Cat.6 F/UTP 4х2х23 AWG PE",
+      "cable": "F/UTP, кат. 6",
+      "pairs": 4,
+      "conductor": "23 AWG (0,57)",
+      "bandwidth": "250",
+      "sheath": "PE, зовнішній",
+      "length": "500 м"
+    }
+  ]
 }

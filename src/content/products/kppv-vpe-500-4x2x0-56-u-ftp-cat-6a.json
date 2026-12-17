@@ -8,5 +8,16 @@
     "/media/odeskabel/cat6a-u-ftp-indoor.webp"
   ],
   "downloads": [],
-  "order": 134
+  "order": 134,
+  "variants": [
+    {
+      "name": "КПпВ-ВПЕ (500) 4*2*0,56 (U/FTP-cat.6A)",
+      "sku": "7935046",
+      "cable": "U/FTP, кат. 6A",
+      "pairs": 4,
+      "conductor": "0,56",
+      "bandwidth": "500",
+      "sheath": "ПВХ, внутрішній"
+    }
+  ]
 }

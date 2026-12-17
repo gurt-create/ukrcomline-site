@@ -34,7 +34,7 @@ const cols = ([
 ] as const).filter(([k]) => variants.some((v) => v[k] !== undefined && v[k] !== ''));
 const images = [...p.images, ...(p.photos || []).map((x) => x.image)].filter(Boolean).map((i) => new URL(i, site.url).href);
 const url = new URL(productUrl(p), site.url).href;
-const ld = variants.length
+const ld = variants.length > 1
   ? {
     '@context': 'https://schema.org', '@type': 'ProductGroup', name: p.name, description: excerpt(p.description || p.short, 500),
     image: images, url, productGroupID: p.slug,

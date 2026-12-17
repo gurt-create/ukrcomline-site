@@ -8,5 +8,16 @@
     "/media/odeskabel/cat5e-sf-utp-indoor.webp"
   ],
   "downloads": [],
-  "order": 116
+  "order": 116,
+  "variants": [
+    {
+      "name": "КПВонг-HFЕО-ВП (200) 4*2*0,51 (SF/UTP-cat.5E LSOH)",
+      "sku": "49953",
+      "cable": "SF/UTP, кат. 5E",
+      "pairs": 4,
+      "conductor": "0,51",
+      "bandwidth": "200",
+      "sheath": "LSOH, внутрішній"
+    }
+  ]
 }

@@ -8,5 +8,16 @@
     "/media/odeskabel/cat5e-sf-utp-outdoor-messenger.webp"
   ],
   "downloads": [],
-  "order": 128
+  "order": 128,
+  "variants": [
+    {
+      "name": "КППЕОт-ВП (100) 4*2*0,51 (SF/UTP-cat.5E)",
+      "sku": "49965",
+      "cable": "SF/UTP, кат. 5E",
+      "pairs": 4,
+      "conductor": "0,51",
+      "bandwidth": "100",
+      "sheath": "ПЕ, зовнішній, з тросом"
+    }
+  ]
 }

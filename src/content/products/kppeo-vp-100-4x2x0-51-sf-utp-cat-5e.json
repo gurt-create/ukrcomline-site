@@ -8,5 +8,16 @@
     "/media/odeskabel/cat5e-sf-utp-outdoor.webp"
   ],
   "downloads": [],
-  "order": 127
+  "order": 127,
+  "variants": [
+    {
+      "name": "КППЕО-ВП (100) 4*2*0,51 (SF/UTP-cat.5E)",
+      "sku": "49964",
+      "cable": "SF/UTP, кат. 5E",
+      "pairs": 4,
+      "conductor": "0,51",
+      "bandwidth": "100",
+      "sheath": "ПЕ, зовнішній"
+    }
+  ]
 }

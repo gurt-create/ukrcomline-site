@@ -8,5 +8,16 @@
     "/media/odeskabel/f-ftp-outdoor.webp"
   ],
   "downloads": [],
-  "order": 145
+  "order": 145,
+  "variants": [
+    {
+      "name": "КПпПЕ-ВПЕ (500) 4*2*0,56 (F/FTP-cat.6А)",
+      "sku": "7935076",
+      "cable": "F/FTP, кат. 6A",
+      "pairs": 4,
+      "conductor": "0,56",
+      "bandwidth": "500",
+      "sheath": "ПЕ, зовнішній"
+    }
+  ]
 }

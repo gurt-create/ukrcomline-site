@@ -9,6 +9,9 @@ FD = '/usr/share/fonts/truetype/liberation/'
 FONTS = {
     'serif': FD + 'LiberationSerif-Regular.ttf', 'serifb': FD + 'LiberationSerif-Bold.ttf',
     'sans': FD + 'LiberationSans-Regular.ttf', 'sansb': FD + 'LiberationSans-Bold.ttf',
+    'serifi': FD + 'LiberationSerif-Italic.ttf', 'serifbi': FD + 'LiberationSerif-BoldItalic.ttf',
+    'sansi': FD + 'LiberationSans-Italic.ttf', 'sansbi': FD + 'LiberationSans-BoldItalic.ttf',
+    'sym': '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',  # маркери ➢ тощо
 }
 _F = {k: pymupdf.Font(fontfile=v) for k, v in FONTS.items()}
 
@@ -72,21 +75,21 @@ class Writer:
             out.append(cur)
         return out
 
-    def para(self, x, y, w, text, size=9, lh=None, font='serif', justify=False, maxy=None, lead=None):
+    def para(self, x, y, w, text, size=9, lh=None, font='serif', justify=False, maxy=None, lead=None, indent=0):
         """Абзац з перенесенням слів; y це базова лінія першого рядка. Повертає наступну базову лінію.
         lead: жирний початок абзацу (номер кроку, «Примітка:»)."""
         lh = lh or size * 1.2
-        first = 0
+        first = indent
         if lead:
             bf = font + 'b'
-            self.page.insert_text((x, y), lead, fontname=bf, fontsize=size, color=self.color)
-            first = self.width(lead + ' ', bf, size)
+            self.page.insert_text((x + indent, y), lead, fontname=bf, fontsize=size, color=self.color)
+            first = indent + self.width(lead + ' ', bf, size)
         lines = self.wrap(text, w, font, size, first)
         for i, ln in enumerate(lines):
             xs = x + (first if i == 0 else 0)
             if justify and i < len(lines) - 1 and ' ' in ln:
                 words = ln.split(' ')
-                gap = (w - sum(self.width(t, font, size) for t in words)) / max(1, len(words) - 1)
+                gap = (w - (xs - x) - sum(self.width(t, font, size) for t in words)) / max(1, len(words) - 1)
                 xx = xs
                 for t in words:
                     self.page.insert_text((xx, y), t, fontname=font, fontsize=size, color=self.color)

@@ -34,7 +34,8 @@
     list = items(g); if (!list.length) return;
     // A product gallery of a manufacturer with a logo shows that logo on every photo here too.
     const lg = (g as HTMLElement).dataset.logo;
-    logo.hidden = !lg; if (lg) { logo.src = lg; logo.alt = (g as HTMLElement).dataset.logoAlt || ''; } else logo.removeAttribute('src');
+    logo.hidden = !lg; logo.classList.toggle('tall', (g as HTMLElement).dataset.logoTall !== undefined);
+    if (lg) { logo.src = lg; logo.alt = (g as HTMLElement).dataset.logoAlt || ''; } else logo.removeAttribute('src');
     back = from; box.hidden = false; document.documentElement.style.overflow = 'hidden';
     show(Math.max(0, list.findIndex((x) => x.src === src)));
     (box.querySelector('.lb-x') as HTMLElement).focus();

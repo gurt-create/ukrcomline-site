@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 export { plain, excerpt, summary, plural } from './md';
 
 export type Category = { id: string; name: string; brand?: boolean; label?: string; logo?: string; slug: string; parent: string; main?: boolean; subcategories?: string[]; subcategoryCards?: boolean; related?: string[]; relatedLast?: boolean; image: string; icon?: string; cardText?: string; description: string; order: number; products?: string[] };
@@ -48,8 +49,33 @@ export function trail(slug: string): Category[] {
 export const catUrl = (c: Category) => `/catalog/${c.slug}/`;
 export const productUrl = (p: Product) => `/product/${p.slug}/`;
 
-// Manufacturer logo for a product: from the «виробник» subcategory (brand + logo) that lists it.
-export function brandLogo(productId: string): { logo?: string; logoAlt?: string } {
-  const b = categories.find((c) => c.brand && c.logo && (c.products || []).includes(productId));
-  return b ? { logo: b.logo, logoAlt: b.label || b.name } : {};
+// Manufacturer logo for a product: from the nearest category with a logo that holds it, directly or in a subcategory
+// («виробник» subcategories of twisted pair, or a whole section such as Odeskabel optical cable).
+const logoCats = categories.filter((c) => c.logo);
+const logoOf = new Map<string, Category>();
+for (const c of logoCats) for (const p of productsIn(c.id)) {
+  const prev = logoOf.get(p.id);
+  if (!prev || trail(c.id).length > trail(prev.id).length) logoOf.set(p.id, c);
+}
+// Width / height of a logo in public/ (PNG header or SVG width/height/viewBox), so a near-square mark gets a taller
+// badge than a wide wordmark and both read about the same size.
+const ratioCache = new Map<string, number>();
+function logoRatio(src: string): number {
+  if (ratioCache.has(src)) return ratioCache.get(src)!;
+  let r = 3.5;
+  try {
+    const buf = readFileSync(`${process.cwd()}/public${src}`);
+    if (buf.toString('ascii', 1, 4) === 'PNG') r = buf.readUInt32BE(16) / buf.readUInt32BE(20);
+    else {
+      const t = buf.toString('utf8', 0, 600);
+      const vb = t.match(/viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"/);
+      if (vb) r = Number(vb[1]) / Number(vb[2]);
+    }
+  } catch { /* keep the default */ }
+  ratioCache.set(src, r);
+  return r;
+}
+export function brandLogo(productId: string): { logo?: string; logoAlt?: string; logoTall?: boolean } {
+  const b = logoOf.get(productId);
+  return b?.logo ? { logo: b.logo, logoAlt: b.label || b.name, logoTall: logoRatio(b.logo) < 2 } : {};
 }

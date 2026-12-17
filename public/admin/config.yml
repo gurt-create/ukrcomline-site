@@ -65,6 +65,11 @@ collections:
           - { name: fibers, label: Кількість волокон, widget: number, value_type: int, required: false }
           - { name: tension, label: 'Допустиме зусилля, кН (наприклад 2,7)', widget: string, required: false }
           - { name: attenuation, label: 'Загасання 1310 / 1550 нм, дБ/км (наприклад 0,36 / 0,22)', widget: string, required: false }
+          - { name: cable, label: 'Екран і категорія (наприклад U/UTP, кат. 5E)', widget: string, required: false }
+          - { name: pairs, label: Кількість пар, widget: number, value_type: int, required: false }
+          - { name: conductor, label: 'Діаметр жили, мм (наприклад 0,51)', widget: string, required: false }
+          - { name: bandwidth, label: 'Смуга частот, МГц', widget: string, required: false }
+          - { name: note, label: Особливості, widget: string, required: false }
           - { name: sku, label: Артикул, widget: string, required: false }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 

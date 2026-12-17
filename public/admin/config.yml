@@ -97,7 +97,7 @@ collections:
         widget: list
         required: false
         field: { name: category, label: Розділ, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: ["{{name}}{{info}}"] }
-      - { name: relatedAfter, label: "Пов'язані розділи: після товару", hint: "Картки пов'язаних розділів стоять одразу після цього товару. Якщо порожньо, вони йдуть першими.", widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name, sku], display_fields: [name], required: false }
+      - { name: relatedLast, label: "Пов'язані розділи в кінці", hint: "Якщо увімкнено, картки пов'язаних розділів стоять після всіх товарів. Якщо ні, першими.", widget: boolean, default: false, required: false }
       - name: products
         label: 'Товари в категорії'
         hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати товар: кнопка «Редагувати» під назвою.'

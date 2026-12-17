@@ -19,6 +19,8 @@ const alt = (s: { caption: string }) => (s.caption ? `${name}: ${s.caption}` : n
       <a class="pg-link" href={first.src} aria-label="Відкрити фото"><img class="pg-img" src={first.src} alt={alt(first)} /></a>
     ) : <span class="mute">Фото готується</span>}
     {slides.length > 1 && <>
+      {/* «1 з 15»: how many pictures there are and which one is shown. */}
+      <span class="pg-count" aria-live="polite"><span class="pg-n">1</span> з {slides.length}</span>
       <button type="button" class="pg-nav pg-prev" data-pg-step="-1" aria-label="Попереднє фото">‹</button>
       <button type="button" class="pg-nav pg-next" data-pg-step="1" aria-label="Наступне фото">›</button>
     </>}
@@ -39,6 +41,7 @@ const alt = (s: { caption: string }) => (s.caption ? `${name}: ${s.caption}` : n
 <script>
   document.querySelectorAll<HTMLElement>('[data-pg]').forEach((g) => {
     const img = g.querySelector<HTMLImageElement>('.pg-img'), link = g.querySelector<HTMLAnchorElement>('.pg-link');
+    const num = g.querySelector<HTMLElement>('.pg-n');
     const cap = g.querySelector<HTMLElement>('.pg-cap'), track = g.querySelector<HTMLElement>('.pg-track');
     const thumbs = [...g.querySelectorAll<HTMLButtonElement>('.pg-track button')];
     if (!img || thumbs.length < 2) return;
@@ -49,6 +52,7 @@ const alt = (s: { caption: string }) => (s.caption ? `${name}: ${s.caption}` : n
       img.src = b.dataset.src!; img.alt = b.dataset.alt || '';
       link?.setAttribute('href', b.dataset.src!);
       if (cap) cap.textContent = b.dataset.cap || '';
+      if (num) num.textContent = String(cur + 1);
       thumbs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       // keep the active thumbnail visible without scrolling the page
       if (track) track.scrollTo({ left: b.offsetLeft - (track.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });

@@ -1,6 +1,6 @@
 export { plain, excerpt, summary, plural } from './md';
 
-export type Category = { id: string; name: string; brand?: boolean; label?: string; slug: string; parent: string; main?: boolean; subcategories?: string[]; subcategoryCards?: boolean; related?: string[]; relatedLast?: boolean; image: string; icon?: string; cardText?: string; description: string; order: number; products?: string[] };
+export type Category = { id: string; name: string; brand?: boolean; label?: string; logo?: string; slug: string; parent: string; main?: boolean; subcategories?: string[]; subcategoryCards?: boolean; related?: string[]; relatedLast?: boolean; image: string; icon?: string; cardText?: string; description: string; order: number; products?: string[] };
 export type Product = { id: string; name: string; slug: string; sku: string; categories: string[]; short: string; description: string; images: string[]; photos?: { image: string; caption?: string }[]; downloads: { title: string; file: string }[]; variants?: Variant[]; order: number };
 // Modifications of one product (e.g. cable variants that differ only by fibre count or tensile force): one page, one table.
 export type Variant = { name: string; sku?: string; fibers?: number; tension?: string; attenuation?: string; cable?: string; pairs?: number; conductor?: string; bandwidth?: string; sheath?: string; length?: string; note?: string };
@@ -47,3 +47,9 @@ export function trail(slug: string): Category[] {
 }
 export const catUrl = (c: Category) => `/catalog/${c.slug}/`;
 export const productUrl = (p: Product) => `/product/${p.slug}/`;
+
+// Manufacturer logo for a product: from the «виробник» subcategory (brand + logo) that lists it.
+export function brandLogo(productId: string): { logo?: string; logoAlt?: string } {
+  const b = categories.find((c) => c.brand && c.logo && (c.products || []).includes(productId));
+  return b ? { logo: b.logo, logoAlt: b.label || b.name } : {};
+}

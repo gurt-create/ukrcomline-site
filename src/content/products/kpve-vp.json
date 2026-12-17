@@ -9,7 +9,12 @@
     "/media/odeskabel/cat5e-sl-f-utp-indoor.webp",
     "/media/odeskabel/cat5e-f-utp-indoor.webp"
   ],
-  "downloads": [],
+  "downloads": [
+    {
+      "title": "Сертифікат відповідності на кабелі КПВ (Одескабель, 2025)",
+      "file": "/docs/kpv-sertyfikat-2025/"
+    }
+  ],
   "variants": [
     {
       "name": "КПВЕ-ВП (100) 2*2*0,51 (F/UTP-cat.5)",

@@ -34,3 +34,9 @@ python3 tools/illustrations/mpo.py public/media/illustrations tools/illustration
 ```sh
 python3 tools/illustrations/polarity.py public/media/illustrations
 ```
+
+Схеми обтиску RJ45 за T568A і T568B для тексту під картками розділу «вита пара»:
+
+```sh
+python3 tools/illustrations/rj45_t568.py public/media/illustrations
+```

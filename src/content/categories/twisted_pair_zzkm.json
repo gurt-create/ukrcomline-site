@@ -1,5 +1,5 @@
 {
-  "name": "Вита пара ЗЗКМ",
+  "name": "Вита пара виробництва ЗЗКМ (Запорізький завод кольорових металів)",
   "slug": "twisted_pair_zzkm",
   "main": false,
   "image": "/media/zzkm/zzkm-cat5e-u-utp.webp",
@@ -11,5 +11,7 @@
     "zzkm-cat6-f-utp-4x2x23-awg-pe"
   ],
   "order": 2,
-  "info": "  ▸ 2 товари"
+  "info": "  ▸ 2 товари",
+  "brand": true,
+  "label": "Запорізький завод кольорових металів"
 }

@@ -297,3 +297,5 @@ dl.spec dd{margin:0;font-weight:500}
 .site-h{border-bottom:0}
 .site-h::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--fibre)}
 .site-f{border-top:6px solid;border-image:var(--fibre) 1}
+.card .ph{position:relative}
+.card .ph img.brand-logo{position:absolute;top:10px;left:10px;width:auto;height:18px;max-width:40%;padding:0;object-fit:contain;opacity:.75;mix-blend-mode:multiply;pointer-events:none}

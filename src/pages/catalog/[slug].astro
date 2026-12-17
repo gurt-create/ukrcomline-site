@@ -23,6 +23,9 @@ const cut = cat.relatedLast ? items.length : 0;
 const itemsBefore = items.slice(0, cut);
 const itemsAfter = items.slice(cut);
 // "Лише картки підкатегорій": the page shows its subcategories as cards instead of every product inside them.
+// Products from a manufacturer subcategory with a logo get that logo in the corner of their card image.
+const brandOf = (id: string) => categories.find((c) => c.brand && c.logo && (c.products || []).includes(id));
+const logoProps = (id: string) => { const b = brandOf(id); return b ? { logo: b.logo, logoAlt: b.label || b.name } : {}; };
 const cardsOnly = !!cat.subcategoryCards && kids.length > 0;
 const path = trail(cat.id);
 const crumbs = [{ href: '/catalog/', label: 'Каталог' }, ...path.slice(0, -1).map((c) => ({ href: catUrl(c), label: c.name })), { label: cat.name }];
@@ -46,9 +49,9 @@ const title = products.some((p) => p.name.trim() === cat.name.trim()) ? `${cat.n
       {!cardsOnly && kids.length > 0 && <nav class="sub" aria-label="Підкатегорії">{kids.map((k) => <a href={catUrl(k)}>{k.name} ({productsIn(k.id).length})</a>)}</nav>}
       {/* Пов'язані розділи стоять у тій самій сітці, що й товари: першими або, з relatedLast, після всіх товарів. */}
       {!cardsOnly && <div class="grid">
-        {itemsBefore.map((p) => <Card href={productUrl(p)} title={p.name} image={p.images[0]} text={excerpt(p.short || p.description, 110)} meta={p.variants?.length ? `${p.variants.length} ${plural(p.variants.length, 'модифікація', 'модифікації', 'модифікацій')}` : undefined} cta="Запит ціни →" />)}
+        {itemsBefore.map((p) => <Card href={productUrl(p)} title={p.name} image={p.images[0]} text={excerpt(p.short || p.description, 110)} meta={p.variants?.length ? `${p.variants.length} ${plural(p.variants.length, 'модифікація', 'модифікації', 'модифікацій')}` : undefined} cta="Запит ціни →" {...logoProps(p.id)} />)}
         {related.map((r) => <Card href={catUrl(r)} title={r.name} image={r.image} text={r.cardText?.trim()} meta={`${productsIn(r.id).length} поз.`} cta="Перейти →" />)}
-        {itemsAfter.map((p) => <Card href={productUrl(p)} title={p.name} image={p.images[0]} text={excerpt(p.short || p.description, 110)} meta={p.variants?.length ? `${p.variants.length} ${plural(p.variants.length, 'модифікація', 'модифікації', 'модифікацій')}` : undefined} cta="Запит ціни →" />)}
+        {itemsAfter.map((p) => <Card href={productUrl(p)} title={p.name} image={p.images[0]} text={excerpt(p.short || p.description, 110)} meta={p.variants?.length ? `${p.variants.length} ${plural(p.variants.length, 'модифікація', 'модифікації', 'модифікацій')}` : undefined} cta="Запит ціни →" {...logoProps(p.id)} />)}
       </div>}
       {!cardsOnly && items.length === 0 && <p class="mute">У цьому розділі поки немає позицій. Напишіть нам, і ми підберемо рішення.</p>}
       {/* Опис розділу йде після карток, щоб продукцію було видно одразу; текст лишається на сторінці для пошуковиків. */}

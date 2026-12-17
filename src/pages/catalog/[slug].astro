@@ -15,6 +15,10 @@ const kids = childrenOf(cat.id);
 // "Пов'язані розділи": categories that live elsewhere in the catalogue but belong here too (e.g. MPO patch cords in ЦОД).
 const related = (cat.related || []).map((id) => bySlug.get(id)).filter((c): c is Category => !!c && c.id !== cat.id);
 const items = productsIn(cat.id);
+// Where the related cards go: first by default, or after all the products when relatedLast is on.
+const cut = cat.relatedLast ? items.length : 0;
+const itemsBefore = items.slice(0, cut);
+const itemsAfter = items.slice(cut);
 // "Лише картки підкатегорій": the page shows its subcategories as cards instead of every product inside them.
 const cardsOnly = !!cat.subcategoryCards && kids.length > 0;
 const path = trail(cat.id);
@@ -36,10 +40,11 @@ const title = products.some((p) => p.name.trim() === cat.name.trim()) ? `${cat.n
     <div class="wrap">
       {cardsOnly && <div class="grid bal" style={balanced(kids.length)}>{kids.map((k) => <Card href={catUrl(k)} title={k.name} image={k.image} text={k.cardText?.trim()} meta={`${productsIn(k.id).length} поз.`} cta="Перейти →" />)}</div>}
       {!cardsOnly && kids.length > 0 && <nav class="sub" aria-label="Підкатегорії">{kids.map((k) => <a href={catUrl(k)}>{k.name} ({productsIn(k.id).length})</a>)}</nav>}
-      {/* Пов'язані розділи стоять першими в тій самій сітці, що й товари: один блок зліва направо. */}
+      {/* Пов'язані розділи стоять у тій самій сітці, що й товари: першими або, з relatedLast, після всіх товарів. */}
       {!cardsOnly && <div class="grid">
+        {itemsBefore.map((p) => <Card href={productUrl(p)} title={p.name} image={p.images[0]} text={excerpt(p.short || p.description, 110)} cta="Запит ціни →" />)}
         {related.map((r) => <Card href={catUrl(r)} title={r.name} image={r.image} text={r.cardText?.trim()} meta={`${productsIn(r.id).length} поз.`} cta="Перейти →" />)}
-        {items.map((p) => <Card href={productUrl(p)} title={p.name} image={p.images[0]} text={excerpt(p.short || p.description, 110)} cta="Запит ціни →" />)}
+        {itemsAfter.map((p) => <Card href={productUrl(p)} title={p.name} image={p.images[0]} text={excerpt(p.short || p.description, 110)} cta="Запит ціни →" />)}
       </div>}
       {!cardsOnly && items.length === 0 && <p class="mute">У цьому розділі поки немає позицій. Напишіть нам, і ми підберемо рішення.</p>}
       {/* Опис розділу йде після карток, щоб продукцію було видно одразу; текст лишається на сторінці для пошуковиків. */}

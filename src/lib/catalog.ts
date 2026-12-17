@@ -1,4 +1,4 @@
-export { plain, excerpt } from './md';
+export { plain, excerpt, summary, plural } from './md';
 
 export type Category = { id: string; name: string; slug: string; parent: string; main?: boolean; subcategories?: string[]; subcategoryCards?: boolean; related?: string[]; image: string; icon?: string; cardText?: string; description: string; order: number; products?: string[] };
 export type Product = { id: string; name: string; slug: string; sku: string; categories: string[]; short: string; description: string; images: string[]; photos?: { image: string; caption?: string }[]; downloads: { title: string; file: string }[]; order: number };

@@ -26,7 +26,7 @@
   function show(n: number) {
     i = (n + list.length) % list.length;
     img.src = list[i].src; img.alt = list[i].alt;
-    cap.textContent = list.length > 1 ? `${i + 1} / ${list.length}` : '';
+    cap.textContent = list.length > 1 ? `${i + 1} з ${list.length}` : '';
     box.classList.toggle('single', list.length < 2);
     new Image().src = list[(i + 1) % list.length].src;
   }

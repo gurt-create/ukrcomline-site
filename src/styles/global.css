@@ -232,6 +232,7 @@ dl.spec dd{margin:0;font-weight:500}
 .vt tbody tr:last-child td{border-bottom:0}
 .vt tbody tr:hover{background:#f6f7f8}
 .vt .vt-name{font-weight:600;white-space:normal;min-width:16em}
+.vt .vt-txt{white-space:normal;min-width:9em}
 .vt-ask{color:var(--redink);font-weight:600;text-decoration:none}
 .vt-ask:hover{text-decoration:underline}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -62,7 +62,6 @@ collections:
         summary: '{{fields.name}}'
         fields:
           - { name: name, label: Марка, widget: string }
-          - { name: connectors, label: 'Конектори (наприклад LC – SC)', widget: string, required: false }
           - { name: fibers, label: Кількість волокон, widget: number, value_type: int, required: false }
           - { name: tension, label: 'Допустиме зусилля, кН (наприклад 2,7)', widget: string, required: false }
           - { name: attenuation, label: 'Загасання 1310 / 1550 нм, дБ/км (наприклад 0,36 / 0,22)', widget: string, required: false }
@@ -80,7 +79,14 @@ collections:
           - { name: cutback, label: 'Відстань між зрізами оболонок (L), мм', widget: number, value_type: int, required: false }
           - { name: branch, label: 'Макс. сума діаметрів відгалужених кабелів, 2 / 3 / 4 каб., мм (наприклад 82 / 70 / 58)', widget: string, required: false }
           - { name: kit, label: 'Розгалужувальний комплект (наприклад BOKT-1000-6)', widget: string, required: false }
+          - { name: ratios, label: 'Поділ (наприклад 1×2 … 1×32; 2×2 … 2×16)', widget: string, required: false }
+          - { name: leads, label: 'Виводи, мм (наприклад 0,9)', widget: string, required: false }
+          - { name: connectors, label: 'Конектори (наприклад SC/APC, LC – SC або без)', widget: string, required: false }
+          - { name: dims, label: 'Типові розміри', widget: string, required: false }
+          - { name: place, label: 'Де ставлять', widget: string, required: false }
           - { name: sku, label: Артикул, widget: string, required: false }
+      - { name: variantsTitle, label: 'Заголовок таблиці модифікацій (якщо порожньо: «Модифікації <назва>»)', widget: string, required: false }
+      - { name: variantsLabel, label: 'Назва першої колонки таблиці (якщо порожньо: «Марка»)', widget: string, required: false }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 
   - name: categories

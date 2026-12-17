@@ -34,5 +34,7 @@
       "connectors": "LC-дуплекс з розгалуженням – LC-дуплекс",
       "fiber": "SM OS2 (G.652D) або G.657A1"
     }
-  ]
+  ],
+  "variantsTitle": "Модифікації",
+  "variantsLabel": "Модифікація"
 }

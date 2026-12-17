@@ -92,5 +92,7 @@
       "connectors": "FC – FC / SC / LC",
       "polish": "UPC, APC"
     }
-  ]
+  ],
+  "variantsTitle": "Модифікації",
+  "variantsLabel": "Модифікація"
 }

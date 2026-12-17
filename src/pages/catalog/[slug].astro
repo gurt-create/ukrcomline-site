@@ -5,7 +5,7 @@ import Card from '../../components/Card.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import { md } from '../../lib/md';
 import { balanced } from '../../lib/grid';
-import { categories, bySlug, childrenOf, productsIn, trail, catUrl, productUrl, excerpt, type Category } from '../../lib/catalog';
+import { categories, bySlug, childrenOf, productsIn, trail, catUrl, productUrl, excerpt, summary, plural, products, type Category } from '../../lib/catalog';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { slug: c.slug }, props: { cat: c } }));
@@ -19,9 +19,18 @@ const items = productsIn(cat.id);
 const cardsOnly = !!cat.subcategoryCards && kids.length > 0;
 const path = trail(cat.id);
 const crumbs = [{ href: '/catalog/', label: 'Каталог' }, ...path.slice(0, -1).map((c) => ({ href: catUrl(c), label: c.name })), { label: cat.name }];
-const desc = cat.description ? excerpt(cat.description, 155) : `${cat.name}: ${items.length} позицій у каталозі Укрком Лайн. Запит комерційної пропозиції, постачання по Україні.`;
+// Without a written description the meta text is built from what is really on the page (count, first items or
+// subsections), so category descriptions differ from each other instead of repeating one template.
+const base = `${cat.name}: ${items.length} ${plural(items.length, 'позиція', 'позиції', 'позицій')} у каталозі Укрком Лайн`;
+const tail = '. Ціни та терміни постачання на запит.';
+const names = items.length > 1 ? items.map((p) => p.name) : kids.map((k) => k.name);
+let examples = '';
+for (const n of names.slice(0, 3)) { const next = examples ? `${examples}; ${n}` : n; if ((base + ', зокрема ' + next + tail).length > 160) break; examples = next; }
+const desc = cat.description ? summary(cat.description, 158) : `${base}${examples ? `, зокрема ${examples}` : ''}${tail}`;
+// A category named exactly like a product (FOSC-D4, FiberGuide) would repeat its <title>.
+const title = products.some((p) => p.name.trim() === cat.name.trim()) ? `${cat.name}: каталог і модифікації` : cat.name;
 ---
-<Base title={cat.name} description={desc} image={cat.image || undefined}>
+<Base title={title} description={desc} image={cat.image || undefined}>
   <PageHead title={cat.name} crumbs={crumbs} />
   <section class="band">
     <div class="wrap">

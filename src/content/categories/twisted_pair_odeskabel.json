@@ -1,5 +1,5 @@
 {
-  "name": "Вита пара «Одескабель» OK-net",
+  "name": "Вита пара виробництва «Одескабель» (OK-net)",
   "slug": "twisted_pair_odeskabel",
   "main": false,
   "image": "/media/odeskabel/cat5e-u-utp-indoor.webp",
@@ -30,5 +30,7 @@
     "kpppo-vpe"
   ],
   "order": 1,
-  "info": "  ▸ 21 товар"
+  "info": "  ▸ 21 товар",
+  "brand": true,
+  "label": "«Одескабель» (OK-net)"
 }

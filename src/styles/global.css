@@ -123,6 +123,11 @@ p{margin:0 0 12px}
 .sub{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .sub a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:500;font-size:15px}
 .sub a:hover{border-color:var(--ink)}
+.sub.brands{align-items:center;gap:10px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.sub.brands .sub-l{font-weight:700;margin-right:4px}
+.sub.brands a{background:var(--dark);border-color:var(--dark);color:#fff;font-weight:600}
+.sub.brands a span{opacity:.7;font-weight:500}
+.sub.brands a:hover{background:var(--red);border-color:var(--red)}
 
 /* product */
 .prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px 56px;align-items:start}

@@ -31,8 +31,11 @@ const cols = ([
   ['fibers', 'Волокон'], ['tension', 'Зусилля, кН'], ['attenuation', 'Загасання 1310 / 1550 нм, дБ/км'],
   ['cable', 'Екран, категорія'], ['pairs', 'Пар'], ['conductor', 'Жила, мм'], ['bandwidth', 'Смуга, МГц'], ['sheath', 'Оболонка'], ['length', 'Поставка'], ['note', 'Особливості'],
   ['splice', 'Макс. Ø зростка A, мм'], ['cablemin', 'Мін. Ø кабелю B, мм'], ['cutback', 'Між зрізами L, мм'], ['branch', 'Сума Ø відгалужень 2/3/4 каб., мм'], ['kit', 'Комплект BOKT'],
+  ['ratios', 'Поділ'], ['leads', 'Виводи, мм'], ['connectors', 'Конектори'], ['dims', 'Типові розміри'], ['place', 'Де ставлять'],
   ['sku', 'Артикул'],
 ] as const).filter(([k]) => variants.some((v) => v[k] !== undefined && v[k] !== ''));
+// Long text columns wrap instead of widening the table.
+const wrapCols = new Set<string>(['ratios', 'connectors', 'dims', 'place', 'note']);
 const images = [...p.images, ...(p.photos || []).map((x) => x.image)].filter(Boolean).map((i) => new URL(i, site.url).href);
 const url = new URL(productUrl(p), site.url).href;
 const ld = variants.length > 1
@@ -70,14 +73,14 @@ const ld = variants.length > 1
   {variants.length > 0 && (
     <section class="band plane" id="variants">
       <div class="wrap">
-        <h2 style="margin-bottom:16px">Модифікації {p.name.replace(/^(Оптичний кабель|Кабель вита пара) /, '')}</h2>
+        <h2 style="margin-bottom:16px">{p.variantsTitle || `Модифікації ${p.name.replace(/^(Оптичний кабель|Кабель вита пара) /, '')}`}</h2>
         <div class="vt-wrap">
           <table class="vt">
-            <thead><tr><th>Марка</th>{cols.map(([, label]) => <th>{label}</th>)}<th><span class="sr">Запит</span></th></tr></thead>
+            <thead><tr><th>{p.variantsLabel || 'Марка'}</th>{cols.map(([, label]) => <th>{label}</th>)}<th><span class="sr">Запит</span></th></tr></thead>
             <tbody>{variants.map((v) => (
               <tr>
                 <td class="vt-name">{v.name}</td>
-                {cols.map(([k]) => <td data-label={cols.find((c) => c[0] === k)![1]}>{v[k] ?? '—'}</td>)}
+                {cols.map(([k]) => <td data-label={cols.find((c) => c[0] === k)![1]} class={wrapCols.has(k) ? 'vt-txt' : undefined}>{v[k] ?? '—'}</td>)}
                 <td><a class="vt-ask" href="#quote" data-variant={v.name}>Запит ціни</a></td>
               </tr>
             ))}</tbody>

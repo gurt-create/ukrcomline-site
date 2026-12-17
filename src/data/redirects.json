@@ -427,6 +427,54 @@
     {
       "from": "/product/kppeblshp-vp-100-4x2x0-51-f-utp-cat-5e/",
       "to": "/catalog/twisted_pair_cable/"
+    },
+    {
+      "from": "/product/plc-splitter-bare-fiber/",
+      "to": "/product/plc-splitter-u-trubtsi/"
+    },
+    {
+      "from": "/product/plc-splitter-mini-module/",
+      "to": "/product/plc-splitter-u-trubtsi/"
+    },
+    {
+      "from": "/product/plc-splitter-mini-module-konektory/",
+      "to": "/product/plc-splitter-u-trubtsi/"
+    },
+    {
+      "from": "/product/plc-splitter-round-tube/",
+      "to": "/product/plc-splitter-u-trubtsi/"
+    },
+    {
+      "from": "/product/plc-splitter-abs-bez-konektoriv/",
+      "to": "/product/plc-splitter-abs/"
+    },
+    {
+      "from": "/product/plc-splitter-2xn/",
+      "to": "/catalog/splittery-plc/"
+    },
+    {
+      "from": "/product/fbt-splitter-1x2/",
+      "to": "/product/fbt-splitter-u-trubtsi/"
+    },
+    {
+      "from": "/product/fbt-splitter-nerivnyj/",
+      "to": "/product/fbt-splitter-u-trubtsi/"
+    },
+    {
+      "from": "/product/fbt-splitter-konektory/",
+      "to": "/product/fbt-splitter-u-trubtsi/"
+    },
+    {
+      "from": "/product/fbt-splitter-1x3-1x4/",
+      "to": "/product/fbt-splitter-u-trubtsi/"
+    },
+    {
+      "from": "/product/ocm5/",
+      "to": "/catalog/optychni-splittery-pon/"
+    },
+    {
+      "from": "/catalog/opticheskoe-dlya-setej-ftth-splitter/",
+      "to": "/catalog/optychni-splittery-pon/"
     }
   ]
 }

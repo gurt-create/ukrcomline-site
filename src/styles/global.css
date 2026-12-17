@@ -304,3 +304,6 @@ dl.spec dd{margin:0;font-weight:500}
 .lb .lb-pic img.lb-img{display:block}
 .lb .lb-pic img.brand-logo{position:absolute;top:3%;left:3%;width:auto;height:clamp(16px,3.5vh,32px);max-width:35%;max-height:none;border-radius:0;box-shadow:none;object-fit:contain;opacity:.75;pointer-events:none}
 .lb .lb-pic img.brand-logo[hidden]{display:none}
+.card .ph img.brand-logo.tall{height:40px}
+.gallery .main img.brand-logo.tall{height:56px}
+.lb .lb-pic img.brand-logo.tall{height:clamp(36px,8vh,72px)}

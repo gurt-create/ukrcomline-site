@@ -3,8 +3,8 @@
 // under it with the other images and the real-product photos (product.photos, each with a caption).
 // Arrows on the main picture and under it, swipe on phones, click a thumbnail to show it. Click the main picture to zoom.
 type Photo = { image: string; caption?: string };
-interface Props { name: string; images: string[]; photos?: Photo[]; logo?: string; logoAlt?: string }
-const { name, images, photos = [], logo, logoAlt = '' } = Astro.props;
+interface Props { name: string; images: string[]; photos?: Photo[]; logo?: string; logoAlt?: string; logoTall?: boolean }
+const { name, images, photos = [], logo, logoAlt = '', logoTall = false } = Astro.props;
 const slides = [
   ...images.map((src) => ({ src, caption: '' })),
   ...photos.filter((p) => p?.image).map((p) => ({ src: p.image, caption: p.caption || '' })),
@@ -12,9 +12,9 @@ const slides = [
 const first = slides[0];
 const alt = (s: { caption: string }) => (s.caption ? `${name}: ${s.caption}` : name);
 ---
-<div class="gallery pg" data-gallery data-pg data-logo={logo} data-logo-alt={logo ? logoAlt : undefined}>
+<div class="gallery pg" data-gallery data-pg data-logo={logo} data-logo-alt={logo ? logoAlt : undefined} data-logo-tall={logo && logoTall ? '' : undefined}>
   <div class="main">
-    {logo && <img class="brand-logo" src={logo} alt={logoAlt} title={logoAlt || undefined} />}
+    {logo && <img class:list={["brand-logo", { tall: logoTall }]} src={logo} alt={logoAlt} title={logoAlt || undefined} />}
     {first ? (
       <a class="pg-link" href={first.src} aria-label="Відкрити фото"><img class="pg-img" src={first.src} alt={alt(first)} /></a>
     ) : <span class="mute">Фото готується</span>}

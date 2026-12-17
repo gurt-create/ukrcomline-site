@@ -1,12 +1,14 @@
 {
-  "name": "Кабель мережевий \"вита пара\" OK-net, \"Одескабель\"",
+  "name": "Кабель мережевий \"вита пара\"",
   "slug": "twisted_pair_cable",
   "main": true,
   "image": "/media/uploads/vyta-para.jpg",
   "icon": "/media/icons/categories/vyta-para.svg",
-  "cardText": "Витая пара «Одескабель» (линейка OK-Net) — витая пара для построения локальных сетей и систем видеонаблюдения.",
+  "cardText": "Вита пара українського виробництва: «Одескабель» (OK-net) і ЗЗКМ. Категорії від 5 до 7A, неекранована та екранована, для внутрішнього та зовнішнього прокладання.",
   "description": "",
   "subcategories": [
+    "twisted_pair_odeskabel",
+    "twisted_pair_zzkm",
     "twisted_pair_cat5",
     "twisted_pair_cat5e",
     "twisted_pair_cat6",
@@ -36,8 +38,10 @@
     "kpppe-vpe-500-4x2x0-56-f-ftp-cat-6a",
     "kppeo-vp-100-4x2x0-51-sf-utp-cat-5e",
     "kppeot-vp-100-4x2x0-51-sf-utp-cat-5e",
-    "kpppo-vpe"
+    "kpppo-vpe",
+    "zzkm-cat5e-4x2x24-awg",
+    "zzkm-cat6-f-utp-4x2x23-awg-pe"
   ],
   "order": 58,
-  "info": "  ▸ 7 підкатегорій · 21 товар"
+  "info": "  ▸ 9 підкатегорій · 23 товари"
 }

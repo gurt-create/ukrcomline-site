@@ -29,7 +29,7 @@ const downloads = [...ownDocs.map((d) => ({ title: d.title, file: docUrl(d) })),
 const variants = p.variants || [];
 const cols = ([
   ['fibers', 'Волокон'], ['tension', 'Зусилля, кН'], ['attenuation', 'Загасання 1310 / 1550 нм, дБ/км'],
-  ['cable', 'Екран, категорія'], ['pairs', 'Пар'], ['conductor', 'Жила, мм'], ['bandwidth', 'Смуга, МГц'], ['note', 'Особливості'],
+  ['cable', 'Екран, категорія'], ['pairs', 'Пар'], ['conductor', 'Жила, мм'], ['bandwidth', 'Смуга, МГц'], ['sheath', 'Оболонка'], ['length', 'Поставка'], ['note', 'Особливості'],
   ['sku', 'Артикул'],
 ] as const).filter(([k]) => variants.some((v) => v[k] !== undefined && v[k] !== ''));
 const images = [...p.images, ...(p.photos || []).map((x) => x.image)].filter(Boolean).map((i) => new URL(i, site.url).href);

@@ -69,6 +69,8 @@ collections:
           - { name: pairs, label: Кількість пар, widget: number, value_type: int, required: false }
           - { name: conductor, label: 'Діаметр жили, мм (наприклад 0,51)', widget: string, required: false }
           - { name: bandwidth, label: 'Смуга частот, МГц', widget: string, required: false }
+          - { name: sheath, label: 'Оболонка (наприклад PVC, внутрішній)', widget: string, required: false }
+          - { name: length, label: 'Поставка (наприклад 305 м)', widget: string, required: false }
           - { name: note, label: Особливості, widget: string, required: false }
           - { name: sku, label: Артикул, widget: string, required: false }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }

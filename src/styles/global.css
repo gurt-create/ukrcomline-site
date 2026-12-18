@@ -320,20 +320,16 @@ dl.spec dd{margin:0;font-weight:500}
 .lb .lb-pic img.brand-logo.tall{height:clamp(36px,8vh,72px)}
 
 /* «Кращий вибір» sticker on a product card (product field «best»): a navy rosette, tilted like a stuck-on label,
-   that sticks out over the card's top-right corner. Above the words: the section's icon, or the УКРКОМ line logo. */
+   that sticks out over the card's top-right corner. Above the words: the УКРКОМ line logo. */
 .card.best{position:relative;overflow:visible}
 .card.best .ph{border-radius:9px 9px 0 0}
 .nalipka{position:absolute;top:-18px;right:-16px;z-index:2;width:104px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:800 11px/1.05 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-align:center;transform:rotate(-10deg);filter:drop-shadow(0 4px 8px rgba(15,39,71,.28));pointer-events:none}
 .nalipka .ros{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .nalipka .ros path{fill:var(--dark);stroke:#fff;stroke-width:3;stroke-linejoin:round}
 .nalipka .ros circle{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:2 2.5}
-.nalipka .ic{display:block;width:38px;height:38px;margin:-2px 0 3px;line-height:0}
-.nalipka .ic svg{width:100%;height:100%;stroke-width:2}
 .card .nalipka img.lg{width:70px;height:auto;padding:0;margin:0 0 5px;object-fit:contain;mix-blend-mode:normal}
 .grid:has(.card.best){padding-top:18px}
-/* «Бестселер»: the same rosette in brand red, the section icon in white */
+/* «Бестселер»: the same rosette in brand red, the logo all white */
 .nalipka.hit{font-size:10.5px;letter-spacing:.02em}
 .nalipka.hit .ros path{fill:var(--red)}
-.nalipka.hit .ic svg [stroke="#d71920"]{stroke:#fff}
-.nalipka.hit .ic svg [fill="#d71920"]{fill:#fff}
 @media(max-width:560px){.nalipka{right:-8px;width:96px;height:96px}}

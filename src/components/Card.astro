@@ -1,8 +1,11 @@
 ---
-interface Props { href: string; title: string; image?: string | null; icon?: string; text?: string; meta?: string; cta?: string; logo?: string; logoAlt?: string; logoTall?: boolean }
-const { href, title, image, icon, text, meta, cta = 'Детальніше →', logo, logoAlt = '', logoTall = false } = Astro.props;
+interface Props { href: string; title: string; image?: string | null; icon?: string; text?: string; meta?: string; cta?: string; logo?: string; logoAlt?: string; logoTall?: boolean; best?: 'icon' | 'logo' | 'bestseller'; bestIcon?: string }
+const { href, title, image, icon, text, meta, cta = 'Детальніше →', logo, logoAlt = '', logoTall = false, best, bestIcon } = Astro.props;
+// «Кращий вибір» sticker: a navy rosette with a serrated edge that sticks out over the card's top-right corner.
+const R = Array.from({ length: 56 }, (_, i) => { const a = (i / 56) * 2 * Math.PI, r = i % 2 ? 45 : 50; return `${(50 + r * Math.cos(a)).toFixed(1)} ${(50 + r * Math.sin(a)).toFixed(1)}`; }).join(' L');
 ---
-<a class="card" href={href}>
+<a class:list={["card", { best }]} href={href}>
+  {best && <span class:list={["nalipka", { hit: best === 'bestseller' }]} role="img" aria-label={best === 'bestseller' ? 'Бестселер' : 'Кращий вибір'}><svg class="ros" viewBox="0 0 100 100" aria-hidden="true"><path d={`M${R}Z`} /><circle cx="50" cy="50" r="38" /></svg>{best !== 'logo' && bestIcon ? <span class="ic" set:html={bestIcon} /> : <img class="lg" src="/logo-nalipka.png" width="240" height="54" alt="" />}<span class="t" aria-hidden="true">{best === 'bestseller' ? 'Бестселер' : <>Кращий<br />вибір</>}</span></span>}
   <div class={icon ? 'ph icon' : 'ph'}>{logo && <img class:list={["brand-logo", { tall: logoTall }]} src={logo} alt={logoAlt} title={logoAlt || undefined} />}{icon ? <img src={icon} width="150" height="150" alt="" /> : image ? <img src={image} alt="" loading="lazy" decoding="async" /> : <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="20" width="48" height="16" rx="2" fill="none" stroke="#5b636c" stroke-width="3"/><rect x="42" y="25" width="5" height="6" fill="#d71920"/></svg>}</div>
   <div class="bd">
     <h3>{title}</h3>

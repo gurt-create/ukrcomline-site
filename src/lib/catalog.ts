@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 export { plain, excerpt, summary, plural } from './md';
 
 export type Category = { id: string; name: string; brand?: boolean; label?: string; brandsTitle?: string; logo?: string; slug: string; parent: string; main?: boolean; subcategories?: string[]; subcategoryCards?: boolean; related?: string[]; relatedLast?: boolean; jumps?: { label: string; heading: string }[]; image: string; icon?: string; cardText?: string; description: string; order: number; products?: string[] };
-export type Product = { id: string; name: string; slug: string; sku: string; categories: string[]; short: string; description: string; images: string[]; photos?: { image: string; caption?: string }[]; downloads: { title: string; file: string }[]; variants?: Variant[]; variantsTitle?: string; variantsLabel?: string; order: number };
+export type Product = { id: string; name: string; slug: string; sku: string; categories: string[]; short: string; description: string; images: string[]; photos?: { image: string; caption?: string }[]; downloads: { title: string; file: string }[]; variants?: Variant[]; variantsTitle?: string; variantsLabel?: string; best?: 'icon' | 'logo' | 'bestseller' | ''; order: number };
 // Modifications of one product (e.g. cable variants that differ only by fibre count or tensile force): one page, one table.
 export type Variant = { name: string; sku?: string; fibers?: number; tension?: string; attenuation?: string; cable?: string; pairs?: number; conductor?: string; bandwidth?: string; sheath?: string; length?: string; note?: string; splice?: number; cablemin?: number; cutback?: number; branch?: string; kit?: string; leads?: string; ratios?: string; connectors?: string; dims?: string; place?: string; fiber?: string; polish?: string };
 
@@ -78,4 +78,26 @@ function logoRatio(src: string): number {
 export function brandLogo(productId: string): { logo?: string; logoAlt?: string; logoTall?: boolean } {
   const b = logoOf.get(productId);
   return b?.logo ? { logo: b.logo, logoAlt: b.label || b.name, logoTall: logoRatio(b.logo) < 2 } : {};
+}
+
+// «Кращий вибір» sticker: the line icon of the product's section (the nearest category with an icon, as in the
+// catalogue menu), inlined so its navy strokes can turn white on the navy sticker while the red detail stays red.
+const iconSvgCache = new Map<string, string>();
+function inlineIcon(src: string): string {
+  if (!iconSvgCache.has(src)) {
+    let svg = '';
+    try {
+      svg = readFileSync(`${process.cwd()}/public${src}`, 'utf8')
+        .replace(/<\?xml[^>]*>/, '').replace(/<metadata>[\s\S]*?<\/metadata>/g, '').replace(/\s+xmlns:c2pa="[^"]*"/, '')
+        .replace(/#0f2747/gi, 'currentColor').replace(/\swidth="48" height="48"/, ' aria-hidden="true"');
+    } catch { /* no icon */ }
+    iconSvgCache.set(src, svg);
+  }
+  return iconSvgCache.get(src)!;
+}
+export function bestBadge(p: Product): { best?: 'icon' | 'logo' | 'bestseller'; bestIcon?: string } {
+  if (!p.best) return {};
+  if (p.best === 'logo') return { best: 'logo' };
+  for (const cid of p.categories) for (const c of trail(cid).reverse()) if (c.icon) return { best: p.best, bestIcon: inlineIcon(c.icon) };
+  return { best: p.best === 'bestseller' ? 'bestseller' : 'logo' };
 }

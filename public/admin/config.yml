@@ -53,6 +53,7 @@ collections:
           - { name: title, label: Назва, widget: string }
           - { name: file, label: Файл, widget: file }
       - { name: sku, label: Артикул, widget: string, required: false }
+      - { name: best, label: 'Наліпка «Кращий вибір» / «Бестселер»', widget: select, required: false, default: '', options: [{ label: 'Немає', value: '' }, { label: 'З піктограмою розділу', value: icon }, { label: 'З логотипом УКРКОМ line', value: logo }, { label: 'Бестселер (червона)', value: bestseller }], hint: 'Темно-синя наліпка в куті картки товару. Ставте на 1–2 товари в розділі, не більше.' }
       - name: variants
         label: Модифікації (таблиця на сторінці товару)
         label_singular: Модифікацію

@@ -136,6 +136,15 @@ collections:
         required: false
         field: { name: category, label: Розділ, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: ["{{name}}{{info}}"] }
       - { name: relatedLast, label: "Пов'язані розділи в кінці", hint: "Якщо увімкнено, картки пов'язаних розділів стоять після всіх товарів. Якщо ні, першими.", widget: boolean, default: false, required: false }
+      - name: jumps
+        label: 'Плашки «Корисно знати» (переходи до тексту)'
+        hint: 'Кнопки під рядом «Виробництво», які ведуть одразу до розділу опису нижче (заголовок «## …»). Корисно, коли товарів багато і до тексту треба довго гортати.'
+        widget: list
+        required: false
+        summary: '{{fields.label}}'
+        fields:
+          - { name: label, label: 'Напис на кнопці', hint: 'Коротко, напр. «Як розпінувати кабель». Якщо порожньо, береться текст заголовка.', widget: string, required: false }
+          - { name: heading, label: 'Заголовок розділу в описі', hint: 'Текст заголовка «## …» з опису (достатньо початку). Якщо такого заголовка немає, кнопка не показується.', widget: string }
       - name: products
         label: 'Товари в категорії'
         hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати товар: кнопка «Редагувати» під назвою.'

@@ -318,3 +318,26 @@ dl.spec dd{margin:0;font-weight:500}
 .card .ph img.brand-logo.tall{height:40px}
 .gallery .main img.brand-logo.tall{height:56px}
 .lb .lb-pic img.brand-logo.tall{height:clamp(36px,8vh,72px)}
+
+/* «Кращий вибір» sticker on a product card (product field «best»): a navy rosette, tilted like a stuck-on label,
+   that sticks out over the card's top-right corner. Above the words: the УКРКОМ line logo. */
+.card.best{position:relative;overflow:visible}
+.card.best .ph{border-radius:9px 9px 0 0}
+.nalipka{position:absolute;top:-18px;right:-16px;z-index:2;width:104px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:800 11px/1.05 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-align:center;transform:rotate(-10deg);filter:drop-shadow(0 4px 8px rgba(15,39,71,.28));pointer-events:none}
+.nalipka .ros{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.nalipka .ros path{fill:var(--dark);stroke:#fff;stroke-width:3;stroke-linejoin:round}
+.nalipka .ros circle{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:2 2.5}
+.nalipka img.lg{width:70px;height:auto;padding:0;margin:0 0 5px;object-fit:contain;mix-blend-mode:normal}
+.grid:has(.card.best){padding-top:18px}
+/* «Бестселер»: the same rosette in brand red, the logo all white */
+.nalipka.hit{font-size:10.5px;letter-spacing:.02em}
+.nalipka.hit .ros path{fill:var(--red)}
+@media(max-width:560px){.nalipka{right:-8px;width:96px;height:96px}}
+/* product page photo: inside the frame (it clips), under the photo counter */
+.gallery .main .nalipka.big{top:46px;right:12px;width:124px;height:124px;font-size:13px}.gallery .main .nalipka.big img.lg{width:82px}
+/* home page «товар-акцент» photo: the same sticker, larger */
+.photo-wrap{position:relative}
+.nalipka.big{top:-26px;right:-22px;width:150px;height:150px;font-size:15px}
+.nalipka.big img.lg{width:100px;margin-bottom:7px}
+.nalipka.big.hit{font-size:14.5px}
+@media(max-width:560px){.nalipka.big{top:-20px;right:-8px;width:118px;height:118px;font-size:12.5px}.nalipka.big img.lg{width:80px}}

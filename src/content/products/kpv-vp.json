@@ -56,5 +56,6 @@
       "bandwidth": "250"
     }
   ],
-  "order": 100
+  "order": 100,
+  "best": "bestseller"
 }

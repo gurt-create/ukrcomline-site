@@ -1,8 +1,10 @@
 ---
-interface Props { href: string; title: string; image?: string | null; icon?: string; text?: string; meta?: string; cta?: string; logo?: string; logoAlt?: string; logoTall?: boolean }
-const { href, title, image, icon, text, meta, cta = 'Детальніше →', logo, logoAlt = '', logoTall = false } = Astro.props;
+interface Props { href: string; title: string; image?: string | null; icon?: string; text?: string; meta?: string; cta?: string; logo?: string; logoAlt?: string; logoTall?: boolean; best?: 'best' | 'bestseller' }
+const { href, title, image, icon, text, meta, cta = 'Детальніше →', logo, logoAlt = '', logoTall = false, best } = Astro.props;
+import Nalipka from './Nalipka.astro';
 ---
-<a class="card" href={href}>
+<a class:list={["card", { best }]} href={href}>
+  {best && <Nalipka kind={best} />}
   <div class={icon ? 'ph icon' : 'ph'}>{logo && <img class:list={["brand-logo", { tall: logoTall }]} src={logo} alt={logoAlt} title={logoAlt || undefined} />}{icon ? <img src={icon} width="150" height="150" alt="" /> : image ? <img src={image} alt="" loading="lazy" decoding="async" /> : <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="20" width="48" height="16" rx="2" fill="none" stroke="#5b636c" stroke-width="3"/><rect x="42" y="25" width="5" height="6" fill="#d71920"/></svg>}</div>
   <div class="bd">
     <h3>{title}</h3>

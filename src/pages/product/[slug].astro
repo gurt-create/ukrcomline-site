@@ -5,7 +5,7 @@ import Card from '../../components/Card.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import ProductGallery from '../../components/ProductGallery.astro';
 import { md } from '../../lib/md';
-import { products, bySlug, trail, catUrl, productUrl, productsIn, excerpt, summary, brandLogo, type Product } from '../../lib/catalog';
+import { products, bySlug, trail, catUrl, productUrl, productsIn, excerpt, summary, brandLogo, bestBadge, type Product } from '../../lib/catalog';
 import { documents, docUrl } from '../../lib/content';
 import { site } from '../../lib/site';
 
@@ -53,7 +53,7 @@ const ld = variants.length > 1
   <PageHead title={p.name} crumbs={crumbs} />
   <section class="band">
     <div class="wrap prod">
-      <ProductGallery name={p.name} images={p.images} photos={p.photos} {...brandLogo(p.id)} />
+      <ProductGallery name={p.name} images={p.images} photos={p.photos} {...brandLogo(p.id)} {...bestBadge(p)} />
       <div>
         {p.short && <div class="prose" set:html={md(p.short)} />}
         <div class="ask">
@@ -93,7 +93,7 @@ const ld = variants.length > 1
     <section class="band plane">
       <div class="wrap">
         <h2 style="margin-bottom:20px">Схожі позиції</h2>
-        <div class="grid">{related.map((r) => <Card href={productUrl(r)} title={r.name} image={r.images[0]} cta="Запит ціни →" {...brandLogo(r.id)} />)}</div>
+        <div class="grid">{related.map((r) => <Card href={productUrl(r)} title={r.name} image={r.images[0]} cta="Запит ціни →" {...brandLogo(r.id)} {...bestBadge(r)} />)}</div>
       </div>
     </section>
   )}

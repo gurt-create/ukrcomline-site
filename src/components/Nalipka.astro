@@ -1,0 +1,9 @@
+---
+// «Кращий вибір» (navy) or «Бестселер» (red) sticker with the УКРКОМ line logo: a tilted rosette with a serrated
+// edge that sticks out over the top-right corner of its (position:relative) box. Set by the product field «best».
+interface Props { kind: 'best' | 'bestseller'; big?: boolean }
+const { kind, big = false } = Astro.props;
+const R = Array.from({ length: 56 }, (_, i) => { const a = (i / 56) * 2 * Math.PI, r = i % 2 ? 45 : 50; return `${(50 + r * Math.cos(a)).toFixed(1)} ${(50 + r * Math.sin(a)).toFixed(1)}`; }).join(' L');
+const hit = kind === 'bestseller';
+---
+<span class:list={['nalipka', { hit, big }]} role="img" aria-label={hit ? 'Бестселер' : 'Кращий вибір'}><svg class="ros" viewBox="0 0 100 100" aria-hidden="true"><path d={`M${R}Z`} /><circle cx="50" cy="50" r="38" /></svg><img class="lg" src={hit ? '/logo-nalipka-bila.png' : '/logo-nalipka.png'} width="240" height="54" alt="" /><span class="t" aria-hidden="true">{hit ? 'Бестселер' : <>Кращий<br />вибір</>}</span></span>

@@ -53,7 +53,7 @@ const ld = variants.length > 1
   <PageHead title={p.name} crumbs={crumbs} />
   <section class="band">
     <div class="wrap prod">
-      <ProductGallery name={p.name} images={p.images} photos={p.photos} {...brandLogo(p.id)} />
+      <ProductGallery name={p.name} images={p.images} photos={p.photos} {...brandLogo(p.id)} {...bestBadge(p)} />
       <div>
         {p.short && <div class="prose" set:html={md(p.short)} />}
         <div class="ask">

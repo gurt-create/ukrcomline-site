@@ -327,9 +327,17 @@ dl.spec dd{margin:0;font-weight:500}
 .nalipka .ros{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .nalipka .ros path{fill:var(--dark);stroke:#fff;stroke-width:3;stroke-linejoin:round}
 .nalipka .ros circle{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:2 2.5}
-.card .nalipka img.lg{width:70px;height:auto;padding:0;margin:0 0 5px;object-fit:contain;mix-blend-mode:normal}
+.nalipka img.lg{width:70px;height:auto;padding:0;margin:0 0 5px;object-fit:contain;mix-blend-mode:normal}
 .grid:has(.card.best){padding-top:18px}
 /* «Бестселер»: the same rosette in brand red, the logo all white */
 .nalipka.hit{font-size:10.5px;letter-spacing:.02em}
 .nalipka.hit .ros path{fill:var(--red)}
 @media(max-width:560px){.nalipka{right:-8px;width:96px;height:96px}}
+/* product page photo: inside the frame (it clips), under the photo counter */
+.gallery .main .nalipka.big{top:46px;right:12px;width:124px;height:124px;font-size:13px}.gallery .main .nalipka.big img.lg{width:82px}
+/* home page «товар-акцент» photo: the same sticker, larger */
+.photo-wrap{position:relative}
+.nalipka.big{top:-26px;right:-22px;width:150px;height:150px;font-size:15px}
+.nalipka.big img.lg{width:100px;margin-bottom:7px}
+.nalipka.big.hit{font-size:14.5px}
+@media(max-width:560px){.nalipka.big{top:-20px;right:-8px;width:118px;height:118px;font-size:12.5px}.nalipka.big img.lg{width:80px}}

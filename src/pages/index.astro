@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import Fibres from '../components/Fibres.astro';
 import Card from '../components/Card.astro';
 import QuoteForm from '../components/QuoteForm.astro';
+import Nalipka from '../components/Nalipka.astro';
 import home from '../data/home.json';
 import { balanced, upTo } from '../lib/grid';
-import { topCategories, productsIn, products, catUrl, bySlug, childrenOf } from '../lib/catalog';
+import { topCategories, productsIn, products, catUrl, bySlug, childrenOf, bestBadge } from '../lib/catalog';
 const feature = products.find((p) => p.slug === home.featureProduct);
 // Patch cords block under ODF Line: the subcategory cards of "Оптичні патчкорди, пігтейли, адаптери".
 const patchParent = bySlug.get('opticheskie-komponenty');
@@ -53,7 +54,7 @@ const patchCats = patchParent ? childrenOf(patchParent.id) : [];
 
   <section class="band">
     <div class="wrap feature">
-      <a class="photo" href={feature ? `/product/${feature.slug}/` : '/catalog/'}><img src={home.featureImage} alt={home.featureImageAlt} width="1200" height="797" loading="lazy" decoding="async" /></a>
+      <div class="photo-wrap"><a class="photo" href={feature ? `/product/${feature.slug}/` : '/catalog/'}><img src={home.featureImage} alt={home.featureImageAlt} width="1200" height="797" loading="lazy" decoding="async" /></a>{feature && bestBadge(feature).best && <Nalipka kind={bestBadge(feature).best!} big />}</div>
       <div>
         <h2>{home.featureTitle}</h2>
         <p>{home.featureText}</p>

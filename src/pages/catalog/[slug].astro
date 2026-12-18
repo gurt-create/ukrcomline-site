@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Card from '../../components/Card.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
-import { md } from '../../lib/md';
+import { mdAnchored, headings } from '../../lib/md';
 import { balanced } from '../../lib/grid';
 import { categories, bySlug, childrenOf, productsIn, trail, catUrl, productUrl, excerpt, summary, plural, products, brandLogo, type Category } from '../../lib/catalog';
 
@@ -18,6 +18,14 @@ const kids = allKids.filter((k) => !k.brand);
 // "Пов'язані розділи": categories that live elsewhere in the catalogue but belong here too (e.g. MPO patch cords in ЦОД).
 const related = (cat.related || []).map((id) => bySlug.get(id)).filter((c): c is Category => !!c && c.id !== cat.id);
 const items = productsIn(cat.id);
+// «Корисно знати»: buttons that jump to a ## section of the text below the products, for long pages where few
+// people scroll down to it. A button whose heading is no longer in the text is dropped instead of linking nowhere.
+const sections = headings(cat.description);
+const jumps = (cat.jumps || []).flatMap((j) => {
+  const want = (j.heading || '').trim().toLowerCase();
+  const h = want && sections.find((x) => x.text.toLowerCase().startsWith(want));
+  return h ? [{ label: (j.label || '').trim() || h.text, id: h.id }] : [];
+});
 // Where the related cards go: first by default, or after all the products when relatedLast is on.
 const cut = cat.relatedLast ? items.length : 0;
 const itemsBefore = items.slice(0, cut);
@@ -42,7 +50,8 @@ const title = products.some((p) => p.name.trim() === cat.name.trim()) ? `${cat.n
   <section class="band">
     <div class="wrap">
       {cardsOnly && <div class="grid bal" style={balanced(kids.length)}>{kids.map((k) => <Card href={catUrl(k)} title={k.name} image={k.image} text={k.cardText?.trim()} meta={`${productsIn(k.id).length} поз.`} cta="Перейти →" />)}</div>}
-      {brands.length > 0 && <nav class="sub brands" aria-label={(cat.brandsTitle || 'Виробництво').replace(/:\s*$/, '')}><span class="sub-l">{cat.brandsTitle || 'Виробництво:'}</span>{brands.map((k) => <a href={catUrl(k)}>{k.label || k.name} <span>({productsIn(k.id).length})</span></a>)}</nav>}
+      {brands.length > 0 && <nav class:list={['sub brands', { 'has-jumps': jumps.length > 0 }]} aria-label={(cat.brandsTitle || 'Виробництво').replace(/:\s*$/, '')}><span class="sub-l">{cat.brandsTitle || 'Виробництво:'}</span>{brands.map((k) => <a href={catUrl(k)}>{k.label || k.name} <span>({productsIn(k.id).length})</span></a>)}</nav>}
+      {jumps.length > 0 && <nav class="sub jumps" aria-label="Корисно знати"><span class="sub-l">Корисно знати:</span>{jumps.map((j) => <a href={`#${j.id}`}>{j.label}</a>)}</nav>}
       {!cardsOnly && kids.length > 0 && <nav class="sub" aria-label="Підкатегорії">{kids.map((k) => <a href={catUrl(k)}>{k.name} ({productsIn(k.id).length})</a>)}</nav>}
       {/* Пов'язані розділи стоять у тій самій сітці, що й товари: першими або, з relatedLast, після всіх товарів. */}
       {!cardsOnly && <div class="grid">
@@ -52,7 +61,7 @@ const title = products.some((p) => p.name.trim() === cat.name.trim()) ? `${cat.n
       </div>}
       {!cardsOnly && items.length === 0 && <p class="mute">У цьому розділі поки немає позицій. Напишіть нам, і ми підберемо рішення.</p>}
       {/* Опис розділу йде після карток, щоб продукцію було видно одразу; текст лишається на сторінці для пошуковиків. */}
-      {cat.description && <div class="prose cat-about" set:html={md(cat.description)} />}
+      {cat.description && <div class="prose cat-about" set:html={mdAnchored(cat.description)} />}
     </div>
   </section>
   <QuoteForm />

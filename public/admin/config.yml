@@ -2,7 +2,7 @@
 backend:
   name: github
   repo: gurt-create/ukrcomline-site
-  branch: main
+  branch: claude/project-thread-qkgxgl # ТИМЧАСОВО для перегляду адмінки в попередньому перегляді PR 108; перед злиттям повернути main
   commit_messages:
     create: 'Адмінка: створено {{collection}} «{{slug}}»'
     update: 'Адмінка: оновлено {{collection}} «{{slug}}»'

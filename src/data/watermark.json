@@ -1,0 +1,7 @@
+{
+  "collections": ["installs"],
+  "include": [
+    "/media/products/"
+  ],
+  "exclude": []
+}

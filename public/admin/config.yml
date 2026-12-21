@@ -88,6 +88,8 @@ collections:
           - { name: sku, label: Артикул, widget: string, required: false }
       - { name: variantsTitle, label: 'Заголовок таблиці модифікацій (якщо порожньо: «Модифікації <назва>»)', widget: string, required: false }
       - { name: variantsLabel, label: 'Назва першої колонки таблиці (якщо порожньо: «Марка»)', widget: string, required: false }
+      - { name: seoTitle, label: 'Заголовок для Google (необовʼязково)', hint: 'Назва вкладки браузера і посилання в Google. «| Укрком Лайн» додається автоматично. Якщо порожньо, береться назва.', widget: string, required: false }
+      - { name: seoDescription, label: 'Опис для Google (необовʼязково, до 160 символів)', hint: 'Текст під посиланням у пошуку. Якщо порожньо, складається автоматично з опису.', widget: text, required: false }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 
   - name: categories
@@ -152,6 +154,8 @@ collections:
         widget: list
         required: false
         field: { name: product, label: Товар, widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name, sku], display_fields: [name] }
+      - { name: seoTitle, label: 'Заголовок для Google (необовʼязково)', hint: 'Назва вкладки браузера і посилання в Google. «| Укрком Лайн» додається автоматично. Якщо порожньо, береться назва.', widget: string, required: false }
+      - { name: seoDescription, label: 'Опис для Google (необовʼязково, до 160 символів)', hint: 'Текст під посиланням у пошуку. Якщо порожньо, складається автоматично з опису.', widget: text, required: false }
       - { name: order, widget: hidden, default: 999 }
       - { name: info, widget: hidden, default: '' }
 
@@ -175,7 +179,7 @@ collections:
       - { name: code, label: 'Код для адреси (латиницею, через дефіс, напр. odf-line-1u-install)', hint: 'Адреса сторінки: /docs/<код>/. Задається один раз: після друку QR-коду не змінюйте, а якщо зміните, адреса все одно залишиться старою.', widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Лише малі латинські літери, цифри і дефіси'] }
       - { name: file, label: 'Файл PDF', hint: 'Щоб оновити документ, просто завантажте новий PDF сюди: адреса сторінки і QR-код не зміняться.', widget: file, accept: application/pdf }
       - { name: description, label: "Опис (необов'язково)", widget: markdown, required: false }
-      - { name: product, label: "Товар (необов'язково)", widget: relation, collection: products, value_field: slug, search_fields: [name, sku], display_fields: [name], required: false }
+      - { name: product, label: "Товар (необов'язково)", hint: 'Документ зʼявиться в розділі «Документація» на сторінці цього товару.', widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name, sku], display_fields: [name], required: false }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 
   - name: docgroups
@@ -259,8 +263,10 @@ collections:
           - name: social
             label: Соцмережі
             widget: list
+            hint: 'Значки у футері. Порядок: перетягніть.'
+            summary: '{{fields.name}}'
             fields:
-              - { name: name, label: Назва, widget: string }
+              - { name: name, label: Мережа, widget: select, options: [Facebook, Instagram, LinkedIn, Telegram, YouTube, Viber, TikTok] }
               - { name: href, label: Посилання, widget: string }
           - { name: url, label: Адреса сайту, widget: hidden }
           - { name: enUrl, label: Англійська версія, widget: string, required: false, hint: "Адреса англійської версії. Порожнє поле = посилання EN не показується." }
@@ -270,9 +276,14 @@ collections:
         fields:
           - { name: heroTitle, label: Головний заголовок, widget: string }
           - { name: heroLead, label: Текст під заголовком, widget: text }
+          - { name: heroButton, label: 'Червона кнопка у верхньому блоці', widget: string }
+          - { name: catalogButton, label: 'Друга кнопка (веде в каталог)', widget: string }
+          - { name: factPlace, label: 'Третя цифра у верхньому блоці: велике слово', hint: 'Дві перші (кількість напрямів і позицій) рахуються автоматично. Порожньо: третьої немає.', widget: string, required: false }
+          - { name: factPlaceText, label: 'Третя цифра: підпис', widget: string, required: false }
           - { name: audienceTitle, label: 'Блок «Для кого»: заголовок', widget: string }
           - { name: audienceText, label: 'Блок «Для кого»: текст', widget: text }
           - { name: audience, label: 'Блок «Для кого»: замовники', widget: list }
+          - { name: catalogTitle, label: Заголовок каталогу, widget: string }
           - { name: catalogNote, label: Підпис біля каталогу, widget: text }
           - { name: featureTitle, label: 'Товар-акцент: заголовок', widget: string }
           - { name: featureText, label: 'Товар-акцент: текст', widget: text }
@@ -284,7 +295,12 @@ collections:
               - { name: value, label: Значення, widget: string }
           - { name: featureImage, label: 'Товар-акцент: фото', widget: image }
           - { name: featureImageAlt, label: 'Товар-акцент: опис фото (для Google і незрячих)', widget: string }
-          - { name: featureProduct, label: 'Товар-акцент: товар', widget: relation, collection: products, value_field: slug, search_fields: [name], display_fields: [name] }
+          - { name: featureProduct, label: 'Товар-акцент: товар', widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name], display_fields: [name] }
+          - { name: patchShow, label: 'Блок розділу під товаром-акцентом: показувати', widget: boolean, default: true, required: false }
+          - { name: patchCategory, label: 'Блок розділу: який розділ', hint: 'Показуються картки його підкатегорій.', widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false }
+          - { name: patchTitle, label: 'Блок розділу: заголовок', hint: 'Порожньо: назва розділу.', widget: string, required: false }
+          - { name: patchText, label: 'Блок розділу: текст', widget: text, required: false }
+          - { name: patchLink, label: 'Блок розділу: посилання на весь розділ', hint: 'Напр. «Весь розділ →». Порожньо: без посилання.', widget: string, required: false }
           - { name: whyTitle, label: 'Переваги: заголовок', widget: string }
           - name: why
             label: Переваги
@@ -301,6 +317,7 @@ collections:
           - { name: image, label: Фото, widget: image, required: false }
           - { name: imageAlt, label: 'Опис фото (для Google і незрячих)', widget: string, required: false }
           - { name: imageCaption, label: Підпис під фото, widget: string, required: false }
+          - { name: customersTitle, label: 'Заголовок блоку замовників', hint: 'Самі замовники беруться з «Головна сторінка» → «Для кого».', widget: string, required: false }
       - name: docs
         label: Технічна документація
         file: src/data/docs.json
@@ -313,3 +330,91 @@ collections:
               - { name: title, label: Назва, widget: text }
               - { name: thumb, label: Мініатюра, widget: image }
               - { name: file, label: 'Файл (зображення або PDF)', widget: file }
+      - name: menu
+        label: Меню в шапці
+        file: src/data/menu.json
+        fields:
+          - name: nav
+            label: Пункти меню
+            label_singular: Пункт
+            widget: list
+            summary: '{{fields.label}} — {{fields.href}}'
+            hint: 'Порядок: перетягніть. Пункт з адресою /catalog/ має випадний список категорій. Кнопка EN додається окремо (Контакти та загальне).'
+            fields:
+              - { name: label, label: Напис, widget: string }
+              - { name: href, label: 'Адреса (напр. /docs/ або повне посилання https://…)', widget: string }
+      - name: form
+        label: Форма запиту
+        file: src/data/form.json
+        description: 'Тексти форми внизу сторінок, повідомлення після відправки і сторінки подяки. Куди приходять заявки: «Контакти та загальне» → ключ Web3Forms.'
+        fields:
+          - { name: title, label: 'Заголовок форми (більшість сторінок)', widget: string }
+          - { name: productTitle, label: 'Заголовок форми на сторінці товару', widget: string }
+          - { name: contactsTitle, label: 'Заголовок форми на сторінці «Контакти»', widget: string }
+          - { name: lead, label: Текст під заголовком, widget: text, required: false }
+          - { name: salesLabel, label: 'Підпис над основним телефоном', widget: string }
+          - { name: nameLabel, label: 'Поле: імʼя', widget: string }
+          - { name: companyLabel, label: 'Поле: компанія', widget: string }
+          - { name: phoneLabel, label: 'Поле: телефон', widget: string }
+          - { name: emailLabel, label: 'Поле: email', widget: string }
+          - { name: productLabel, label: 'Поле: товар (на сторінці товару)', widget: string }
+          - { name: categoryLabel, label: 'Поле: напрям (список розділів)', widget: string }
+          - { name: categoryPlaceholder, label: 'Напрям: підказка в порожньому полі', widget: string, required: false }
+          - { name: messageLabel, label: 'Поле: що потрібно', widget: string }
+          - { name: messagePlaceholder, label: 'Що потрібно: підказка в порожньому полі', widget: string, required: false }
+          - { name: button, label: Кнопка відправки, widget: string }
+          - { name: okTitle, label: 'Після відправки: заголовок', widget: string }
+          - { name: okThanks, label: 'Після відправки: подяка', hint: 'Після неї автоматично йде «, <імʼя>!».', widget: string }
+          - { name: okText, label: 'Після відправки: текст', hint: 'Наприкінці автоматично додається « за номером <телефон>.»', widget: text }
+          - { name: urgent, label: 'Рядок перед телефоном («Якщо питання термінове…»)', widget: string }
+          - { name: again, label: 'Кнопка «Надіслати ще один запит»', widget: string }
+          - { name: error, label: 'Помилка відправки (перед телефоном)', widget: text }
+          - { name: thanksTitle, label: 'Сторінка подяки: заголовок', hint: 'Сторінка /thanks/ відкривається, лише якщо заявки йдуть через Netlify Forms.', widget: string }
+          - { name: thanksText, label: 'Сторінка подяки: текст', hint: 'Після нього автоматично йде рядок «Якщо питання термінове…» з телефоном.', widget: text }
+          - { name: thanksButton, label: 'Сторінка подяки: кнопка', widget: string }
+      - name: seo
+        label: Заголовки й описи сторінок (Google)
+        file: src/data/seo.json
+        description: 'Для товарів і категорій такі поля є в самому товарі чи категорії. Опис головної: «Контакти та загальне» → «Опис для Google».'
+        fields:
+          - { name: homeTitle, label: 'Головна: заголовок вкладки й посилання в Google', widget: string }
+          - name: catalog
+            label: 'Каталог'
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: 'Заголовок сторінки (і вкладки браузера)', widget: string }
+              - { name: description, label: 'Опис для Google (до 160 символів)', hint: 'Порожньо: загальний опис сайту.', widget: text, required: false }
+              - { name: lead, label: 'Текст під заголовком', widget: text, required: false }
+          - name: about
+            label: 'Про компанію'
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: 'Заголовок сторінки (і вкладки браузера)', widget: string }
+              - { name: description, label: 'Опис для Google (до 160 символів)', hint: 'Порожньо: загальний опис сайту.', widget: text, required: false }
+              - { name: lead, label: 'Текст під заголовком', widget: text, required: false }
+          - name: gallery
+            label: 'Фотогалерея'
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: 'Заголовок сторінки (і вкладки браузера)', widget: string }
+              - { name: description, label: 'Опис для Google (до 160 символів)', hint: 'Порожньо: загальний опис сайту.', widget: text, required: false }
+              - { name: lead, label: 'Текст під заголовком', widget: text, required: false }
+          - name: docs
+            label: 'Документація'
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: 'Заголовок сторінки (і вкладки браузера)', widget: string }
+              - { name: description, label: 'Опис для Google (до 160 символів)', hint: 'Порожньо: загальний опис сайту.', widget: text, required: false }
+              - { name: lead, label: 'Текст під заголовком', widget: text, required: false }
+          - name: contacts
+            label: 'Контакти'
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: 'Заголовок сторінки (і вкладки браузера)', widget: string }
+              - { name: description, label: 'Опис для Google (до 160 символів)', hint: 'Порожньо: загальний опис сайту або автоматичний з контактів.', widget: text, required: false }
+              - { name: lead, label: 'Текст під заголовком', widget: text, required: false }

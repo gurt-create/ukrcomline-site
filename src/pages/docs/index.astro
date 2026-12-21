@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { existsSync, statSync } from 'node:fs';
+import seo from '../../data/seo.json';
 import { docs, documents, docUrl, docGroups, ungroupedDocuments, type Document } from '../../lib/content';
 // First-page preview made by scripts/pdf-thumbs.mjs before the build; without it the red «PDF» icon is shown.
 const thumb = (d: Document) => existsSync(`public/media/pdf-thumbs/${d.id}.webp`) ? `/media/pdf-thumbs/${encodeURIComponent(d.id)}.webp` : '';
@@ -9,8 +10,8 @@ const size = (d: Document) => {
   try { return `${(statSync(`public${decodeURIComponent(d.file)}`).size / 1048576).toFixed(1).replace('.', ',')} МБ`; } catch { return ''; }
 };
 ---
-<Base title="Технічна документація" description="Інструкції та описи обладнання Укрком Лайн у PDF, сертифікати УкрСЕПРО, листи партнерства Одескабель і TE Connectivity.">
-  <PageHead title="Технічна документація" lead="Інструкції та описи обладнання в PDF, сертифікати відповідності та листи партнерства." crumbs={[{ label: 'Документація' }]} />
+<Base title={seo.docs.title} description={seo.docs.description || undefined}>
+  <PageHead title={seo.docs.title} lead={seo.docs.lead || undefined} crumbs={[{ label: 'Документація' }]} />
   {documents.length > 0 && (
     <section class="band">
       <div class="wrap">

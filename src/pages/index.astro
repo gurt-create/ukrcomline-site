@@ -7,9 +7,10 @@ import Nalipka from '../components/Nalipka.astro';
 import home from '../data/home.json';
 import { balanced, upTo } from '../lib/grid';
 import { topCategories, productsIn, products, catUrl, bySlug, childrenOf, bestBadge } from '../lib/catalog';
-const feature = products.find((p) => p.slug === home.featureProduct);
-// Patch cords block under ODF Line: the subcategory cards of "Оптичні патчкорди, пігтейли, адаптери".
-const patchParent = bySlug.get('opticheskie-komponenty');
+const feature = products.find((p) => p.id === home.featureProduct) || products.find((p) => p.slug === home.featureProduct);
+// Section block under the featured product (admin: «Головна сторінка» → «Блок розділу»): the subcategory cards of the chosen
+// category, by default «Оптичні патчкорди, пігтейли, адаптери». Can be switched off.
+const patchParent = home.patchShow === false ? undefined : bySlug.get(home.patchCategory || 'opticheskie-komponenty');
 const patchCats = patchParent ? childrenOf(patchParent.id) : [];
 ---
 <Base>
@@ -21,11 +22,11 @@ const patchCats = patchParent ? childrenOf(patchParent.id) : [];
           <p class="lead">{home.heroLead}</p>
         </div>
         <div>
-          <div class="cta"><a class="btn red" href="#quote">Запит комерційної пропозиції</a><a class="btn ghost" href="/catalog/">Каталог</a></div>
+          <div class="cta"><a class="btn red" href="#quote">{home.heroButton}</a><a class="btn ghost" href="/catalog/">{home.catalogButton}</a></div>
           <div class="facts">
             <div><b>{topCategories.length}</b><span>напрямів продукції</span></div>
             <div><b>{products.length}</b><span>позицій у каталозі</span></div>
-            <div><b>Київ</b><span>офіс і склад</span></div>
+            {home.factPlace && <div><b>{home.factPlace}</b><span>{home.factPlaceText}</span></div>}
           </div>
         </div>
       </div>
@@ -45,7 +46,7 @@ const patchCats = patchParent ? childrenOf(patchParent.id) : [];
 
   <section class="band">
     <div class="wrap">
-      <div class="head"><h2>Каталог продукції</h2><p>{home.catalogNote}</p></div>
+      <div class="head"><h2>{home.catalogTitle}</h2><p>{home.catalogNote}</p></div>
       <div class="grid bal left" style={upTo(4)}>
         {topCategories.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} icon={c.icon} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
       </div>
@@ -66,7 +67,7 @@ const patchCats = patchParent ? childrenOf(patchParent.id) : [];
 
   {patchCats.length > 0 && <section class="band">
     <div class="wrap">
-      <div class="head"><h2>Патчкорди, пігтейли та адаптери</h2><p>Внутрішні та зовнішні патчкорди, пігтейли та оптичні адаптери для будь-якого типу конекторів.{patchParent && <> <a href={catUrl(patchParent)}>Весь розділ →</a></>}</p></div>
+      <div class="head"><h2>{home.patchTitle || patchParent!.name}</h2><p>{home.patchText}{patchParent && home.patchLink && <> <a href={catUrl(patchParent)}>{home.patchLink}</a></>}</p></div>
       <div class="grid bal" style={balanced(patchCats.length)}>
         {patchCats.map((c) => <Card href={catUrl(c)} title={c.name} image={c.image} text={c.cardText?.trim()} meta={`${productsIn(c.id).length} поз.`} cta="Перейти →" />)}
       </div>

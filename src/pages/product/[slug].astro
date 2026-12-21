@@ -7,6 +7,7 @@ import ProductGallery from '../../components/ProductGallery.astro';
 import { md } from '../../lib/md';
 import { products, bySlug, trail, catUrl, productUrl, productsIn, excerpt, summary, brandLogo, bestBadge, type Product } from '../../lib/catalog';
 import { documents, docUrl } from '../../lib/content';
+import form from '../../data/form.json';
 import { site } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -19,10 +20,12 @@ const crumbs = [{ href: '/catalog/', label: 'Каталог' }, ...path.map((c) 
 const related = path[0] ? productsIn(path[0].id).filter((x) => x.slug !== p.slug).slice(0, 4) : [];
 // Variants of one cable share the same short text, so the model name goes first when the text doesn't mention it.
 const lead = summary(p.short || p.description, 158);
-const desc = !lead ? `${p.name}. Запит ціни в Укрком Лайн.` : lead.includes(p.name) ? lead : summary(`${p.name}. ${lead}`, 158);
+const auto = !lead ? `${p.name}. Запит ціни в Укрком Лайн.` : lead.includes(p.name) ? lead : summary(`${p.name}. ${lead}`, 158);
+// «Опис для Google» from the admin wins over the text built above.
+const desc = p.seoDescription?.trim() || auto;
 // Documents (QR-code pages under /docs/, mostly Ukrainian translations) that name this product come first;
 // a PDF download with the same file is not listed twice.
-const ownDocs = documents.filter((d) => d.product === p.slug);
+const ownDocs = documents.filter((d) => d.product === p.id || d.product === p.slug);
 const ownFiles = new Set(ownDocs.map((d) => d.file));
 const downloads = [...ownDocs.map((d) => ({ title: d.title, file: docUrl(d) })), ...(p.downloads || []).filter((d) => !ownFiles.has(d.file))];
 // Modifications table: a column is shown only when at least one row has a value for it.
@@ -49,7 +52,7 @@ const ld = variants.length > 1
     image: images, sku: p.sku || undefined, url,
   };
 ---
-<Base title={p.name} description={desc} image={p.images[0]} jsonld={ld}>
+<Base title={p.seoTitle?.trim() || p.name} description={desc} image={p.images[0]} jsonld={ld}>
   <PageHead title={p.name} crumbs={crumbs} />
   <section class="band">
     <div class="wrap prod">
@@ -97,7 +100,7 @@ const ld = variants.length > 1
       </div>
     </section>
   )}
-  <QuoteForm product={p.name} title="Запит ціни" />
+  <QuoteForm product={p.name} title={form.productTitle} />
 </Base>
 <script>
   // «Запит ціни» in a table row puts that exact modification into the form's «Товар» field.

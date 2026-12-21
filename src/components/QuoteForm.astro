@@ -1,8 +1,11 @@
 ---
 import { site } from '../lib/site';
 import { topCategories } from '../lib/catalog';
+import form from '../data/form.json';
 interface Props { product?: string; title?: string }
-const { product, title = 'Отримайте комерційну пропозицію' } = Astro.props;
+const { product, title = form.title } = Astro.props;
+// «Менеджер зв'яжеться … найближчим часом» + « за номером …» + «.»: the end of the admin text loses its own full stop.
+const okText = form.okText.trim().replace(/[.!]+$/, '');
 // With a Web3Forms key, inquiries go by e-mail through Web3Forms and work on any hosting.
 // Without one, Netlify Forms keeps them (Netlify only).
 // Several keys (comma-separated) = a copy to each key's e-mail address.
@@ -16,9 +19,9 @@ const formAttrs = key
   <div class="wrap">
     <div>
       <h2>{title}</h2>
-      <p style="color:#c6ccd3">Опишіть задачу чи список позицій, і ми відповімо з цінами та термінами постачання.</p>
+      {form.lead && <p style="color:#c6ccd3">{form.lead}</p>}
       <div class="addr">
-        <div><h3>Відділ продажів</h3><a href={`tel:${site.phoneHref}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        <div><h3>{form.salesLabel}</h3><a href={`tel:${site.phoneHref}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></div>
         {site.people.map((p) => <div><h3>{p.name}</h3>{p.phone}<br /><a href={`mailto:${p.email}`}>{p.email}</a></div>)}
         <div><h3>{site.office.label}</h3>{site.office.postal}, м. {site.office.city}, {site.office.street}</div>
         <div><h3>{site.warehouse.label}</h3>{site.warehouse.postal}, м. {site.warehouse.city}, {site.warehouse.street}</div>
@@ -40,26 +43,26 @@ const formAttrs = key
         </>
       )}
       <div class="row">
-        <label>Ім'я<input name="name" id="q-name" autocomplete="name" required /></label>
-        <label>Компанія<input name="company" id="q-company" autocomplete="organization" /></label>
+        <label>{form.nameLabel}<input name="name" id="q-name" autocomplete="name" required /></label>
+        <label>{form.companyLabel}<input name="company" id="q-company" autocomplete="organization" /></label>
       </div>
       <div class="row">
-        <label>Телефон<input name="phone" id="q-phone" type="tel" autocomplete="tel" required /></label>
-        <label>Email<input name="email" id="q-email" type="email" autocomplete="email" /></label>
+        <label>{form.phoneLabel}<input name="phone" id="q-phone" type="tel" autocomplete="tel" required /></label>
+        <label>{form.emailLabel}<input name="email" id="q-email" type="email" autocomplete="email" /></label>
       </div>
       {product
-        ? <label>Товар<input name="product" id="q-product" value={product} readonly /></label>
-        : <label>Напрям<select name="category" id="q-category"><option value="" selected hidden>Наприклад: Оптичні шафи, панелі та бокси</option>{topCategories.map((c) => <option>{c.name}</option>)}</select></label>}
-      <label>Що потрібно<textarea name="message" id="q-message" placeholder="Наприклад: ODF Line 1U, 10 шт., 24 SC/APC"></textarea></label>
-      <button class="btn red" type="submit">Надіслати запит</button>
+        ? <label>{form.productLabel}<input name="product" id="q-product" value={product} readonly /></label>
+        : <label>{form.categoryLabel}<select name="category" id="q-category"><option value="" selected hidden>{form.categoryPlaceholder}</option>{topCategories.map((c) => <option>{c.name}</option>)}</select></label>}
+      <label>{form.messageLabel}<textarea name="message" id="q-message" placeholder={form.messagePlaceholder}></textarea></label>
+      <button class="btn red" type="submit">{form.button}</button>
       <div class="qf-ok" role="status" tabindex="-1" hidden>
         <svg class="qf-ok-ic" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2ea44f" /><path d="M14 24.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        <h3>Запит надіслано</h3>
-        <p>Дякуємо<span class="qf-ok-name"></span>! Ми отримали ваш запит. Менеджер зв'яжеться з вами найближчим часом<span class="qf-ok-phone"></span>.</p>
-        <p class="qf-ok-note">Якщо питання термінове, телефонуйте: <a href={`tel:${site.phoneHref}`}>{site.phone}</a></p>
-        <button class="qf-again" type="button">Надіслати ще один запит</button>
+        <h3>{form.okTitle}</h3>
+        <p>{form.okThanks}<span class="qf-ok-name"></span>! {okText}<span class="qf-ok-phone"></span>.</p>
+        <p class="qf-ok-note">{form.urgent} <a href={`tel:${site.phoneHref}`}>{site.phone}</a></p>
+        <button class="qf-again" type="button">{form.again}</button>
       </div>
-      <p class="qf-err" role="alert" hidden>Не вдалося надіслати запит. Спробуйте ще раз або зателефонуйте: <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.</p>
+      <p class="qf-err" role="alert" hidden>{form.error} <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.</p>
     </form>
   </div>
 </section>

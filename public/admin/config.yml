@@ -2,7 +2,7 @@
 backend:
   name: github
   repo: gurt-create/ukrcomline-site
-  branch: claude/project-thread-qkgxgl # ТИМЧАСОВО для перегляду адмінки в попередньому перегляді PR 108; перед злиттям повернути main
+  branch: main
   commit_messages:
     create: 'Адмінка: створено {{collection}} «{{slug}}»'
     update: 'Адмінка: оновлено {{collection}} «{{slug}}»'
@@ -120,7 +120,7 @@ collections:
       - { name: brandsTitle, label: 'Підпис виділеного ряду фільтрів (за замовчуванням «Виробництво:»)', hint: 'Для батьківської категорії: напр. «Спосіб прокладання:».', widget: string, required: false }
       - { name: logo, label: 'Логотип виробника (SVG/PNG)', hint: 'Невеликий значок у верхньому лівому куті фото всіх товарів цієї категорії та її підкатегорій (картки й сторінки товару).', widget: image, required: false }
       - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Якщо змінити, підкатегорії й товари залишаться на місці, а стара адреса перенаправлятиме на нову.' }
-      - { name: main, label: 'Головна категорія (картка на сторінці «Каталог»)', widget: boolean, default: false, required: false }
+      - { name: main, label: 'Головна категорія (картка на сторінці «Каталог» і пункт випадного меню «Каталог продукції»)', widget: boolean, default: false, required: false }
       - { name: image, label: 'Фото (на картці в каталозі)', widget: image, required: false }
       - { name: icon, label: 'Піктограма (SVG)', hint: 'Лінійна іконка 48×48 у фірмовому стилі. Якщо задана, на картці головної категорії показується замість фото, а також у випадному меню «Каталог продукції». Готові файли: /media/icons/categories/.', widget: image, required: false }
       - { name: cardText, label: 'Текст на картці в каталозі', hint: 'Коротко, 1–2 речення. Якщо порожньо, на картці показуються назви підкатегорій.', widget: text, required: false }
@@ -333,13 +333,14 @@ collections:
       - name: menu
         label: Меню в шапці
         file: src/data/menu.json
+        description: 'Випадний список під «Каталог продукції» складається з головних категорій каталогу: «Каталог: категорії» → позначка «Головна категорія», порядок кнопкою «Reorder», значок у полі «Піктограма».'
         fields:
           - name: nav
             label: Пункти меню
             label_singular: Пункт
             widget: list
             summary: '{{fields.label}} — {{fields.href}}'
-            hint: 'Порядок: перетягніть. Пункт з адресою /catalog/ має випадний список категорій. Кнопка EN додається окремо (Контакти та загальне).'
+            hint: 'Порядок: перетягніть. Пункт з адресою /catalog/ має випадний список головних категорій (вони редагуються в «Каталог: категорії»). Кнопка EN додається окремо (Контакти та загальне).'
             fields:
               - { name: label, label: Напис, widget: string }
               - { name: href, label: 'Адреса (напр. /docs/ або повне посилання https://…)', widget: string }

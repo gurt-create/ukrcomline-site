@@ -1,8 +1,7 @@
 {
+  "collections": ["installs"],
   "include": [
-    "/media/products/",
-    "/media/uploads/foms-line-datacenter-",
-    "/media/uploads/patchcords_in_data_center.jpg"
+    "/media/products/"
   ],
   "exclude": []
 }

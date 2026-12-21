@@ -1,7 +1,9 @@
 // Puts a small, half-transparent УКРКОМ line logo in the bottom-right corner of our own photos
 // (products and installs), in dist/ only: the originals in public/media stay clean.
-// Which files get the mark is set in src/data/watermark.json: "include" and "exclude" are path
-// prefixes under the site root (a folder ending in "/" or the start of a file name).
+// Which files get the mark is set in src/data/watermark.json: "collections" lists content folders
+// (src/content/<name>) whose every photo gets the mark, so a new gallery entry is covered by itself;
+// "include" and "exclude" are path prefixes under the site root (a folder ending in "/" or the start
+// of a file name). "exclude" wins over both.
 // Manufacturer photos, brand logos and drawings are not listed, so they stay as they are.
 // The logo is white on dark corners and dark on light ones, with a soft opposite-colour halo.
 // Usage: node scripts/watermark.mjs dist
@@ -17,7 +19,19 @@ try {
 }
 
 const DIST = process.argv[2] || 'dist';
-const { include = [], exclude = [] } = JSON.parse(await readFile('src/data/watermark.json', 'utf8'));
+const { collections = [], include = [], exclude = [] } = JSON.parse(await readFile('src/data/watermark.json', 'utf8'));
+
+// Every /media/... path mentioned in the listed content collections.
+const fromCollections = new Set();
+const collect = (v) => {
+  if (typeof v === 'string') { if (v.startsWith('/media/')) fromCollections.add(decodeURI(v)); }
+  else if (Array.isArray(v)) v.forEach(collect);
+  else if (v && typeof v === 'object') Object.values(v).forEach(collect);
+};
+for (const name of collections) {
+  const dir = join('src/content', name);
+  for (const f of (await readdir(dir)).filter((n) => n.endsWith('.json'))) collect(JSON.parse(await readFile(join(dir, f), 'utf8')));
+}
 const WIDTH = 0.2; // logo width as a share of the photo width
 const MARGIN = 0.03; // gap from the edges, share of the photo width
 const OPACITY = 0.65;
@@ -51,7 +65,7 @@ let marked = 0, failed = 0;
 for await (const file of files(join(DIST, 'media'))) {
   const type = TYPES[extname(file).toLowerCase()];
   const url = '/' + relative(DIST, file).split(sep).join('/');
-  if (!type || !matches(url, include) || matches(url, exclude)) continue;
+  if (!type || !(fromCollections.has(url) || matches(url, include)) || matches(url, exclude)) continue;
   try {
     const img = await loadImage(await readFile(file));
     const W = img.width, H = img.height;

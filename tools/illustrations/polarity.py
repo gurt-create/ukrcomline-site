@@ -155,67 +155,182 @@ def mpo(kind):
     return svg(W, H, "".join(b), title)
 
 
-def duplex_loop():
-    """A-B duplex cord bent into a loop, both connector end faces towards the viewer.
-    The fibres run side by side without crossing, yet A of one end lands in B of the other."""
-    W, H = 660, 420
-    fy, fh, d = 328, 40, 16           # face bottom, face height, depth offset
-    w, gap = 42, 10
-    ends = {1: 190, 2: 470}           # duplex centre x
-    def pos(c):                       # A, B face left x
-        return c - gap / 2 - w, c + gap / 2
-    b = []
-    # fibres first, behind boots
-    (a1, b1), (a2, b2) = pos(ends[1]), pos(ends[2])
-    fx = lambda x: x + w / 2 + d / 2
-    y0 = fy - fh - d - 72
-    cx = (fx(a1) + fx(b2)) / 2
-    def arch(xl, xr, col):
-        r = (xr - xl) / 2
-        dd = f"M{xl},{fy - fh - d / 2} L{xl},{y0} A{r},{r} 0 0 1 {xr},{y0} L{xr},{fy - fh - d / 2}"
-        return (f'<path d="{dd}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="10" stroke-linecap="round"/>'
-                f'<path d="{dd}" fill="none" stroke="{col}" stroke-width="7" stroke-linecap="round"/>')
-    b.append(arch(fx(a1), fx(b2), FIB_A))   # outer: A of end 1 -> B of end 2
-    b.append(arch(fx(b1), fx(a2), FIB_B))   # inner: B of end 1 -> A of end 2
+# ---------- 3D view of a real LC duplex cord bent into a U, connector end faces toward the viewer ----------
+import math
+VIEW = (0.55, -1.25, 0.75)          # direction from the scene towards the viewer (front-right, above)
+
+def _norm(v):
+    l = math.sqrt(sum(c * c for c in v)); return tuple(c / l for c in v)
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+_F = _norm(tuple(-c for c in VIEW))
+_R = _norm(_cross(_F, (0, 0, 1)))
+_U = _cross(_R, _F)
+_V = _norm(VIEW)
+
+def proj(p):
+    return (sum(a * b for a, b in zip(p, _R)), -sum(a * b for a, b in zip(p, _U)))
+
+def depth(p):
+    return sum(a * b for a, b in zip(p, _V))
+
+def shade(hexc, k):
+    h = hexc.lstrip('#'); r, g, bb = [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    f = lambda v: max(0, min(255, int(v * k if k < 1 else v + (255 - v) * (k - 1))))
+    return f"#{f(r):02x}{f(g):02x}{f(bb):02x}"
+
+LIGHT = {(0, 0, 1): 1.35, (1, 0, 0): .72, (-1, 0, 0): .72, (0, -1, 0): 1.0, (0, 1, 0): .8, (0, 0, -1): .6}
+
+def _box(x0, x1, y0, y1, z0, z1, col, taper=None):
+    """Axis box; taper=(sx, sz) shrinks the +y end (for boots). Returns visible faces."""
+    cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+    def v(x, y, z):
+        if taper and y == y1:
+            return (cx + (x - cx) * taper[0], y, cz + (z - cz) * taper[1])
+        return (x, y, z)
+    faces = {
+        (0, 0, 1): [v(x0, y0, z1), v(x1, y0, z1), v(x1, y1, z1), v(x0, y1, z1)],
+        (0, 0, -1): [v(x0, y0, z0), v(x0, y1, z0), v(x1, y1, z0), v(x1, y0, z0)],
+        (1, 0, 0): [v(x1, y0, z0), v(x1, y1, z0), v(x1, y1, z1), v(x1, y0, z1)],
+        (-1, 0, 0): [v(x0, y0, z0), v(x0, y0, z1), v(x0, y1, z1), v(x0, y1, z0)],
+        (0, -1, 0): [v(x0, y0, z0), v(x1, y0, z0), v(x1, y0, z1), v(x0, y0, z1)],
+        (0, 1, 0): [v(x0, y1, z0), v(x0, y1, z1), v(x1, y1, z1), v(x1, y1, z0)],
+    }
+    out = []
+    for n, pts in faces.items():
+        if sum(a * b for a, b in zip(n, _V)) <= 0:
+            continue
+        c = shade(col, LIGHT[n])
+        out.append((pts, c, shade(col, .6)))
+    return out
+
+def _ferrule(x, z, y0, y1, r, core):
+    ring = lambda y: [(x + r * math.cos(t), y, z + r * math.sin(t)) for t in [2 * math.pi * i / 32 for i in range(32)]]
+    side = ring(y0) + ring(y1)
+    # silhouette of the barrel: hull in screen space
+    pts2 = {proj(p): p for p in side}
+    q = sorted(pts2)
+    def cr(o, a, b): return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, up = [], []
+    for p in q:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], p) <= 0: lo.pop()
+        lo.append(p)
+    for p in reversed(q):
+        while len(up) >= 2 and cr(up[-2], up[-1], p) <= 0: up.pop()
+        up.append(p)
+    hull = [pts2[k] for k in lo[:-1] + up[:-1]]
+    face = [(x + r * math.cos(t), y0, z + r * math.sin(t)) for t in [2 * math.pi * i / 32 for i in range(32)]]
+    corep = [(x + r * .42 * math.cos(t), y0 - .01, z + r * .42 * math.sin(t)) for t in [2 * math.pi * i / 24 for i in range(24)]]
+    return [(hull, "#ddd6c6", "#b9b2a2"), (face, FERRULE, "#b9b2a2"), (corep, core, INK)]
+
+def _lc_simplex(x, core):
+    """LC simplex pointing -y; front face at y=0, latch on top (+z)."""
+    w, h = 4.5, 4.5
+    polys = []
+    polys.append(_box(x - 2.0, x + 2.0, 12, 24, .5, 4.0, HOUSING, taper=(.6, .6)))      # boot
+    polys.append(_box(x - w / 2, x + w / 2, 0, 12, 0, h, HOUSING))                    # housing
+    lw = 1.5
+    latch = [(x - lw, 1.2, h), (x + lw, 1.2, h), (x + lw, 7.6, h + 2.2), (x - lw, 7.6, h + 2.2)]
+    polys.append([(latch, shade(HOUSING, 1.15), shade(HOUSING, .6))])
+    polys.append(_ferrule(x, h / 2, -2.8, 0, .95, core))
+    return polys
+
+def duplex_iso():
+    """A-B duplex cord lying in a U; both duplex connectors point at the viewer, latches up.
+    Looking at the end faces with latches up, A is on the left and B on the right on BOTH ends.
+    The outer fibre runs from A of end 1 round the outside of the U to B of end 2, without crossing."""
+    pitch = 6.25
+    ends = {1: -20.0, 2: 20.0}
+    zc = 2.25
+    # fibre paths: (start x, end x, U radius, colour)
+    def path(xs, xe, r):
+        pts = []
+        side = lambda x: -1 if x < 0 else 1
+        xr_s, xr_e = side(xs) * r, side(xe) * r
+        n = 12
+        for i in range(n + 1):                      # leave boot, converge to zip cord
+            t = i / n; s = t * t * (3 - 2 * t)
+            pts.append((xs + (xr_s - xs) * s, 24 + 12 * t, zc))
+        for i in range(1, 9):
+            pts.append((xr_s, 36 + 18 * i / 8, zc))
+        for i in range(1, 49):                     # U turn, centre (0, 54)
+            a = math.pi - math.pi * i / 48
+            pts.append(((r if xr_s < 0 else -r) * math.cos(a), 54 + r * math.sin(a), zc))
+        for i in range(1, 9):
+            pts.append((xr_e, 54 - 18 * i / 8, zc))
+        for i in range(1, n + 1):
+            t = i / n; s = t * t * (3 - 2 * t)
+            pts.append((xr_e + (xe - xr_e) * s, 36 - 12 * t, zc))
+        return pts
+    xa1, xb1 = ends[1] - pitch / 2, ends[1] + pitch / 2
+    xa2, xb2 = ends[2] - pitch / 2, ends[2] + pitch / 2
+    cables = [(path(xa1, xb2, 21.05), FIB_A), (path(xb1, xa2, 18.95), FIB_B)]
+    # connectors; the core colour shows which fibre is in which position
+    parts = []
     for n, c in ends.items():
-        xa, xb = pos(c)
-        top = fy - fh
-        # duplex clip behind housings
-        b.append(f'<polygon points="{xa - 6 + d * .4},{top - d * .4} {xb + w + 6 + d * .4},{top - d * .4} {xb + w + 6 + d * .9},{top - d * .9 - 10} {xa - 6 + d * .9},{top - d * .9 - 10}" fill="{CLIP}" stroke="#9aa8b8" stroke-width="1.5"/>')
-        for x, letter, col in ((xa, "A", FIB_A), (xb, "B", FIB_B)):
-            bx = x + w / 2 + d / 2
-            # boot
-            b.append(f'<polygon points="{bx - 12},{top - d / 2} {bx + 12},{top - d / 2} {bx + 6},{y0 + 4} {bx - 6},{y0 + 4}" fill="{HOUSING}"/>')
-            for k in range(4):
-                yy = top - d / 2 - 14 - k * 14
-                hw = 11 - k * 1.3
-                b.append(f'<line x1="{bx - hw}" y1="{yy}" x2="{bx + hw}" y2="{yy}" stroke="#000" stroke-opacity=".2" stroke-width="2"/>')
-            # top face, side face, front face
-            b.append(f'<polygon points="{x},{top} {x + w},{top} {x + w + d},{top - d} {x + d},{top - d}" fill="#5b8be0"/>')
-            b.append(f'<polygon points="{x + w},{top} {x + w + d},{top - d} {x + w + d},{fy - d} {x + w},{fy}" fill="#1f4f9e"/>')
-            b.append(f'<rect x="{x}" y="{top}" width="{w}" height="{fh}" fill="{HOUSING}"/>')
-            # latch on top
-            b.append(f'<polygon points="{x + 12},{top - 2} {x + w - 12},{top - 2} {x + w - 12 + d * .7},{top - d * .7 - 12} {x + 12 + d * .7},{top - d * .7 - 12}" fill="{HOUSING}" stroke="#1f4f9e" stroke-width="1.5"/>')
-            # ferrule end-on with the fibre core coloured
-            fcx, fcy = x + w / 2, top + fh / 2
-            b.append(f'<circle cx="{fcx}" cy="{fcy}" r="11" fill="{FERRULE}" stroke="#b9b2a2" stroke-width="1.5"/>')
-            b.append(f'<circle cx="{fcx}" cy="{fcy}" r="4.5" fill="{col if n == 1 else (FIB_B if letter == "A" else FIB_A)}" stroke="{INK}" stroke-width="1"/>')
-            b.append(badge(fcx, fy + 26, letter))
-            b.append(text(fcx, fy + 60, "Tx" if letter == "A" else "Rx", 14, MUTE, 700))
-        b.append(text(c, fy + 86, f"Кінець {n}", 15, MUTE, 600))
-    mid_y = y0 - 10
-    b.append(text(cx, mid_y - 52, "Tx → Rx  ✓", 17, OK, 800))
-    b.append(text(cx, mid_y - 24, "A → B,  B → A", 18, INK, 800))
-    b.append(text(cx, mid_y + 4, "волокна не перехрещуються", 14, MUTE, 600))
-    title = ("Дуплексний патчкорд A–B, зігнутий петлею: обидва торці дивляться на нас, "
-             "волокна йдуть паралельно, але A одного кінця приходить у B іншого")
-    return svg(W, H, "".join(b), title)
+        polys = []
+        for x, letter in ((c - pitch / 2, "A"), (c + pitch / 2, "B")):
+            core = (FIB_A if letter == "A" else FIB_B) if n == 1 else (FIB_B if letter == "A" else FIB_A)
+            for grp in _lc_simplex(x, core):
+                polys.append(grp)
+        # duplex clip bridging the two housings behind the latches
+        polys.append(_box(c - pitch / 2 - 2.6, c + pitch / 2 + 2.6, 8.2, 12, 4.5, 5.6, CLIP))
+        parts.append((n, c, polys))
+    # ---- fit to canvas ----
+    allp = [p for cb, _ in cables for p in cb] + [pt for _, _, polys in parts for g in polys for poly, _, _ in g for pt in poly]
+    xs = [proj(p)[0] for p in allp]; ys = [proj(p)[1] for p in allp]
+    W, H = 760, 560
+    top_pad, bot_pad = 70, 120
+    k = min((W - 80) / (max(xs) - min(xs)), (H - top_pad - bot_pad) / (max(ys) - min(ys)))
+    ox = W / 2 - (min(xs) + max(xs)) / 2 * k
+    oy = top_pad - min(ys) * k
+    S = lambda p: (proj(p)[0] * k + ox, proj(p)[1] * k + oy)
+    poly_svg = lambda pts, fill, stroke: ('<polygon points="' + " ".join(f"{S(p)[0]:.1f},{S(p)[1]:.1f}" for p in pts)
+                                          + f'" fill="{fill}" stroke="{stroke}" stroke-width="1" stroke-linejoin="round"/>')
+    out = []
+    # ---- cables: each split at x=0; on each side the cable nearer the viewer goes last ----
+    cw = 2.0 * k
+    def piece(pts, col):
+        d = "M" + " L".join(f"{S(p)[0]:.1f},{S(p)[1]:.1f}" for p in pts)
+        return (f'<path d="{d}" fill="none" stroke="#a8861e" stroke-width="{cw + 2.4:.1f}" stroke-linecap="butt" stroke-linejoin="round"/>'
+                f'<path d="{d}" fill="none" stroke="#f1c232" stroke-width="{cw:.1f}" stroke-linecap="butt" stroke-linejoin="round"/>'
+                f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{max(2.5, cw * .26):.1f}" stroke-linecap="butt" stroke-linejoin="round"/>')
+    def halves(pts):
+        # split where the cable comes back down the right leg; until then the inner cable is nearer
+        top = max(range(len(pts)), key=lambda j: pts[j][1])
+        i = next(j for j in range(top, len(pts)) if pts[j][1] <= 54)
+        return pts[:i + 1], pts[i:]
+    (o_l, o_r), (i_l, i_r) = halves(cables[0][0]), halves(cables[1][0])
+    out.append(piece(o_l, cables[0][1])); out.append(piece(i_l, cables[1][1]))
+    out.append(piece(i_r, cables[1][1])); out.append(piece(o_r, cables[0][1]))
+    # ---- connectors ----
+    labels = []
+    for n, c, polys in sorted(parts, key=lambda t: t[1]):
+        flat = [(sum(depth(p) for p in poly) / len(poly), poly, f, st) for g in polys for poly, f, st in g]
+        # keep ferrule pieces in their own order (barrel, face, core) by nudging depth
+        for i, (dd, poly, f, st) in enumerate(sorted(flat, key=lambda t: t[0])):
+            out.append(poly_svg(poly, f, st))
+        base = max(S((x, -2.8, -1.5))[1] for x in (c - pitch / 2, c + pitch / 2)) + 30
+        for x, letter in ((c - pitch / 2, "A"), (c + pitch / 2, "B")):
+            fx, fy = S((x, -2.8, 2.25))[0], base
+            labels.append(badge(fx, fy, letter))
+            labels.append(text(fx, fy + 34, "Tx" if letter == "A" else "Rx", 14, MUTE, 700))
+        lx = (S((c - pitch / 2, -2.8, 2.25))[0] + S((c + pitch / 2, -2.8, 2.25))[0]) / 2
+        labels.append(text(lx, base + 62, f"Кінець {n}", 15, MUTE, 600))
+    out += labels
+    out.append(text(W / 2, 30, "A → B,  B → A", 20, INK, 800))
+    out.append(text(W / 2, 54, "волокна не перехрещуються", 14, MUTE, 600))
+    title = ("Дуплексний патчкорд A–B, покладений петлею: обидва конектори дивляться на нас, засувки догори. "
+             "Волокна йдуть паралельно, але A одного кінця приходить у B іншого")
+    return svg(W, H, "".join(out), title)
 
 
 def main(out):
     files = {"polarnist-duplex-a-b.svg": duplex(True),
              "polarnist-duplex-a-a.svg": duplex(False),
-             "polarnist-duplex-a-b-petlia.svg": duplex_loop()}
+             "polarnist-duplex-a-b-petlia.svg": duplex_iso()}
     for k in "ABC":
         files[f"polarnist-mpo-{k.lower()}.svg"] = mpo(k)
     for name, s in files.items():

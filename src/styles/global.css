@@ -160,6 +160,7 @@ p{margin:0 0 12px}
 .prose{max-width:78ch}
 .cat-about{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
 .cat-about>:first-child{margin-top:0}
+.cat-about h3{font-size:17px;margin-top:24px}
 .cat-about h2{scroll-margin-top:96px}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

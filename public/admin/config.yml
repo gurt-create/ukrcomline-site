@@ -18,6 +18,89 @@ media_folder: public/media
 public_folder: /media
 
 collections:
+  - name: menuCategories
+    label: 'Каталог: меню категорій'
+    label_singular: Категорію
+    description: 'Лише головні категорії: пункти випадного меню «Каталог продукції» і картки на сторінці «Каталог». Порядок: кнопка «Reorder». Щоб додати нову, створіть категорію в «Каталог: категорії» і поставте позначку «Головна категорія»; щоб прибрати з меню, зніміть її.'
+    folder: src/content/categories
+    format: json
+    extension: json
+    create: false
+    delete: false
+    identifier_field: name
+    slug: '{{fields.slug}}'
+    summary: '{{name}}'
+    filter: { field: main, value: true }
+    reorder: { key: order }
+    fields: &categoryFields
+      - { name: name, label: Назва, widget: string }
+      - { name: brand, label: 'Головний фільтр (окремий виділений ряд кнопок над іншими фільтрами в батьківській категорії, напр. «Виробництво» або «Спосіб прокладання»)', widget: boolean, required: false, default: false }
+      - { name: label, label: 'Коротка назва для кнопки (необовʼязково)', widget: string, required: false }
+      - { name: brandsTitle, label: 'Підпис виділеного ряду фільтрів (за замовчуванням «Виробництво:»)', hint: 'Для батьківської категорії: напр. «Спосіб прокладання:».', widget: string, required: false }
+      - { name: logo, label: 'Логотип виробника (SVG/PNG)', hint: 'Невеликий значок у верхньому лівому куті фото всіх товарів цієї категорії та її підкатегорій (картки й сторінки товару).', widget: image, required: false }
+      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Якщо змінити, підкатегорії й товари залишаться на місці, а стара адреса перенаправлятиме на нову.' }
+      - { name: main, label: 'Головна категорія (картка на сторінці «Каталог» і пункт випадного меню «Каталог продукції»)', widget: boolean, default: false, required: false }
+      - { name: image, label: 'Фото (на картці в каталозі)', widget: image, required: false }
+      - { name: icon, label: 'Піктограма (SVG)', hint: 'Лінійна іконка 48×48 у фірмовому стилі. Якщо задана, на картці головної категорії показується замість фото, а також у випадному меню «Каталог продукції». Готові файли: /media/icons/categories/.', widget: image, required: false }
+      - { name: cardText, label: 'Текст на картці в каталозі', hint: 'Коротко, 1–2 речення. Якщо порожньо, на картці показуються назви підкатегорій.', widget: text, required: false }
+      - { name: description, label: 'Опис (на сторінці категорії)', widget: markdown, required: false }
+      - name: subcategories
+        label: 'Підкатегорії'
+        hint: 'Додати: кнопка «Додати» внизу списку (можна вибрати наявну або створити нову). Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати: кнопка «Редагувати» під назвою.'
+        widget: list
+        required: false
+        field: { name: category, label: Підкатегорія, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: ["{{name}}{{info}}"] }
+      - { name: subcategoryCards, label: 'Показувати лише картки підкатегорій', hint: 'Якщо увімкнено, на сторінці категорії видно лише картки підкатегорій, без переліку всіх товарів у них.', widget: boolean, default: false, required: false }
+      - name: related
+        label: "Пов'язані розділи"
+        hint: 'Розділи з інших частин каталогу, які варто показати й тут: картками над товарами. Наприклад, у ЦОД – патчкорди MPO/MTP. Сам розділ лишається на своєму місці.'
+        widget: list
+        required: false
+        field: { name: category, label: Розділ, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: ["{{name}}{{info}}"] }
+      - { name: relatedLast, label: "Пов'язані розділи в кінці", hint: "Якщо увімкнено, картки пов'язаних розділів стоять після всіх товарів. Якщо ні, першими.", widget: boolean, default: false, required: false }
+      - name: jumps
+        label: 'Плашки «Корисно знати» (переходи до тексту)'
+        hint: 'Кнопки під рядом «Виробництво», які ведуть одразу до розділу опису нижче (заголовок «## …»). Корисно, коли товарів багато і до тексту треба довго гортати.'
+        widget: list
+        required: false
+        summary: '{{fields.label}}'
+        fields:
+          - { name: label, label: 'Напис на кнопці', hint: 'Коротко, напр. «Як розпінувати кабель». Якщо порожньо, береться текст заголовка.', widget: string, required: false }
+          - { name: heading, label: 'Заголовок розділу в описі', hint: 'Текст заголовка «## …» з опису (достатньо початку). Якщо такого заголовка немає, кнопка не показується.', widget: string }
+      - name: products
+        label: 'Товари в категорії'
+        hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати товар: кнопка «Редагувати» під назвою.'
+        widget: list
+        required: false
+        field: { name: product, label: Товар, widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name, sku], display_fields: [name] }
+      - { name: seoTitle, label: 'Заголовок для Google (необовʼязково)', hint: 'Назва вкладки браузера і посилання в Google. «| Укрком Лайн» додається автоматично. Якщо порожньо, береться назва.', widget: string, required: false }
+      - { name: seoDescription, label: 'Опис для Google (необовʼязково, до 160 символів)', hint: 'Текст під посиланням у пошуку. Якщо порожньо, складається автоматично з опису.', widget: text, required: false }
+      - { name: order, widget: hidden, default: 999 }
+      - { name: info, widget: hidden, default: '' }
+
+  - name: categories
+    label: 'Каталог: категорії'
+    label_singular: Категорію
+    description: 'Спочатку показано головні категорії ★ (картки каталогу), їх порядок: кнопка «Reorder». Підкатегорії й товари кожного розділу редагуються всередині категорії. Усі підкатегорії: Filter.'
+    folder: src/content/categories
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: '{{fields.slug}}'
+    summary: "{{main | ternary('★ ', '')}}{{name}}"
+    sortable_fields: [name]
+    view_filters:
+      default: main
+      filters:
+        - { name: main, label: 'Головні категорії (картки каталогу)', field: main, pattern: true }
+        - { name: sub, label: 'Підкатегорії', field: main, pattern: false }
+    reorder: { key: order, group: main }
+    view_groups:
+      - { name: main, label: 'Головна / підкатегорія', field: main }
+    fields: *categoryFields
+
   - name: products
     label: 'Каталог: товари'
     label_singular: Товар
@@ -90,153 +173,6 @@ collections:
       - { name: variantsLabel, label: 'Назва першої колонки таблиці (якщо порожньо: «Марка»)', widget: string, required: false }
       - { name: seoTitle, label: 'Заголовок для Google (необовʼязково)', hint: 'Назва вкладки браузера і посилання в Google. «| Укрком Лайн» додається автоматично. Якщо порожньо, береться назва.', widget: string, required: false }
       - { name: seoDescription, label: 'Опис для Google (необовʼязково, до 160 символів)', hint: 'Текст під посиланням у пошуку. Якщо порожньо, складається автоматично з опису.', widget: text, required: false }
-      - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
-
-  - name: categories
-    label: 'Каталог: категорії'
-    label_singular: Категорію
-    description: 'Спочатку показано головні категорії ★ (картки каталогу), їх порядок: кнопка «Reorder». Підкатегорії й товари кожного розділу редагуються всередині категорії. Усі підкатегорії: Filter.'
-    folder: src/content/categories
-    format: json
-    extension: json
-    create: true
-    delete: true
-    identifier_field: name
-    slug: '{{fields.slug}}'
-    summary: "{{main | ternary('★ ', '')}}{{name}}"
-    sortable_fields: [name]
-    view_filters:
-      default: main
-      filters:
-        - { name: main, label: 'Головні категорії (картки каталогу)', field: main, pattern: true }
-        - { name: sub, label: 'Підкатегорії', field: main, pattern: false }
-    reorder: { key: order, group: main }
-    view_groups:
-      - { name: main, label: 'Головна / підкатегорія', field: main }
-    fields: &categoryFields
-      - { name: name, label: Назва, widget: string }
-      - { name: brand, label: 'Головний фільтр (окремий виділений ряд кнопок над іншими фільтрами в батьківській категорії, напр. «Виробництво» або «Спосіб прокладання»)', widget: boolean, required: false, default: false }
-      - { name: label, label: 'Коротка назва для кнопки (необовʼязково)', widget: string, required: false }
-      - { name: brandsTitle, label: 'Підпис виділеного ряду фільтрів (за замовчуванням «Виробництво:»)', hint: 'Для батьківської категорії: напр. «Спосіб прокладання:».', widget: string, required: false }
-      - { name: logo, label: 'Логотип виробника (SVG/PNG)', hint: 'Невеликий значок у верхньому лівому куті фото всіх товарів цієї категорії та її підкатегорій (картки й сторінки товару).', widget: image, required: false }
-      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Якщо змінити, підкатегорії й товари залишаться на місці, а стара адреса перенаправлятиме на нову.' }
-      - { name: main, label: 'Головна категорія (картка на сторінці «Каталог» і пункт випадного меню «Каталог продукції»)', widget: boolean, default: false, required: false }
-      - { name: image, label: 'Фото (на картці в каталозі)', widget: image, required: false }
-      - { name: icon, label: 'Піктограма (SVG)', hint: 'Лінійна іконка 48×48 у фірмовому стилі. Якщо задана, на картці головної категорії показується замість фото, а також у випадному меню «Каталог продукції». Готові файли: /media/icons/categories/.', widget: image, required: false }
-      - { name: cardText, label: 'Текст на картці в каталозі', hint: 'Коротко, 1–2 речення. Якщо порожньо, на картці показуються назви підкатегорій.', widget: text, required: false }
-      - { name: description, label: 'Опис (на сторінці категорії)', widget: markdown, required: false }
-      - name: subcategories
-        label: 'Підкатегорії'
-        hint: 'Додати: кнопка «Додати» внизу списку (можна вибрати наявну або створити нову). Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати: кнопка «Редагувати» під назвою.'
-        widget: list
-        required: false
-        field: { name: category, label: Підкатегорія, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: ["{{name}}{{info}}"] }
-      - { name: subcategoryCards, label: 'Показувати лише картки підкатегорій', hint: 'Якщо увімкнено, на сторінці категорії видно лише картки підкатегорій, без переліку всіх товарів у них.', widget: boolean, default: false, required: false }
-      - name: related
-        label: "Пов'язані розділи"
-        hint: 'Розділи з інших частин каталогу, які варто показати й тут: картками над товарами. Наприклад, у ЦОД – патчкорди MPO/MTP. Сам розділ лишається на своєму місці.'
-        widget: list
-        required: false
-        field: { name: category, label: Розділ, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: ["{{name}}{{info}}"] }
-      - { name: relatedLast, label: "Пов'язані розділи в кінці", hint: "Якщо увімкнено, картки пов'язаних розділів стоять після всіх товарів. Якщо ні, першими.", widget: boolean, default: false, required: false }
-      - name: jumps
-        label: 'Плашки «Корисно знати» (переходи до тексту)'
-        hint: 'Кнопки під рядом «Виробництво», які ведуть одразу до розділу опису нижче (заголовок «## …»). Корисно, коли товарів багато і до тексту треба довго гортати.'
-        widget: list
-        required: false
-        summary: '{{fields.label}}'
-        fields:
-          - { name: label, label: 'Напис на кнопці', hint: 'Коротко, напр. «Як розпінувати кабель». Якщо порожньо, береться текст заголовка.', widget: string, required: false }
-          - { name: heading, label: 'Заголовок розділу в описі', hint: 'Текст заголовка «## …» з опису (достатньо початку). Якщо такого заголовка немає, кнопка не показується.', widget: string }
-      - name: products
-        label: 'Товари в категорії'
-        hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати товар: кнопка «Редагувати» під назвою.'
-        widget: list
-        required: false
-        field: { name: product, label: Товар, widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name, sku], display_fields: [name] }
-      - { name: seoTitle, label: 'Заголовок для Google (необовʼязково)', hint: 'Назва вкладки браузера і посилання в Google. «| Укрком Лайн» додається автоматично. Якщо порожньо, береться назва.', widget: string, required: false }
-      - { name: seoDescription, label: 'Опис для Google (необовʼязково, до 160 символів)', hint: 'Текст під посиланням у пошуку. Якщо порожньо, складається автоматично з опису.', widget: text, required: false }
-      - { name: order, widget: hidden, default: 999 }
-      - { name: info, widget: hidden, default: '' }
-
-  - name: menuCategories
-    label: 'Каталог: меню категорій'
-    label_singular: Категорію
-    description: 'Лише головні категорії: пункти випадного меню «Каталог продукції» і картки на сторінці «Каталог». Порядок: кнопка «Reorder». Щоб додати нову, створіть категорію в «Каталог: категорії» і поставте позначку «Головна категорія»; щоб прибрати з меню, зніміть її.'
-    folder: src/content/categories
-    format: json
-    extension: json
-    create: false
-    delete: false
-    identifier_field: name
-    slug: '{{fields.slug}}'
-    summary: '{{name}}'
-    filter: { field: main, value: true }
-    reorder: { key: order }
-    fields: *categoryFields
-  - name: documents
-    label: Документація (PDF)
-    label_singular: Документ
-    description: 'Кожен документ отримує власну сторінку https://ukrcomline.com.ua/docs/<код>/ для QR-коду. Код задається один раз під час створення і потім не змінюється, навіть якщо змінити назву.'
-    folder: src/content/documents
-    format: json
-    extension: json
-    create: true
-    delete: true
-    identifier_field: title
-    slug: '{{fields.code}}'
-    summary: '{{title}} — /docs/{{fields.code}}/'
-    sortable_fields: [order, title]
-    media_folder: /public/media/docs
-    public_folder: /media/docs
-    fields:
-      - { name: title, label: Назва документа, widget: string }
-      - { name: code, label: 'Код для адреси (латиницею, через дефіс, напр. odf-line-1u-install)', hint: 'Адреса сторінки: /docs/<код>/. Задається один раз: після друку QR-коду не змінюйте, а якщо зміните, адреса все одно залишиться старою.', widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Лише малі латинські літери, цифри і дефіси'] }
-      - { name: file, label: 'Файл PDF', hint: 'Щоб оновити документ, просто завантажте новий PDF сюди: адреса сторінки і QR-код не зміняться.', widget: file, accept: application/pdf }
-      - { name: description, label: "Опис (необов'язково)", widget: markdown, required: false }
-      - { name: product, label: "Товар (необов'язково)", hint: 'Документ зʼявиться в розділі «Документація» на сторінці цього товару.', widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name, sku], display_fields: [name], required: false }
-      - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
-
-  - name: docgroups
-    label: 'Документація: розділи'
-    label_singular: Розділ
-    description: 'Підзаголовки на сторінці «Документація» (напр. «ODF Line-1U»). Додайте документи в розділ і перетягніть їх у потрібному порядку. Адреси документів від цього не змінюються. Документи без розділу показуються внизу, під «Інші документи».'
-    folder: src/content/docgroups
-    format: json
-    extension: json
-    create: true
-    delete: true
-    identifier_field: title
-    slug: '{{title}}'
-    summary: '{{title}}'
-    reorder: true
-    fields:
-      - { name: title, label: Назва розділу, widget: string }
-      - name: documents
-        label: 'Документи розділу'
-        hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×.'
-        widget: list
-        required: false
-        field: { name: document, label: Документ, widget: relation, collection: documents, value_field: '{{slug}}', search_fields: [title, code], display_fields: [title] }
-      - { name: order, label: Порядок, widget: hidden, default: 999 }
-
-  - name: installs
-    label: Фотогалерея
-    label_singular: Альбом
-    folder: src/content/installs
-    format: json
-    extension: json
-    create: true
-    delete: true
-    identifier_field: title
-    slug: '{{fields.slug}}'
-    summary: '{{title}}'
-    fields:
-      - { name: title, label: Заголовок, widget: string }
-      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'] }
-      - { name: cover, label: Обкладинка, widget: image }
-      - { name: text, label: Текст, widget: markdown, required: false }
-      - { name: photos, label: Фото, widget: list, field: { name: photo, label: Фото, widget: image } }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 
   - name: pages
@@ -434,3 +370,68 @@ collections:
               - { name: title, label: 'Заголовок сторінки (і вкладки браузера)', widget: string }
               - { name: description, label: 'Опис для Google (до 160 символів)', hint: 'Порожньо: загальний опис сайту або автоматичний з контактів.', widget: text, required: false }
               - { name: lead, label: 'Текст під заголовком', widget: text, required: false }
+
+  - name: documents
+    label: Документація (PDF)
+    label_singular: Документ
+    description: 'Кожен документ отримує власну сторінку https://ukrcomline.com.ua/docs/<код>/ для QR-коду. Код задається один раз під час створення і потім не змінюється, навіть якщо змінити назву.'
+    folder: src/content/documents
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{fields.code}}'
+    summary: '{{title}} — /docs/{{fields.code}}/'
+    sortable_fields: [order, title]
+    media_folder: /public/media/docs
+    public_folder: /media/docs
+    fields:
+      - { name: title, label: Назва документа, widget: string }
+      - { name: code, label: 'Код для адреси (латиницею, через дефіс, напр. odf-line-1u-install)', hint: 'Адреса сторінки: /docs/<код>/. Задається один раз: після друку QR-коду не змінюйте, а якщо зміните, адреса все одно залишиться старою.', widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Лише малі латинські літери, цифри і дефіси'] }
+      - { name: file, label: 'Файл PDF', hint: 'Щоб оновити документ, просто завантажте новий PDF сюди: адреса сторінки і QR-код не зміняться.', widget: file, accept: application/pdf }
+      - { name: description, label: "Опис (необов'язково)", widget: markdown, required: false }
+      - { name: product, label: "Товар (необов'язково)", hint: 'Документ зʼявиться в розділі «Документація» на сторінці цього товару.', widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name, sku], display_fields: [name], required: false }
+      - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
+
+  - name: docgroups
+    label: 'Документація: розділи'
+    label_singular: Розділ
+    description: 'Підзаголовки на сторінці «Документація» (напр. «ODF Line-1U»). Додайте документи в розділ і перетягніть їх у потрібному порядку. Адреси документів від цього не змінюються. Документи без розділу показуються внизу, під «Інші документи».'
+    folder: src/content/docgroups
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{title}}'
+    summary: '{{title}}'
+    reorder: true
+    fields:
+      - { name: title, label: Назва розділу, widget: string }
+      - name: documents
+        label: 'Документи розділу'
+        hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×.'
+        widget: list
+        required: false
+        field: { name: document, label: Документ, widget: relation, collection: documents, value_field: '{{slug}}', search_fields: [title, code], display_fields: [title] }
+      - { name: order, label: Порядок, widget: hidden, default: 999 }
+
+  - name: installs
+    label: Фотогалерея
+    label_singular: Альбом
+    folder: src/content/installs
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{fields.slug}}'
+    summary: '{{title}}'
+    fields:
+      - { name: title, label: Заголовок, widget: string }
+      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'] }
+      - { name: cover, label: Обкладинка, widget: image }
+      - { name: text, label: Текст, widget: markdown, required: false }
+      - { name: photos, label: Фото, widget: list, field: { name: photo, label: Фото, widget: image } }
+      - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }

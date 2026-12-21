@@ -237,7 +237,7 @@ def _lc_simplex(x, core):
     polys.append(_ferrule(x, h / 2, -2.8, 0, .95, core))
     return polys
 
-def duplex_iso():
+def duplex_iso(cross=False):
     """A-B duplex cord lying in a U; both duplex connectors point at the viewer, latches up.
     Looking at the end faces with latches up, A is on the left and B on the right on BOTH ends.
     The outer fibre runs from A of end 1 round the outside of the U to B of end 2, without crossing."""
@@ -245,18 +245,20 @@ def duplex_iso():
     ends = {1: -20.0, 2: 20.0}
     zc = 2.25
     # fibre paths: (start x, end x, U radius, colour)
-    def path(xs, xe, r):
+    def path(xs, xe, rs, re):
         pts = []
         side = lambda x: -1 if x < 0 else 1
-        xr_s, xr_e = side(xs) * r, side(xe) * r
+        xr_s, xr_e = side(xs) * rs, side(xe) * re
         n = 12
         for i in range(n + 1):                      # leave boot, converge to zip cord
             t = i / n; s = t * t * (3 - 2 * t)
             pts.append((xs + (xr_s - xs) * s, 24 + 12 * t, zc))
-        for i in range(1, 9):
-            pts.append((xr_s, 36 + 18 * i / 8, zc))
+        for i in range(1, 17):                     # left leg; A-A swaps lanes here
+            t = i / 16; t = min(1, max(0, (t - .15) / .7)); t = t * t * (3 - 2 * t)
+            pts.append((xr_s + (-re - xr_s) * t if xr_s < 0 else xr_s, 36 + 18 * i / 16, zc))
         for i in range(1, 49):                     # U turn, centre (0, 54)
             a = math.pi - math.pi * i / 48
+            r = re
             pts.append(((r if xr_s < 0 else -r) * math.cos(a), 54 + r * math.sin(a), zc))
         for i in range(1, 9):
             pts.append((xr_e, 54 - 18 * i / 8, zc))
@@ -266,13 +268,16 @@ def duplex_iso():
         return pts
     xa1, xb1 = ends[1] - pitch / 2, ends[1] + pitch / 2
     xa2, xb2 = ends[2] - pitch / 2, ends[2] + pitch / 2
-    cables = [(path(xa1, xb2, 21.05), FIB_A), (path(xb1, xa2, 18.95), FIB_B)]
+    if cross:   # fibres swap lanes on the way: A -> A, B -> B
+        cables = [(path(xa1, xa2, 21.05, 18.95), FIB_A), (path(xb1, xb2, 18.95, 21.05), FIB_B)]
+    else:
+        cables = [(path(xa1, xb2, 21.05, 21.05), FIB_A), (path(xb1, xa2, 18.95, 18.95), FIB_B)]
     # connectors; the core colour shows which fibre is in which position
     parts = []
     for n, c in ends.items():
         polys = []
         for x, letter in ((c - pitch / 2, "A"), (c + pitch / 2, "B")):
-            core = (FIB_A if letter == "A" else FIB_B) if n == 1 else (FIB_B if letter == "A" else FIB_A)
+            core = (FIB_A if letter == "A" else FIB_B) if (n == 1 or cross) else (FIB_B if letter == "A" else FIB_A)
             for grp in _lc_simplex(x, core):
                 polys.append(grp)
         # duplex clip bridging the two housings behind the latches
@@ -302,9 +307,12 @@ def duplex_iso():
         top = max(range(len(pts)), key=lambda j: pts[j][1])
         i = next(j for j in range(top, len(pts)) if pts[j][1] <= 54)
         return pts[:i + 1], pts[i:]
-    (o_l, o_r), (i_l, i_r) = halves(cables[0][0]), halves(cables[1][0])
-    out.append(piece(o_l, cables[0][1])); out.append(piece(i_l, cables[1][1]))
-    out.append(piece(i_r, cables[1][1])); out.append(piece(o_r, cables[0][1]))
+    if cross:   # B is nearer on both legs after/before the swap: draw A, then B
+        out.append(piece(cables[0][0], cables[0][1])); out.append(piece(cables[1][0], cables[1][1]))
+    else:
+        (o_l, o_r), (i_l, i_r) = halves(cables[0][0]), halves(cables[1][0])
+        out.append(piece(o_l, cables[0][1])); out.append(piece(i_l, cables[1][1]))
+        out.append(piece(i_r, cables[1][1])); out.append(piece(o_r, cables[0][1]))
     # ---- connectors ----
     labels = []
     for n, c, polys in sorted(parts, key=lambda t: t[1]):
@@ -320,17 +328,27 @@ def duplex_iso():
         lx = (S((c - pitch / 2, -2.8, 2.25))[0] + S((c + pitch / 2, -2.8, 2.25))[0]) / 2
         labels.append(text(lx, base + 62, f"Кінець {n}", 15, MUTE, 600))
     out += labels
-    out.append(text(W / 2, 30, "A → B,  B → A", 20, INK, 800))
-    out.append(text(W / 2, 54, "волокна не перехрещуються", 14, MUTE, 600))
-    title = ("Дуплексний патчкорд A–B, покладений петлею: обидва конектори дивляться на нас, засувки догори. "
-             "Волокна йдуть паралельно, але A одного кінця приходить у B іншого")
+    if cross:
+        out.append(text(W / 2, 30, "A → A,  B → B", 20, INK, 800))
+        out.append(text(W / 2, 54, "волокна перехрещені", 14, BAD, 700))
+        mx, my = S((ends[1], 45, zc))
+        out.append(f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="{3.6 * k:.1f}" fill="none" stroke="{BAD}" stroke-width="2.5" stroke-dasharray="7 5"/>')
+        out.append(text(mx - 3.6 * k - 10, my + 5, "перехрещення", 15, BAD, 700, "end"))
+        title = ("Дуплексний патчкорд A–A, покладений петлею: обидва конектори дивляться на нас, засувки догори. "
+                 "Волокна по дорозі перехрещуються, тому A одного кінця приходить в A іншого")
+    else:
+        out.append(text(W / 2, 30, "A → B,  B → A", 20, INK, 800))
+        out.append(text(W / 2, 54, "волокна не перехрещуються", 14, MUTE, 600))
+        title = ("Дуплексний патчкорд A–B, покладений петлею: обидва конектори дивляться на нас, засувки догори. "
+                 "Волокна йдуть паралельно, але A одного кінця приходить у B іншого")
     return svg(W, H, "".join(out), title)
 
 
 def main(out):
     files = {"polarnist-duplex-a-b.svg": duplex(True),
              "polarnist-duplex-a-a.svg": duplex(False),
-             "polarnist-duplex-a-b-petlia.svg": duplex_iso()}
+             "polarnist-duplex-a-b-petlia.svg": duplex_iso(),
+             "polarnist-duplex-a-a-petlia.svg": duplex_iso(True)}
     for k in "ABC":
         files[f"polarnist-mpo-{k.lower()}.svg"] = mpo(k)
     for name, s in files.items():

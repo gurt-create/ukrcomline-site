@@ -34,7 +34,7 @@ for (const name of collections) {
 }
 const WIDTH = 0.2; // logo width as a share of the photo width
 const MARGIN = 0.03; // gap from the edges, share of the photo width
-const OPACITY = 0.65;
+const OPACITY = 0.8;
 const LOGO_CROP = 128; // px of public/logo*.png above the tagline (the tagline is unreadable this small)
 const TYPES = { '.jpg': 'jpeg', '.jpeg': 'jpeg', '.png': 'png', '.webp': 'webp' };
 
@@ -86,7 +86,7 @@ for await (const file of files(join(DIST, 'media'))) {
     const logo = dark ? logoLight : logoDark;
 
     ctx.save();
-    ctx.globalAlpha = 0.5;
+    ctx.globalAlpha = 0.8;
     ctx.filter = `blur(${Math.max(1, Math.round(h * 0.15))}px)`;
     ctx.drawImage(solid(logo, w, h, dark ? '#000' : '#fff'), x, y);
     ctx.restore();

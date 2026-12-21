@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/pdf-thumbs.mjs && astro build && node scripts/strip-pdf-meta.mjs dist",
+    "build": "node scripts/pdf-thumbs.mjs && astro build && node scripts/strip-pdf-meta.mjs dist && node scripts/watermark.mjs dist",
     "preview": "astro preview"
   },
   "dependencies": {

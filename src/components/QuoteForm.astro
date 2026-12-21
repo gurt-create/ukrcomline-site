@@ -52,6 +52,13 @@ const formAttrs = key
         : <label>Напрям<select name="category" id="q-category"><option value="" selected hidden>Наприклад: Оптичні шафи, панелі та бокси</option>{topCategories.map((c) => <option>{c.name}</option>)}</select></label>}
       <label>Що потрібно<textarea name="message" id="q-message" placeholder="Наприклад: ODF Line 1U, 10 шт., 24 SC/APC"></textarea></label>
       <button class="btn red" type="submit">Надіслати запит</button>
+      <div class="qf-ok" role="status" tabindex="-1" hidden>
+        <svg class="qf-ok-ic" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2ea44f" /><path d="M14 24.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <h3>Запит надіслано</h3>
+        <p>Дякуємо<span class="qf-ok-name"></span>! Ми отримали ваш запит. Менеджер зв'яжеться з вами найближчим часом<span class="qf-ok-phone"></span>.</p>
+        <p class="qf-ok-note">Якщо питання термінове, телефонуйте: <a href={`tel:${site.phoneHref}`}>{site.phone}</a></p>
+        <button class="qf-again" type="button">Надіслати ще один запит</button>
+      </div>
       <p class="qf-err" role="alert" hidden>Не вдалося надіслати запит. Спробуйте ще раз або зателефонуйте: <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.</p>
     </form>
   </div>
@@ -73,7 +80,22 @@ const formAttrs = key
         } catch { return false; }
       }));
       if (!sent.some(Boolean)) throw new Error('not sent');
-      location.href = '/thanks/';
+      // Show a clear "sent" message in place of the form, on the same page.
+      const ok = f.querySelector<HTMLElement>('.qf-ok')!;
+      const name = (f.querySelector<HTMLInputElement>('[name=name]')?.value || '').trim();
+      const phone = (f.querySelector<HTMLInputElement>('[name=phone]')?.value || '').trim();
+      ok.querySelector('.qf-ok-name')!.textContent = name ? `, ${name}` : '';
+      ok.querySelector('.qf-ok-phone')!.textContent = phone ? ` за номером ${phone}` : '';
+      f.reset(); btn.disabled = false;
+      f.classList.add('sent'); ok.hidden = false;
+      const r = ok.getBoundingClientRect();
+      if (r.top < 80 || r.bottom > innerHeight) ok.scrollIntoView({ block: 'center' });
+      ok.focus({ preventScroll: true });
     } catch { err.hidden = false; btn.disabled = false; }
+  }));
+  document.querySelectorAll<HTMLButtonElement>('.qf-again').forEach((b) => b.addEventListener('click', () => {
+    const f = b.closest('form')!;
+    f.classList.remove('sent'); f.querySelector<HTMLElement>('.qf-ok')!.hidden = true;
+    f.querySelector<HTMLInputElement>('[name=name]')?.focus();
   }));
 </script>

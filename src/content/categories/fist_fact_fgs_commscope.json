@@ -1,7 +1,7 @@
 {
   "name": "FIST, FACT, FGS CommScope",
   "slug": "fist_fact_fgs_commscope",
-  "main": true,
+  "main": false,
   "image": "/media/2022/09/FIST_FACT_FGS-270х270.jpg",
   "cardText": "",
   "description": "",

@@ -2,9 +2,11 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import QuoteForm from '../components/QuoteForm.astro';
+import seo from '../data/seo.json';
+import form from '../data/form.json';
 import { site } from '../lib/site';
 ---
-<Base title="Контакти" description={`Контакти Укрком Лайн: ${site.phone}, ${site.email}. Офіс: м. Київ, ${site.office.street}. Склад: м. Київ, ${site.warehouse.street}.`}>
-  <PageHead title="Контакти" crumbs={[{ label: 'Контакти' }]} />
-  <QuoteForm title="Зв'яжіться з нами" />
+<Base title={seo.contacts.title} description={seo.contacts.description || `Контакти Укрком Лайн: ${site.phone}, ${site.email}. Офіс: м. Київ, ${site.office.street}. Склад: м. Київ, ${site.warehouse.street}.`}>
+  <PageHead title={seo.contacts.title} lead={seo.contacts.lead || undefined} crumbs={[{ label: seo.contacts.title }]} />
+  <QuoteForm title={form.contactsTitle} />
 </Base>

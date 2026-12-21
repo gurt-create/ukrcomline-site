@@ -1,0 +1,24 @@
+{
+  "nav": [
+    {
+      "label": "Каталог продукції",
+      "href": "/catalog/"
+    },
+    {
+      "label": "Про компанію",
+      "href": "/about/"
+    },
+    {
+      "label": "Фотогалерея",
+      "href": "/install-examples/"
+    },
+    {
+      "label": "Документація",
+      "href": "/docs/"
+    },
+    {
+      "label": "Контакти",
+      "href": "/contacts/"
+    }
+  ]
+}

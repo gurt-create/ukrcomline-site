@@ -18,6 +18,89 @@ media_folder: public/media
 public_folder: /media
 
 collections:
+  - name: menuCategories
+    label: 'Каталог: меню категорій'
+    label_singular: Категорію
+    description: 'Лише головні категорії: пункти випадного меню «Каталог продукції» і картки на сторінці «Каталог». Порядок: кнопка «Змінити порядок». Щоб додати нову, створіть категорію в «Каталог: категорії» і поставте позначку «Головна категорія»; щоб прибрати з меню, зніміть її.'
+    folder: src/content/categories
+    format: json
+    extension: json
+    create: false
+    delete: false
+    identifier_field: name
+    slug: '{{fields.slug}}'
+    summary: '{{name}}'
+    filter: { field: main, value: true }
+    reorder: { key: order }
+    fields: &categoryFields
+      - { name: name, label: Назва, widget: string }
+      - { name: brand, label: 'Головний фільтр (окремий виділений ряд кнопок над іншими фільтрами в батьківській категорії, напр. «Виробництво» або «Спосіб прокладання»)', widget: boolean, required: false, default: false }
+      - { name: label, label: 'Коротка назва для кнопки (необовʼязково)', widget: string, required: false }
+      - { name: brandsTitle, label: 'Підпис виділеного ряду фільтрів (за замовчуванням «Виробництво:»)', hint: 'Для батьківської категорії: напр. «Спосіб прокладання:».', widget: string, required: false }
+      - { name: logo, label: 'Логотип виробника (SVG/PNG)', hint: 'Невеликий значок у верхньому лівому куті фото всіх товарів цієї категорії та її підкатегорій (картки й сторінки товару).', widget: image, required: false }
+      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Якщо змінити, підкатегорії й товари залишаться на місці, а стара адреса перенаправлятиме на нову.' }
+      - { name: main, label: 'Головна категорія (картка на сторінці «Каталог» і пункт випадного меню «Каталог продукції»)', widget: boolean, default: false, required: false }
+      - { name: image, label: 'Фото (на картці в каталозі)', widget: image, required: false }
+      - { name: icon, label: 'Піктограма (SVG)', hint: 'Лінійна іконка 48×48 у фірмовому стилі. Якщо задана, на картці головної категорії показується замість фото, а також у випадному меню «Каталог продукції». Готові файли: /media/icons/categories/.', widget: image, required: false }
+      - { name: cardText, label: 'Текст на картці в каталозі', hint: 'Коротко, 1–2 речення. Якщо порожньо, на картці показуються назви підкатегорій.', widget: text, required: false }
+      - { name: description, label: 'Опис (на сторінці категорії)', widget: markdown, required: false }
+      - name: subcategories
+        label: 'Підкатегорії'
+        hint: 'Додати: кнопка «Додати» внизу списку (можна вибрати наявну або створити нову). Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати: кнопка «Редагувати» під назвою.'
+        widget: list
+        required: false
+        field: { name: category, label: Підкатегорія, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: ["{{name}}{{info}}"] }
+      - { name: subcategoryCards, label: 'Показувати лише картки підкатегорій', hint: 'Якщо увімкнено, на сторінці категорії видно лише картки підкатегорій, без переліку всіх товарів у них.', widget: boolean, default: false, required: false }
+      - name: related
+        label: "Пов'язані розділи"
+        hint: 'Розділи з інших частин каталогу, які варто показати й тут: картками над товарами. Наприклад, у ЦОД – патчкорди MPO/MTP. Сам розділ лишається на своєму місці.'
+        widget: list
+        required: false
+        field: { name: category, label: Розділ, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: ["{{name}}{{info}}"] }
+      - { name: relatedLast, label: "Пов'язані розділи в кінці", hint: "Якщо увімкнено, картки пов'язаних розділів стоять після всіх товарів. Якщо ні, першими.", widget: boolean, default: false, required: false }
+      - name: jumps
+        label: 'Плашки «Корисно знати» (переходи до тексту)'
+        hint: 'Кнопки під рядом «Виробництво», які ведуть одразу до розділу опису нижче (заголовок «## …»). Корисно, коли товарів багато і до тексту треба довго гортати.'
+        widget: list
+        required: false
+        summary: '{{fields.label}}'
+        fields:
+          - { name: label, label: 'Напис на кнопці', hint: 'Коротко, напр. «Як розпінувати кабель». Якщо порожньо, береться текст заголовка.', widget: string, required: false }
+          - { name: heading, label: 'Заголовок розділу в описі', hint: 'Текст заголовка «## …» з опису (достатньо початку). Якщо такого заголовка немає, кнопка не показується.', widget: string }
+      - name: products
+        label: 'Товари в категорії'
+        hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати товар: кнопка «Редагувати» під назвою.'
+        widget: list
+        required: false
+        field: { name: product, label: Товар, widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name, sku], display_fields: [name] }
+      - { name: seoTitle, label: 'Заголовок для Google (необовʼязково)', hint: 'Назва вкладки браузера і посилання в Google. «| Укрком Лайн» додається автоматично. Якщо порожньо, береться назва.', widget: string, required: false }
+      - { name: seoDescription, label: 'Опис для Google (необовʼязково, до 160 символів)', hint: 'Текст під посиланням у пошуку. Якщо порожньо, складається автоматично з опису.', widget: text, required: false }
+      - { name: order, widget: hidden, default: 999 }
+      - { name: info, widget: hidden, default: '' }
+
+  - name: categories
+    label: 'Каталог: категорії'
+    label_singular: Категорію
+    description: 'Спочатку показано головні категорії ★ (картки каталогу), їх порядок: кнопка «Змінити порядок». Підкатегорії й товари кожного розділу редагуються всередині категорії. Усі підкатегорії: Filter.'
+    folder: src/content/categories
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: '{{fields.slug}}'
+    summary: "{{main | ternary('★ ', '')}}{{name}}"
+    sortable_fields: [name]
+    view_filters:
+      default: main
+      filters:
+        - { name: main, label: 'Головні категорії (картки каталогу)', field: main, pattern: true }
+        - { name: sub, label: 'Підкатегорії', field: main, pattern: false }
+    reorder: { key: order, group: main }
+    view_groups:
+      - { name: main, label: 'Головна / підкатегорія', field: main }
+    fields: *categoryFields
+
   - name: products
     label: 'Каталог: товари'
     label_singular: Товар
@@ -88,72 +171,205 @@ collections:
           - { name: sku, label: Артикул, widget: string, required: false }
       - { name: variantsTitle, label: 'Заголовок таблиці модифікацій (якщо порожньо: «Модифікації <назва>»)', widget: string, required: false }
       - { name: variantsLabel, label: 'Назва першої колонки таблиці (якщо порожньо: «Марка»)', widget: string, required: false }
+      - { name: seoTitle, label: 'Заголовок для Google (необовʼязково)', hint: 'Назва вкладки браузера і посилання в Google. «| Укрком Лайн» додається автоматично. Якщо порожньо, береться назва.', widget: string, required: false }
+      - { name: seoDescription, label: 'Опис для Google (необовʼязково, до 160 символів)', hint: 'Текст під посиланням у пошуку. Якщо порожньо, складається автоматично з опису.', widget: text, required: false }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 
-  - name: categories
-    label: 'Каталог: категорії'
-    label_singular: Категорію
-    description: 'Спочатку показано головні категорії ★ (картки каталогу), їх порядок: кнопка «Reorder». Підкатегорії й товари кожного розділу редагуються всередині категорії. Усі підкатегорії: Filter.'
-    folder: src/content/categories
-    format: json
-    extension: json
-    create: true
-    delete: true
-    identifier_field: name
-    slug: '{{fields.slug}}'
-    summary: "{{main | ternary('★ ', '')}}{{name}}"
-    sortable_fields: [name]
-    view_filters:
-      default: main
-      filters:
-        - { name: main, label: 'Головні категорії (картки каталогу)', field: main, pattern: true }
-        - { name: sub, label: 'Підкатегорії', field: main, pattern: false }
-    reorder: { key: order, group: main }
-    view_groups:
-      - { name: main, label: 'Головна / підкатегорія', field: main }
-    fields:
-      - { name: name, label: Назва, widget: string }
-      - { name: brand, label: 'Головний фільтр (окремий виділений ряд кнопок над іншими фільтрами в батьківській категорії, напр. «Виробництво» або «Спосіб прокладання»)', widget: boolean, required: false, default: false }
-      - { name: label, label: 'Коротка назва для кнопки (необовʼязково)', widget: string, required: false }
-      - { name: brandsTitle, label: 'Підпис виділеного ряду фільтрів (за замовчуванням «Виробництво:»)', hint: 'Для батьківської категорії: напр. «Спосіб прокладання:».', widget: string, required: false }
-      - { name: logo, label: 'Логотип виробника (SVG/PNG)', hint: 'Невеликий значок у верхньому лівому куті фото всіх товарів цієї категорії та її підкатегорій (картки й сторінки товару).', widget: image, required: false }
-      - { name: slug, label: 'Адреса сторінки (бажано латиницею, через дефіс)', widget: string, pattern: ['^[^\s/?#A-Z]+$', 'Без пробілів, великих літер і символів / ? #'], hint: 'Буде /catalog/<адреса>/. Якщо змінити, підкатегорії й товари залишаться на місці, а стара адреса перенаправлятиме на нову.' }
-      - { name: main, label: 'Головна категорія (картка на сторінці «Каталог»)', widget: boolean, default: false, required: false }
-      - { name: image, label: 'Фото (на картці в каталозі)', widget: image, required: false }
-      - { name: icon, label: 'Піктограма (SVG)', hint: 'Лінійна іконка 48×48 у фірмовому стилі. Якщо задана, на картці головної категорії показується замість фото, а також у випадному меню «Каталог продукції». Готові файли: /media/icons/categories/.', widget: image, required: false }
-      - { name: cardText, label: 'Текст на картці в каталозі', hint: 'Коротко, 1–2 речення. Якщо порожньо, на картці показуються назви підкатегорій.', widget: text, required: false }
-      - { name: description, label: 'Опис (на сторінці категорії)', widget: markdown, required: false }
-      - name: subcategories
-        label: 'Підкатегорії'
-        hint: 'Додати: кнопка «Додати» внизу списку (можна вибрати наявну або створити нову). Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати: кнопка «Редагувати» під назвою.'
-        widget: list
-        required: false
-        field: { name: category, label: Підкатегорія, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: ["{{name}}{{info}}"] }
-      - { name: subcategoryCards, label: 'Показувати лише картки підкатегорій', hint: 'Якщо увімкнено, на сторінці категорії видно лише картки підкатегорій, без переліку всіх товарів у них.', widget: boolean, default: false, required: false }
-      - name: related
-        label: "Пов'язані розділи"
-        hint: 'Розділи з інших частин каталогу, які варто показати й тут: картками над товарами. Наприклад, у ЦОД – патчкорди MPO/MTP. Сам розділ лишається на своєму місці.'
-        widget: list
-        required: false
-        field: { name: category, label: Розділ, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: ["{{name}}{{info}}"] }
-      - { name: relatedLast, label: "Пов'язані розділи в кінці", hint: "Якщо увімкнено, картки пов'язаних розділів стоять після всіх товарів. Якщо ні, першими.", widget: boolean, default: false, required: false }
-      - name: jumps
-        label: 'Плашки «Корисно знати» (переходи до тексту)'
-        hint: 'Кнопки під рядом «Виробництво», які ведуть одразу до розділу опису нижче (заголовок «## …»). Корисно, коли товарів багато і до тексту треба довго гортати.'
-        widget: list
-        required: false
-        summary: '{{fields.label}}'
+  - name: pages
+    label: Сторінки та контакти
+    files:
+      - name: site
+        label: Контакти та загальне
+        file: src/data/site.json
         fields:
-          - { name: label, label: 'Напис на кнопці', hint: 'Коротко, напр. «Як розпінувати кабель». Якщо порожньо, береться текст заголовка.', widget: string, required: false }
-          - { name: heading, label: 'Заголовок розділу в описі', hint: 'Текст заголовка «## …» з опису (достатньо початку). Якщо такого заголовка немає, кнопка не показується.', widget: string }
-      - name: products
-        label: 'Товари в категорії'
-        hint: 'Додати: кнопка «Додати» внизу списку. Порядок: перетягніть або стрілки ↑ ↓. Прибрати: ×. Редагувати товар: кнопка «Редагувати» під назвою.'
-        widget: list
-        required: false
-        field: { name: product, label: Товар, widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name, sku], display_fields: [name] }
-      - { name: order, widget: hidden, default: 999 }
-      - { name: info, widget: hidden, default: '' }
+          - { name: name, label: Назва компанії, widget: string }
+          - { name: tagline, label: Підпис під логотипом, widget: string }
+          - { name: description, label: Опис для Google (до 160 символів), widget: text }
+          - { name: phone, label: Основний телефон, widget: string }
+          - { name: email, label: Основний email, widget: string }
+          - { name: formKey, label: 'Ключ Web3Forms для заявок з сайту', hint: 'Access Key з web3forms.com; заявка приходить на пошту, для якої створено ключ. Кілька ключів через кому = копія на кожну пошту. Порожньо: заявки зберігаються в Netlify Forms.', widget: string, required: false }
+          - name: people
+            label: Менеджери
+            widget: list
+            fields:
+              - { name: name, label: Ім'я, widget: string }
+              - { name: phone, label: Телефон, widget: string }
+              - { name: email, label: Email, widget: string }
+          - name: office
+            label: Офіс
+            widget: object
+            fields:
+              - { name: label, label: Підпис, widget: string }
+              - { name: postal, label: Індекс, widget: string }
+              - { name: city, label: Місто, widget: string }
+              - { name: street, label: Вулиця, widget: string }
+          - name: warehouse
+            label: Склад
+            widget: object
+            fields:
+              - { name: label, label: Підпис, widget: string }
+              - { name: postal, label: Індекс, widget: string }
+              - { name: city, label: Місто, widget: string }
+              - { name: street, label: Вулиця, widget: string }
+          - name: social
+            label: Соцмережі
+            widget: list
+            hint: 'Значки у футері. Порядок: перетягніть.'
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Мережа, widget: select, options: [Facebook, Instagram, LinkedIn, Telegram, YouTube, Viber, TikTok] }
+              - { name: href, label: Посилання, widget: string }
+          - { name: url, label: Адреса сайту, widget: hidden }
+          - { name: enUrl, label: Англійська версія, widget: string, required: false, hint: "Адреса англійської версії. Порожнє поле = посилання EN не показується." }
+      - name: home
+        label: Головна сторінка
+        file: src/data/home.json
+        fields:
+          - { name: heroTitle, label: Головний заголовок, widget: string }
+          - { name: heroLead, label: Текст під заголовком, widget: text }
+          - { name: heroButton, label: 'Червона кнопка у верхньому блоці', widget: string }
+          - { name: catalogButton, label: 'Друга кнопка (веде в каталог)', widget: string }
+          - { name: factPlace, label: 'Третя цифра у верхньому блоці: велике слово', hint: 'Дві перші (кількість напрямів і позицій) рахуються автоматично. Порожньо: третьої немає.', widget: string, required: false }
+          - { name: factPlaceText, label: 'Третя цифра: підпис', widget: string, required: false }
+          - { name: audienceTitle, label: 'Блок «Для кого»: заголовок', widget: string }
+          - { name: audienceText, label: 'Блок «Для кого»: текст', widget: text }
+          - { name: audience, label: 'Блок «Для кого»: замовники', widget: list }
+          - { name: catalogTitle, label: Заголовок каталогу, widget: string }
+          - { name: catalogNote, label: Підпис біля каталогу, widget: text }
+          - { name: featureTitle, label: 'Товар-акцент: заголовок', widget: string }
+          - { name: featureText, label: 'Товар-акцент: текст', widget: text }
+          - name: featureSpecs
+            label: 'Товар-акцент: характеристики'
+            widget: list
+            fields:
+              - { name: label, label: Параметр, widget: string }
+              - { name: value, label: Значення, widget: string }
+          - { name: featureImage, label: 'Товар-акцент: фото', widget: image }
+          - { name: featureImageAlt, label: 'Товар-акцент: опис фото (для Google і незрячих)', widget: string }
+          - { name: featureProduct, label: 'Товар-акцент: товар', widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name], display_fields: [name] }
+          - { name: patchShow, label: 'Блок розділу під товаром-акцентом: показувати', widget: boolean, default: true, required: false }
+          - { name: patchCategory, label: 'Блок розділу: який розділ', hint: 'Показуються картки його підкатегорій.', widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false }
+          - { name: patchTitle, label: 'Блок розділу: заголовок', hint: 'Порожньо: назва розділу.', widget: string, required: false }
+          - { name: patchText, label: 'Блок розділу: текст', widget: text, required: false }
+          - { name: patchLink, label: 'Блок розділу: посилання на весь розділ', hint: 'Напр. «Весь розділ →». Порожньо: без посилання.', widget: string, required: false }
+          - { name: whyTitle, label: 'Переваги: заголовок', widget: string }
+          - name: why
+            label: Переваги
+            widget: list
+            fields:
+              - { name: title, label: Заголовок, widget: string }
+              - { name: text, label: Текст, widget: text }
+      - name: about
+        label: Про компанію
+        file: src/data/about.json
+        fields:
+          - { name: heading, label: 'Заголовок ліворуч від тексту', widget: string, required: false }
+          - { name: text, label: Текст, widget: markdown }
+          - { name: image, label: Фото, widget: image, required: false }
+          - { name: imageAlt, label: 'Опис фото (для Google і незрячих)', widget: string, required: false }
+          - { name: imageCaption, label: Підпис під фото, widget: string, required: false }
+          - { name: customersTitle, label: 'Заголовок блоку замовників', hint: 'Самі замовники беруться з «Головна сторінка» → «Для кого».', widget: string, required: false }
+      - name: docs
+        label: Технічна документація
+        file: src/data/docs.json
+        fields:
+          - name: docs
+            label: Документи
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: title, label: Назва, widget: text }
+              - { name: thumb, label: Мініатюра, widget: image }
+              - { name: file, label: 'Файл (зображення або PDF)', widget: file }
+      - name: menu
+        label: Меню в шапці
+        file: src/data/menu.json
+        description: 'Випадний список під «Каталог продукції» складається з головних категорій каталогу: «Каталог: категорії» → позначка «Головна категорія», порядок кнопкою «Змінити порядок», значок у полі «Піктограма».'
+        fields:
+          - name: nav
+            label: Пункти меню
+            label_singular: Пункт
+            widget: list
+            summary: '{{fields.label}} — {{fields.href}}'
+            hint: 'Порядок: перетягніть. Пункт з адресою /catalog/ має випадний список головних категорій (вони редагуються в «Каталог: категорії»). Кнопка EN додається окремо (Контакти та загальне).'
+            fields:
+              - { name: label, label: Напис, widget: string }
+              - { name: href, label: 'Адреса (напр. /docs/ або повне посилання https://…)', widget: string }
+      - name: form
+        label: Форма запиту
+        file: src/data/form.json
+        description: 'Тексти форми внизу сторінок, повідомлення після відправки і сторінки подяки. Куди приходять заявки: «Контакти та загальне» → ключ Web3Forms.'
+        fields:
+          - { name: title, label: 'Заголовок форми (більшість сторінок)', widget: string }
+          - { name: productTitle, label: 'Заголовок форми на сторінці товару', widget: string }
+          - { name: contactsTitle, label: 'Заголовок форми на сторінці «Контакти»', widget: string }
+          - { name: lead, label: Текст під заголовком, widget: text, required: false }
+          - { name: salesLabel, label: 'Підпис над основним телефоном', widget: string }
+          - { name: nameLabel, label: 'Поле: імʼя', widget: string }
+          - { name: companyLabel, label: 'Поле: компанія', widget: string }
+          - { name: phoneLabel, label: 'Поле: телефон', widget: string }
+          - { name: emailLabel, label: 'Поле: email', widget: string }
+          - { name: productLabel, label: 'Поле: товар (на сторінці товару)', widget: string }
+          - { name: categoryLabel, label: 'Поле: напрям (список розділів)', widget: string }
+          - { name: categoryPlaceholder, label: 'Напрям: підказка в порожньому полі', widget: string, required: false }
+          - { name: messageLabel, label: 'Поле: що потрібно', widget: string }
+          - { name: messagePlaceholder, label: 'Що потрібно: підказка в порожньому полі', widget: string, required: false }
+          - { name: button, label: Кнопка відправки, widget: string }
+          - { name: okTitle, label: 'Після відправки: заголовок', widget: string }
+          - { name: okThanks, label: 'Після відправки: подяка', hint: 'Після неї автоматично йде «, <імʼя>!».', widget: string }
+          - { name: okText, label: 'Після відправки: текст', hint: 'Наприкінці автоматично додається « за номером <телефон>.»', widget: text }
+          - { name: urgent, label: 'Рядок перед телефоном («Якщо питання термінове…»)', widget: string }
+          - { name: again, label: 'Кнопка «Надіслати ще один запит»', widget: string }
+          - { name: error, label: 'Помилка відправки (перед телефоном)', widget: text }
+          - { name: thanksTitle, label: 'Сторінка подяки: заголовок', hint: 'Сторінка /thanks/ відкривається, лише якщо заявки йдуть через Netlify Forms.', widget: string }
+          - { name: thanksText, label: 'Сторінка подяки: текст', hint: 'Після нього автоматично йде рядок «Якщо питання термінове…» з телефоном.', widget: text }
+          - { name: thanksButton, label: 'Сторінка подяки: кнопка', widget: string }
+      - name: seo
+        label: Заголовки й описи сторінок (Google)
+        file: src/data/seo.json
+        description: 'Для товарів і категорій такі поля є в самому товарі чи категорії. Опис головної: «Контакти та загальне» → «Опис для Google».'
+        fields:
+          - { name: homeTitle, label: 'Головна: заголовок вкладки й посилання в Google', widget: string }
+          - name: catalog
+            label: 'Каталог'
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: 'Заголовок сторінки (і вкладки браузера)', widget: string }
+              - { name: description, label: 'Опис для Google (до 160 символів)', hint: 'Порожньо: загальний опис сайту.', widget: text, required: false }
+              - { name: lead, label: 'Текст під заголовком', widget: text, required: false }
+          - name: about
+            label: 'Про компанію'
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: 'Заголовок сторінки (і вкладки браузера)', widget: string }
+              - { name: description, label: 'Опис для Google (до 160 символів)', hint: 'Порожньо: загальний опис сайту.', widget: text, required: false }
+              - { name: lead, label: 'Текст під заголовком', widget: text, required: false }
+          - name: gallery
+            label: 'Фотогалерея'
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: 'Заголовок сторінки (і вкладки браузера)', widget: string }
+              - { name: description, label: 'Опис для Google (до 160 символів)', hint: 'Порожньо: загальний опис сайту.', widget: text, required: false }
+              - { name: lead, label: 'Текст під заголовком', widget: text, required: false }
+          - name: docs
+            label: 'Документація'
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: 'Заголовок сторінки (і вкладки браузера)', widget: string }
+              - { name: description, label: 'Опис для Google (до 160 символів)', hint: 'Порожньо: загальний опис сайту.', widget: text, required: false }
+              - { name: lead, label: 'Текст під заголовком', widget: text, required: false }
+          - name: contacts
+            label: 'Контакти'
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: 'Заголовок сторінки (і вкладки браузера)', widget: string }
+              - { name: description, label: 'Опис для Google (до 160 символів)', hint: 'Порожньо: загальний опис сайту або автоматичний з контактів.', widget: text, required: false }
+              - { name: lead, label: 'Текст під заголовком', widget: text, required: false }
 
   - name: documents
     label: Документація (PDF)
@@ -175,7 +391,7 @@ collections:
       - { name: code, label: 'Код для адреси (латиницею, через дефіс, напр. odf-line-1u-install)', hint: 'Адреса сторінки: /docs/<код>/. Задається один раз: після друку QR-коду не змінюйте, а якщо зміните, адреса все одно залишиться старою.', widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Лише малі латинські літери, цифри і дефіси'] }
       - { name: file, label: 'Файл PDF', hint: 'Щоб оновити документ, просто завантажте новий PDF сюди: адреса сторінки і QR-код не зміняться.', widget: file, accept: application/pdf }
       - { name: description, label: "Опис (необов'язково)", widget: markdown, required: false }
-      - { name: product, label: "Товар (необов'язково)", widget: relation, collection: products, value_field: slug, search_fields: [name, sku], display_fields: [name], required: false }
+      - { name: product, label: "Товар (необов'язково)", hint: 'Документ зʼявиться в розділі «Документація» на сторінці цього товару.', widget: relation, collection: products, value_field: '{{slug}}', search_fields: [name, sku], display_fields: [name], required: false }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
 
   - name: docgroups
@@ -219,97 +435,3 @@ collections:
       - { name: text, label: Текст, widget: markdown, required: false }
       - { name: photos, label: Фото, widget: list, field: { name: photo, label: Фото, widget: image } }
       - { name: order, label: 'Порядок (менше число вище)', widget: number, value_type: int, default: 0, required: false }
-
-  - name: pages
-    label: Сторінки та контакти
-    files:
-      - name: site
-        label: Контакти та загальне
-        file: src/data/site.json
-        fields:
-          - { name: name, label: Назва компанії, widget: string }
-          - { name: tagline, label: Підпис під логотипом, widget: string }
-          - { name: description, label: Опис для Google (до 160 символів), widget: text }
-          - { name: phone, label: Основний телефон, widget: string }
-          - { name: email, label: Основний email, widget: string }
-          - { name: formKey, label: 'Ключ Web3Forms для заявок з сайту', hint: 'Access Key з web3forms.com; заявка приходить на пошту, для якої створено ключ. Кілька ключів через кому = копія на кожну пошту. Порожньо: заявки зберігаються в Netlify Forms.', widget: string, required: false }
-          - name: people
-            label: Менеджери
-            widget: list
-            fields:
-              - { name: name, label: Ім'я, widget: string }
-              - { name: phone, label: Телефон, widget: string }
-              - { name: email, label: Email, widget: string }
-          - name: office
-            label: Офіс
-            widget: object
-            fields:
-              - { name: label, label: Підпис, widget: string }
-              - { name: postal, label: Індекс, widget: string }
-              - { name: city, label: Місто, widget: string }
-              - { name: street, label: Вулиця, widget: string }
-          - name: warehouse
-            label: Склад
-            widget: object
-            fields:
-              - { name: label, label: Підпис, widget: string }
-              - { name: postal, label: Індекс, widget: string }
-              - { name: city, label: Місто, widget: string }
-              - { name: street, label: Вулиця, widget: string }
-          - name: social
-            label: Соцмережі
-            widget: list
-            fields:
-              - { name: name, label: Назва, widget: string }
-              - { name: href, label: Посилання, widget: string }
-          - { name: url, label: Адреса сайту, widget: hidden }
-          - { name: enUrl, label: Англійська версія, widget: string, required: false, hint: "Адреса англійської версії. Порожнє поле = посилання EN не показується." }
-      - name: home
-        label: Головна сторінка
-        file: src/data/home.json
-        fields:
-          - { name: heroTitle, label: Головний заголовок, widget: string }
-          - { name: heroLead, label: Текст під заголовком, widget: text }
-          - { name: audienceTitle, label: 'Блок «Для кого»: заголовок', widget: string }
-          - { name: audienceText, label: 'Блок «Для кого»: текст', widget: text }
-          - { name: audience, label: 'Блок «Для кого»: замовники', widget: list }
-          - { name: catalogNote, label: Підпис біля каталогу, widget: text }
-          - { name: featureTitle, label: 'Товар-акцент: заголовок', widget: string }
-          - { name: featureText, label: 'Товар-акцент: текст', widget: text }
-          - name: featureSpecs
-            label: 'Товар-акцент: характеристики'
-            widget: list
-            fields:
-              - { name: label, label: Параметр, widget: string }
-              - { name: value, label: Значення, widget: string }
-          - { name: featureImage, label: 'Товар-акцент: фото', widget: image }
-          - { name: featureImageAlt, label: 'Товар-акцент: опис фото (для Google і незрячих)', widget: string }
-          - { name: featureProduct, label: 'Товар-акцент: товар', widget: relation, collection: products, value_field: slug, search_fields: [name], display_fields: [name] }
-          - { name: whyTitle, label: 'Переваги: заголовок', widget: string }
-          - name: why
-            label: Переваги
-            widget: list
-            fields:
-              - { name: title, label: Заголовок, widget: string }
-              - { name: text, label: Текст, widget: text }
-      - name: about
-        label: Про компанію
-        file: src/data/about.json
-        fields:
-          - { name: heading, label: 'Заголовок ліворуч від тексту', widget: string, required: false }
-          - { name: text, label: Текст, widget: markdown }
-          - { name: image, label: Фото, widget: image, required: false }
-          - { name: imageAlt, label: 'Опис фото (для Google і незрячих)', widget: string, required: false }
-          - { name: imageCaption, label: Підпис під фото, widget: string, required: false }
-      - name: docs
-        label: Технічна документація
-        file: src/data/docs.json
-        fields:
-          - name: docs
-            label: Документи
-            widget: list
-            summary: '{{fields.title}}'
-            fields:
-              - { name: title, label: Назва, widget: text }
-              - { name: thumb, label: Мініатюра, widget: image }
-              - { name: file, label: 'Файл (зображення або PDF)', widget: file }

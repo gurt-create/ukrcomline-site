@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import form from '../data/form.json';
 import { site } from '../lib/site';
 ---
-<Base title="Запит надіслано" noindex>
-  <PageHead title="Запит надіслано" lead={`Дякуємо! Ми отримали ваш запит. Менеджер зв'яжеться з вами найближчим часом. Якщо питання термінове, телефонуйте ${site.phone}.`} />
-  <section class="band"><div class="wrap cta"><a class="btn ghost" href="/">Повернутися на сайт</a></div></section>
+<Base title={form.thanksTitle} noindex>
+  <PageHead title={form.thanksTitle} lead={`${form.thanksText} ${form.urgent} ${site.phone}.`} />
+  <section class="band"><div class="wrap cta"><a class="btn ghost" href="/">{form.thanksButton}</a></div></section>
 </Base>

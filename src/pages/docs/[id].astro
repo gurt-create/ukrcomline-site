@@ -8,7 +8,7 @@ export function getStaticPaths() {
   return documents.map((d) => ({ params: { id: d.id }, props: { d } }));
 }
 const { d } = Astro.props as { d: Document };
-const product = d.product ? products.find((p) => p.slug === d.product) : undefined;
+const product = d.product ? (products.find((p) => p.id === d.product) || products.find((p) => p.slug === d.product)) : undefined;
 const fileName = decodeURIComponent(d.file.split('/').pop() || 'document.pdf');
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---

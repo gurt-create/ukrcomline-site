@@ -4,10 +4,11 @@ import PageHead from '../../components/PageHead.astro';
 import Card from '../../components/Card.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
 import { installs } from '../../lib/content';
+import seo from '../../data/seo.json';
 import { plain } from '../../lib/md';
 ---
-<Base title="Фотогалерея" description="Фотогалерея: монтаж обладнання CommScope, KRONE, QDF, FIST, Lightrax, FiberGuide в автозалах операторів і на мережах FTTx.">
-  <PageHead title="Фотогалерея" lead="Реальні об'єкти, де встановлено обладнання, яке ми постачаємо." crumbs={[{ label: 'Фотогалерея' }]} />
+<Base title={seo.gallery.title} description={seo.gallery.description || undefined}>
+  <PageHead title={seo.gallery.title} lead={seo.gallery.lead || undefined} crumbs={[{ label: seo.gallery.title }]} />
   <section class="band">
     <div class="wrap grid">
       {installs.map((i) => <Card href={`/install/${i.slug}/`} title={i.title} image={i.cover} text={plain(i.text).slice(0, 120)} meta={`${i.photos.length} фото`} cta="Дивитись →" />)}

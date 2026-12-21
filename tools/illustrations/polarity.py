@@ -155,9 +155,67 @@ def mpo(kind):
     return svg(W, H, "".join(b), title)
 
 
+def duplex_loop():
+    """A-B duplex cord bent into a loop, both connector end faces towards the viewer.
+    The fibres run side by side without crossing, yet A of one end lands in B of the other."""
+    W, H = 660, 420
+    fy, fh, d = 328, 40, 16           # face bottom, face height, depth offset
+    w, gap = 42, 10
+    ends = {1: 190, 2: 470}           # duplex centre x
+    def pos(c):                       # A, B face left x
+        return c - gap / 2 - w, c + gap / 2
+    b = []
+    # fibres first, behind boots
+    (a1, b1), (a2, b2) = pos(ends[1]), pos(ends[2])
+    fx = lambda x: x + w / 2 + d / 2
+    y0 = fy - fh - d - 72
+    cx = (fx(a1) + fx(b2)) / 2
+    def arch(xl, xr, col):
+        r = (xr - xl) / 2
+        dd = f"M{xl},{fy - fh - d / 2} L{xl},{y0} A{r},{r} 0 0 1 {xr},{y0} L{xr},{fy - fh - d / 2}"
+        return (f'<path d="{dd}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="10" stroke-linecap="round"/>'
+                f'<path d="{dd}" fill="none" stroke="{col}" stroke-width="7" stroke-linecap="round"/>')
+    b.append(arch(fx(a1), fx(b2), FIB_A))   # outer: A of end 1 -> B of end 2
+    b.append(arch(fx(b1), fx(a2), FIB_B))   # inner: B of end 1 -> A of end 2
+    for n, c in ends.items():
+        xa, xb = pos(c)
+        top = fy - fh
+        # duplex clip behind housings
+        b.append(f'<polygon points="{xa - 6 + d * .4},{top - d * .4} {xb + w + 6 + d * .4},{top - d * .4} {xb + w + 6 + d * .9},{top - d * .9 - 10} {xa - 6 + d * .9},{top - d * .9 - 10}" fill="{CLIP}" stroke="#9aa8b8" stroke-width="1.5"/>')
+        for x, letter, col in ((xa, "A", FIB_A), (xb, "B", FIB_B)):
+            bx = x + w / 2 + d / 2
+            # boot
+            b.append(f'<polygon points="{bx - 12},{top - d / 2} {bx + 12},{top - d / 2} {bx + 6},{y0 + 4} {bx - 6},{y0 + 4}" fill="{HOUSING}"/>')
+            for k in range(4):
+                yy = top - d / 2 - 14 - k * 14
+                hw = 11 - k * 1.3
+                b.append(f'<line x1="{bx - hw}" y1="{yy}" x2="{bx + hw}" y2="{yy}" stroke="#000" stroke-opacity=".2" stroke-width="2"/>')
+            # top face, side face, front face
+            b.append(f'<polygon points="{x},{top} {x + w},{top} {x + w + d},{top - d} {x + d},{top - d}" fill="#5b8be0"/>')
+            b.append(f'<polygon points="{x + w},{top} {x + w + d},{top - d} {x + w + d},{fy - d} {x + w},{fy}" fill="#1f4f9e"/>')
+            b.append(f'<rect x="{x}" y="{top}" width="{w}" height="{fh}" fill="{HOUSING}"/>')
+            # latch on top
+            b.append(f'<polygon points="{x + 12},{top - 2} {x + w - 12},{top - 2} {x + w - 12 + d * .7},{top - d * .7 - 12} {x + 12 + d * .7},{top - d * .7 - 12}" fill="{HOUSING}" stroke="#1f4f9e" stroke-width="1.5"/>')
+            # ferrule end-on with the fibre core coloured
+            fcx, fcy = x + w / 2, top + fh / 2
+            b.append(f'<circle cx="{fcx}" cy="{fcy}" r="11" fill="{FERRULE}" stroke="#b9b2a2" stroke-width="1.5"/>')
+            b.append(f'<circle cx="{fcx}" cy="{fcy}" r="4.5" fill="{col if n == 1 else (FIB_B if letter == "A" else FIB_A)}" stroke="{INK}" stroke-width="1"/>')
+            b.append(badge(fcx, fy + 26, letter))
+            b.append(text(fcx, fy + 60, "Tx" if letter == "A" else "Rx", 14, MUTE, 700))
+        b.append(text(c, fy + 86, f"Кінець {n}", 15, MUTE, 600))
+    mid_y = y0 - 10
+    b.append(text(cx, mid_y - 52, "Tx → Rx  ✓", 17, OK, 800))
+    b.append(text(cx, mid_y - 24, "A → B,  B → A", 18, INK, 800))
+    b.append(text(cx, mid_y + 4, "волокна не перехрещуються", 14, MUTE, 600))
+    title = ("Дуплексний патчкорд A–B, зігнутий петлею: обидва торці дивляться на нас, "
+             "волокна йдуть паралельно, але A одного кінця приходить у B іншого")
+    return svg(W, H, "".join(b), title)
+
+
 def main(out):
     files = {"polarnist-duplex-a-b.svg": duplex(True),
-             "polarnist-duplex-a-a.svg": duplex(False)}
+             "polarnist-duplex-a-a.svg": duplex(False),
+             "polarnist-duplex-a-b-petlia.svg": duplex_loop()}
     for k in "ABC":
         files[f"polarnist-mpo-{k.lower()}.svg"] = mpo(k)
     for name, s in files.items():

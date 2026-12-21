@@ -2,7 +2,7 @@
 backend:
   name: github
   repo: gurt-create/ukrcomline-site
-  branch: main
+  branch: claude/project-thread-qkgxgl # ТИМЧАСОВО для перегляду адмінки в попередньому перегляді PR 108; перед злиттям повернути main
   commit_messages:
     create: 'Адмінка: створено {{collection}} «{{slug}}»'
     update: 'Адмінка: оновлено {{collection}} «{{slug}}»'
@@ -113,7 +113,7 @@ collections:
     reorder: { key: order, group: main }
     view_groups:
       - { name: main, label: 'Головна / підкатегорія', field: main }
-    fields:
+    fields: &categoryFields
       - { name: name, label: Назва, widget: string }
       - { name: brand, label: 'Головний фільтр (окремий виділений ряд кнопок над іншими фільтрами в батьківській категорії, напр. «Виробництво» або «Спосіб прокладання»)', widget: boolean, required: false, default: false }
       - { name: label, label: 'Коротка назва для кнопки (необовʼязково)', widget: string, required: false }
@@ -159,6 +159,21 @@ collections:
       - { name: order, widget: hidden, default: 999 }
       - { name: info, widget: hidden, default: '' }
 
+  - name: menuCategories
+    label: 'Каталог: меню категорій'
+    label_singular: Категорію
+    description: 'Лише головні категорії: пункти випадного меню «Каталог продукції» і картки на сторінці «Каталог». Порядок: кнопка «Reorder». Щоб додати нову, створіть категорію в «Каталог: категорії» і поставте позначку «Головна категорія»; щоб прибрати з меню, зніміть її.'
+    folder: src/content/categories
+    format: json
+    extension: json
+    create: false
+    delete: false
+    identifier_field: name
+    slug: '{{fields.slug}}'
+    summary: '{{name}}'
+    filter: { field: main, value: true }
+    reorder: { key: order }
+    fields: *categoryFields
   - name: documents
     label: Документація (PDF)
     label_singular: Документ

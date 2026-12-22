@@ -26,6 +26,8 @@ const jumps = (cat.jumps || []).flatMap((j) => {
   const h = want && sections.find((x) => x.text.toLowerCase().startsWith(want));
   return h ? [{ label: (j.label || '').trim() || h.text, id: h.id }] : [];
 });
+// Larger article headings: a trial on one category before it goes to every page with «Корисно знати».
+const articles = cat.slug === 'patchkordy-vnutrishni' ? jumps.map((j) => j.id) : [];
 // Where the related cards go: first by default, or after all the products when relatedLast is on.
 const cut = cat.relatedLast ? items.length : 0;
 const itemsBefore = items.slice(0, cut);
@@ -61,7 +63,7 @@ const title = cat.seoTitle?.trim() || (products.some((p) => p.name.trim() === ca
       </div>}
       {!cardsOnly && items.length === 0 && <p class="mute">У цьому розділі поки немає позицій. Напишіть нам, і ми підберемо рішення.</p>}
       {/* Опис розділу йде після карток, щоб продукцію було видно одразу; текст лишається на сторінці для пошуковиків. */}
-      {cat.description && <div class="prose cat-about" set:html={mdAnchored(cat.description)} />}
+      {cat.description && <div class="prose cat-about" set:html={mdAnchored(cat.description, articles)} />}
     </div>
   </section>
   <QuoteForm />

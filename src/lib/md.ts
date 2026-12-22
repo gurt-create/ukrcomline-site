@@ -21,13 +21,9 @@ export const plural = (n: number, one: string, few: string, many: string) => {
 const UA: Record<string, string> = { а: 'a', б: 'b', в: 'v', г: 'h', ґ: 'g', д: 'd', е: 'e', є: 'ie', ж: 'zh', з: 'z', и: 'y', і: 'i', ї: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ь: '', ю: 'iu', я: 'ia', ы: 'y', э: 'e', ё: 'io', ъ: '' };
 export const anchor = (s: string) =>
   plain(s).toLowerCase().replace(/[’'ʼ`]/g, '').split('').map((ch) => UA[ch] ?? ch).join('').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-// Markdown with an id on every ## heading, so a page can link straight to a section of its text. Headings whose id is
-// in `articles` get the "art" class: they open a «Корисно знати» article and are set larger than the ones inside it.
-export const mdAnchored = (s?: string, articles: string[] = []) =>
-  md(s).replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner: string) => {
-    const id = anchor(inner);
-    return `<h2 id="${id}"${articles.includes(id) ? ' class="art"' : ''}>${inner}</h2>`;
-  });
+// Markdown with an id on every ## heading, so a page can link straight to a section of its text.
+export const mdAnchored = (s?: string) =>
+  md(s).replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner: string) => `<h2 id="${anchor(inner)}">${inner}</h2>`);
 // The ## headings of a Markdown text with their anchors.
 export const headings = (s = '') =>
   [...s.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)].map((m) => ({ text: plain(m[1]), id: anchor(m[1]) }));

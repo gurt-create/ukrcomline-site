@@ -17,3 +17,30 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Cross-Origin-Opener-Policy = "same-origin"
+
+# Short addresses printed as QR codes on box labels. The printed code never changes: to send people
+# elsewhere, edit "to". Do not delete or reuse a path that is already printed. 302, so browsers do not cache the old target.
+# q1 = patchcord label "Радіус згину", q2 = "Полярність", q3 = "Замовити ще", q4 = pigtail label.
+[[redirects]]
+  from = "/q1"
+  to = "/catalog/opticheskie-komponenty/?utm_source=qr&utm_medium=box&utm_campaign=patchkordy&utm_content=radius#radius-zhynu-optychnoho-volokna"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/q2"
+  to = "/catalog/patchkordy-vnutrishni/?utm_source=qr&utm_medium=box&utm_campaign=patchkordy&utm_content=poliarnist#poliarnist-dupleksnykh-patchkordiv"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/q3"
+  to = "/catalog/patchkordy-vnutrishni/?utm_source=qr&utm_medium=box&utm_campaign=patchkordy&utm_content=zamovyty#quote"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/q4"
+  to = "/catalog/opticheskie-komponenty/?utm_source=qr&utm_medium=box&utm_campaign=pigtejly&utm_content=radius#radius-zhynu-optychnoho-volokna"
+  status = 302
+  force = true

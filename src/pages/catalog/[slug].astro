@@ -61,7 +61,7 @@ const title = cat.seoTitle?.trim() || (products.some((p) => p.name.trim() === ca
       </div>}
       {!cardsOnly && items.length === 0 && <p class="mute">У цьому розділі поки немає позицій. Напишіть нам, і ми підберемо рішення.</p>}
       {/* Опис розділу йде після карток, щоб продукцію було видно одразу; текст лишається на сторінці для пошуковиків. */}
-      {cat.description && <div class="prose cat-about" set:html={mdAnchored(cat.description)} />}
+      {cat.description && <div class:list={['prose cat-about', { articles: jumps.length > 0 }]} set:html={mdAnchored(cat.description)} />}
     </div>
   </section>
   <QuoteForm />

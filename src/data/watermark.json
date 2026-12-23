@@ -1,7 +1,8 @@
 {
   "collections": ["installs"],
   "include": [
-    "/media/products/"
+    "/media/products/",
+    "/media/uploads/hilza-"
   ],
   "exclude": []
 }

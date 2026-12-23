@@ -55,6 +55,7 @@ const formAttrs = key
         : <label>{form.categoryLabel}<select name="category" id="q-category"><option value="" selected hidden>{form.categoryPlaceholder}</option>{topCategories.map((c) => <option>{c.name}</option>)}</select></label>}
       <label>{form.messageLabel}<textarea name="message" id="q-message" placeholder={form.messagePlaceholder}></textarea></label>
       <button class="btn red" type="submit">{form.button}</button>
+      <p class="qf-priv">{form.privacyText} <a href="/privacy/" target="_blank" rel="noopener">{form.privacyLink}</a>.</p>
       <div class="qf-ok" role="status" tabindex="-1" hidden>
         <svg class="qf-ok-ic" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2ea44f" /><path d="M14 24.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>
         <h3>{form.okTitle}</h3>

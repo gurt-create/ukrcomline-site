@@ -2,6 +2,7 @@
   "collections": ["installs"],
   "include": [
     "/media/products/",
+    "/media/2013/06/",
     "/media/uploads/hilza-"
   ],
   "exclude": []

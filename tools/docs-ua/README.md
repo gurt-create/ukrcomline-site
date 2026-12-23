@@ -5,6 +5,8 @@
 ```sh
 NODE_PATH=$(npm root -g) node tools/docs-ua/render.cjs "$PWD/tools/docs-ua/odf-line-1u-install/install.html" public/media/dae-uploads/ODF-Line-1U-INSTALL.pdf
 NODE_PATH=$(npm root -g) node tools/docs-ua/render.cjs "$PWD/tools/docs-ua/odf-line-1u-datasheet/datasheet.html" public/media/dae-uploads/odf-line-1u.pdf
+NODE_PATH=$(npm root -g) node tools/docs-ua/render.cjs "$PWD/tools/docs-ua/odf-line-2u-install/install.html" public/media/dae-uploads/ODF-Line-2U-INSTALL.pdf
+NODE_PATH=$(npm root -g) node tools/docs-ua/render.cjs "$PWD/tools/docs-ua/odf-line-2u-datasheet/datasheet.html" public/media/dae-uploads/odf-line-2u.pdf
 ```
 
 Потрібен Playwright з Chromium. Шрифти: Archivo (латиниця, цифри) та Inter (кирилиця), статичні TTF у `fonts/`.

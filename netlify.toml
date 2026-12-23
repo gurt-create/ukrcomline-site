@@ -44,3 +44,10 @@
   to = "/catalog/opticheskie-komponenty/?utm_source=qr&utm_medium=box&utm_campaign=pigtejly&utm_content=radius#radius-zhynu-optychnoho-volokna"
   status = 302
   force = true
+
+# Short address printed on the Instagram pictures about splice sleeves (КДЗС). Same rule: change "to", keep the path.
+[[redirects]]
+  from = "/kdzs"
+  to = "/catalog/opticheskie-mufty/?utm_source=instagram&utm_medium=social&utm_campaign=kdzs#hilzy-dlia-zakhystu-zvarky-kdzs-dovzhyna-i-diametr"
+  status = 302
+  force = true

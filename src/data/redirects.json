@@ -859,6 +859,238 @@
     {
       "from": "/catalog/opticheskoe-dlya-setej-ftth-splitter/",
       "to": "/catalog/optychni-splittery-pon/"
+    },
+    {
+      "from": "/catalog/cable-dpc-fiber/",
+      "to": "/product/q-frame/"
+    },
+    {
+      "from": "/catalog/cable-dpc-amp-hi-d/",
+      "to": "/product/amp-hi-d/"
+    },
+    {
+      "from": "/catalog/cable-dpc-amp/",
+      "to": "/product/amp-σ-link/"
+    },
+    {
+      "from": "/catalog/cable-dpc-mpo/",
+      "to": "/product/mpo-mpoptimate/"
+    },
+    {
+      "from": "/catalog/cable-dpc-mr121/",
+      "to": "/product/mrj21/"
+    },
+    {
+      "from": "/catalog/cable-dpc-paralight/",
+      "to": "/product/paralight/"
+    },
+    {
+      "from": "/catalog/fiber-management-systems/",
+      "to": "/product/fiberguide-fiber-management-systems-commscope/"
+    },
+    {
+      "from": "/catalog/cable-dpc-mixed-media-platform/",
+      "to": "/product/ucp/"
+    },
+    {
+      "from": "/catalog/krossovoe-c5c/",
+      "to": "/product/система-коммутации-c5c/"
+    },
+    {
+      "from": "/catalog/krossovoe-qdf/",
+      "to": "/product/система-коммутации-qdf/"
+    },
+    {
+      "from": "/catalog/krossovoe-subscriber-connect-system-vx/",
+      "to": "/product/vx-md/"
+    },
+    {
+      "from": "/catalog/opticheskoe-dlya-provod-setej-mufty/",
+      "to": "/product/xaga-500-муфта-соединительная-для-медных-тел/"
+    },
+    {
+      "from": "/catalog/opticheskoe-dlya-provod-setej-mufty-xaga1000/",
+      "to": "/product/xaga-1000/"
+    },
+    {
+      "from": "/catalog/opticheskoe-dlya-provod-setej-mufty-meh/",
+      "to": "/product/t2c/"
+    },
+    {
+      "from": "/catalog/optical_cable_oklbg/",
+      "to": "/product/oklbg-4-da/"
+    },
+    {
+      "from": "/catalog/optical_cable_oktbg/",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/catalog/optical_cable_okt8/",
+      "to": "/product/okt8-m/"
+    },
+    {
+      "from": "/catalog/fist-opticheskie-mufty/",
+      "to": "/product/fist-gco2/"
+    },
+    {
+      "from": "/catalog/sure-opticheskie-mufty/",
+      "to": "/product/sure/"
+    },
+    {
+      "from": "/catalog/opticheskie-boxy-commscope/",
+      "to": "/product/budi/"
+    },
+    {
+      "from": "/catalog/123/",
+      "to": "/product/fiberguide-fiber-management-systems-commscope/"
+    },
+    {
+      "from": "/catalog/opticheskoe-dlya-setej-ftth-shkaf/",
+      "to": "/product/fist-cab2/"
+    },
+    {
+      "from": "/catalog/opticheskoe-dlya-setej-ftth-mufty/",
+      "to": "/catalog/obladnannia-ftth/"
+    },
+    {
+      "from": "/catalog/opticheskoe-dlya-setej-ftth-box/",
+      "to": "/catalog/obladnannia-ftth/"
+    },
+    {
+      "from": "/catalog/opticheskoe-dlya-setej-ftth-cabel/",
+      "to": "/catalog/obladnannia-ftth/"
+    },
+    {
+      "from": "/catalog/opticheskoe-dlya-provod-setej-connector/",
+      "to": "/catalog/montazh-midnykh-kabeliv/"
+    },
+    {
+      "from": "/catalog/opticheskoe-dlya-provod-setej-trubki/",
+      "to": "/catalog/montazh-midnykh-kabeliv/"
+    },
+    {
+      "from": "/catalog/opticheskoe-dlya-provod-setej-instrument/",
+      "to": "/catalog/montazh-midnykh-kabeliv/"
+    },
+    {
+      "from": "/catalog/fosc-d4/",
+      "to": "/catalog/fosc-opticheskie-mufty/"
+    },
+    {
+      "from": "/product-category/opticheskie-paneli-box-shkaf/fist_fact_fgs_commscope/opticheskoe-dlya-setej-ftth-cabel/*",
+      "to": "/catalog/obladnannia-ftth/"
+    },
+    {
+      "from": "/product-category/opticheskie-paneli-box-shkaf/fist_fact_fgs_commscope/123/*",
+      "to": "/product/fiberguide-fiber-management-systems-commscope/"
+    },
+    {
+      "from": "/product-category/opticheskie-paneli-box-shkaf/fist_fact_fgs_commscope/opticheskoe-dlya-setej-ftth-shkaf/*",
+      "to": "/product/fist-cab2/"
+    },
+    {
+      "from": "/product-category/krone/krossovoe-c5c/*",
+      "to": "/product/система-коммутации-c5c/"
+    },
+    {
+      "from": "/product-category/xaga/opticheskoe-dlya-provod-setej-mufty/*",
+      "to": "/product/xaga-500-муфта-соединительная-для-медных-тел/"
+    },
+    {
+      "from": "/product-category/cable-dpc/cable-dpc-fiber/*",
+      "to": "/product/q-frame/"
+    },
+    {
+      "from": "/product-category/opticheskie-mufty-commscope/fosc-d4/*",
+      "to": "/catalog/fosc-opticheskie-mufty/"
+    },
+    {
+      "from": "/product-category/xaga/opticheskoe-dlya-provod-setej-mufty-xaga1000/*",
+      "to": "/product/xaga-1000/"
+    },
+    {
+      "from": "/product-category/cable-dpc/cable-dpc-amp-hi-d/*",
+      "to": "/product/amp-hi-d/"
+    },
+    {
+      "from": "/product-category/krone/krossovoe-qdf/*",
+      "to": "/product/система-коммутации-qdf/"
+    },
+    {
+      "from": "/product-category/xaga/opticheskoe-dlya-provod-setej-connector/*",
+      "to": "/catalog/montazh-midnykh-kabeliv/"
+    },
+    {
+      "from": "/product-category/opticheskie-mufty-commscope/fist-opticheskie-mufty/*",
+      "to": "/product/fist-gco2/"
+    },
+    {
+      "from": "/product-category/opticheskie-paneli-box-shkaf/opticheskie-boxy-commscope/*",
+      "to": "/product/budi/"
+    },
+    {
+      "from": "/product-category/cable-dpc/cable-dpc-amp/*",
+      "to": "/product/amp-σ-link/"
+    },
+    {
+      "from": "/product-category/krone/krossovoe-subscriber-connect-system-vx/*",
+      "to": "/product/vx-md/"
+    },
+    {
+      "from": "/product-category/xaga/opticheskoe-dlya-provod-setej-trubki/*",
+      "to": "/catalog/montazh-midnykh-kabeliv/"
+    },
+    {
+      "from": "/product-category/opticheskie-mufty-commscope/sure-opticheskie-mufty/*",
+      "to": "/product/sure/"
+    },
+    {
+      "from": "/product-category/cable-dpc/cable-dpc-mpo/*",
+      "to": "/product/mpo-mpoptimate/"
+    },
+    {
+      "from": "/product-category/opticheskie-mufty-commscope/opticheskoe-dlya-setej-ftth-mufty/*",
+      "to": "/catalog/obladnannia-ftth/"
+    },
+    {
+      "from": "/product-category/xaga/opticheskoe-dlya-provod-setej-instrument/*",
+      "to": "/catalog/montazh-midnykh-kabeliv/"
+    },
+    {
+      "from": "/product-category/cable-dpc/cable-dpc-mr121/*",
+      "to": "/product/mrj21/"
+    },
+    {
+      "from": "/product-category/opticheskie-mufty-commscope/opticheskoe-dlya-setej-ftth-box/*",
+      "to": "/catalog/obladnannia-ftth/"
+    },
+    {
+      "from": "/product-category/xaga/opticheskoe-dlya-provod-setej-mufty-meh/*",
+      "to": "/product/t2c/"
+    },
+    {
+      "from": "/product-category/cable-dpc/cable-dpc-paralight/*",
+      "to": "/product/paralight/"
+    },
+    {
+      "from": "/product-category/opticheskij-kabel-i-opticheskie-komponenty/optical_cable_oklbg/*",
+      "to": "/product/oklbg-4-da/"
+    },
+    {
+      "from": "/product-category/cable-dpc/fiber-management-systems/*",
+      "to": "/product/fiberguide-fiber-management-systems-commscope/"
+    },
+    {
+      "from": "/product-category/opticheskij-kabel-i-opticheskie-komponenty/optical_cable_oktbg/*",
+      "to": "/product/oktbg-m/"
+    },
+    {
+      "from": "/product-category/cable-dpc/cable-dpc-mixed-media-platform/*",
+      "to": "/product/ucp/"
+    },
+    {
+      "from": "/product-category/opticheskij-kabel-i-opticheskie-komponenty/optical_cable_okt8/*",
+      "to": "/product/okt8-m/"
     }
   ]
 }

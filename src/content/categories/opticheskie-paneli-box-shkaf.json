@@ -15,11 +15,14 @@
   "subcategories": [
     "opticheskie-paneli-odf-ukrcomline",
     "opticheskie-paneli-commscope",
-    "opticheskie-boxy-commscope",
     "fist_fact_fgs_commscope",
     "opticheskie-shkafy-commscope"
   ],
-  "products": [],
+  "products": [
+    "odf-line-1u-2",
+    "fist-gps2",
+    "budi"
+  ],
   "order": 54,
-  "info": "  ▸ 5 підкатегорій"
+  "info": "  ▸ 4 підкатегорії · 3 товари"
 }

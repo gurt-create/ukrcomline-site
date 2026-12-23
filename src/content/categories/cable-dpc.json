@@ -12,19 +12,19 @@
       "heading": "MPO-траса чи зварка"
     }
   ],
-  "subcategories": [
-    "cable-dpc-fiber",
-    "cable-dpc-amp-hi-d",
-    "cable-dpc-amp",
-    "cable-dpc-mpo",
-    "cable-dpc-mr121",
-    "cable-dpc-paralight",
-    "fiber-management-systems",
-    "cable-dpc-mixed-media-platform"
+  "subcategories": [],
+  "products": [
+    "q-frame",
+    "amp-hi-d",
+    "amp-σ-link",
+    "mpo-mpoptimate",
+    "mrj21",
+    "paralight",
+    "fiberguide-fiber-management-systems-commscope",
+    "ucp"
   ],
-  "products": [],
   "order": 62,
-  "info": "  ▸ 8 підкатегорій",
+  "info": "  ▸ 8 товарів",
   "related": [
     "patchkordy-mpo"
   ]

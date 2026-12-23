@@ -6,15 +6,14 @@
   "cardText": "",
   "description": "",
   "subcategories": [
-    "opticheskoe-dlya-setej-ftth-cabel",
-    "opticheskoe-dlya-setej-ftth-box",
-    "opticheskoe-dlya-setej-ftth-mufty",
-    "123",
-    "opticheskoe-dlya-setej-ftth-shkaf",
     "system_fist",
     "opticheskie-shkafy-commscope"
   ],
-  "products": [],
+  "products": [
+    "pico-и-rico-breakout",
+    "fiberguide-fiber-management-systems-commscope",
+    "fist-cab2"
+  ],
   "order": 59,
-  "info": "  ▸ 7 підкатегорій"
+  "info": "  ▸ 2 підкатегорії · 3 товари"
 }

@@ -6,6 +6,7 @@ import { topCategories, catUrl } from '../lib/catalog';
 import { socialIcons, linkIcon } from '../lib/social-icons';
 import seo from '../data/seo.json';
 import menu from '../data/menu.json';
+import privacy from '../data/privacy.json';
 
 interface Props { title?: string; description?: string; image?: string; jsonld?: object | object[]; noindex?: boolean }
 const { title, description = site.description, image, jsonld, noindex = false } = Astro.props;
@@ -72,7 +73,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
   <footer class="site-f">
     <div class="wrap">
       <a class="flogo" href="/"><img src="/logo-light.png" width="525" height="180" alt={site.name} loading="lazy" /></a>
-      <span>© {new Date().getFullYear()} {site.name}. Телекомунікаційне обладнання, Київ · <a href={`tel:${site.phoneHref}`}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></span>
+      <span>© {new Date().getFullYear()} {site.name}. Телекомунікаційне обладнання, Київ · <a href={`tel:${site.phoneHref}`}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a> · <a href="/privacy/">{privacy.title}</a></span>
       <span class="social">{site.social.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} (відкривається в новій вкладці)`} title={s.name}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d={socialIcons[s.name] || linkIcon} /></svg></a>)}</span>
     </div>
   </footer>

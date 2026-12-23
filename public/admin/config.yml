@@ -321,9 +321,21 @@ collections:
           - { name: urgent, label: 'Рядок перед телефоном («Якщо питання термінове…»)', widget: string }
           - { name: again, label: 'Кнопка «Надіслати ще один запит»', widget: string }
           - { name: error, label: 'Помилка відправки (перед телефоном)', widget: text }
+          - { name: privacyText, label: 'Рядок під кнопкою: згода на обробку даних', widget: text }
+          - { name: privacyLink, label: 'Рядок під кнопкою: текст посилання на політику', widget: string }
           - { name: thanksTitle, label: 'Сторінка подяки: заголовок', hint: 'Сторінка /thanks/ відкривається, лише якщо заявки йдуть через Netlify Forms.', widget: string }
           - { name: thanksText, label: 'Сторінка подяки: текст', hint: 'Після нього автоматично йде рядок «Якщо питання термінове…» з телефоном.', widget: text }
           - { name: thanksButton, label: 'Сторінка подяки: кнопка', widget: string }
+      - name: privacy
+        label: Політика конфіденційності
+        file: src/data/privacy.json
+        description: 'Сторінка /privacy/, посилання на неї стоїть у футері й під кнопкою форми. Якщо підключаєте лічильник відвідувань або інший сервіс, спершу оновіть цей текст.'
+        fields:
+          - { name: title, label: Заголовок, widget: string }
+          - { name: description, label: 'Опис для Google (до 160 символів)', widget: text }
+          - { name: updated, label: 'Рядок з датою (під заголовком)', widget: string }
+          - { name: text, label: Текст, widget: markdown }
+          - { name: contactsTitle, label: 'Заголовок над контактами', hint: 'Самі контакти беруться з «Контакти та загальне».', widget: string }
       - name: seo
         label: Заголовки й описи сторінок (Google)
         file: src/data/seo.json

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import privacy from '../data/privacy.json';
+import { site } from '../lib/site';
+import { md } from '../lib/md';
+---
+<Base title={privacy.title} description={privacy.description}>
+  <PageHead title={privacy.title} lead={privacy.updated} crumbs={[{ label: privacy.title }]} />
+  <section class="band">
+    <div class="wrap">
+      <div class="prose">
+        <Fragment set:html={md(privacy.text)} />
+        <h2>{privacy.contactsTitle}</h2>
+        <p>{site.name}<br />{site.office.postal}, м. {site.office.city}, {site.office.street}<br /><a href={`tel:${site.phoneHref}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

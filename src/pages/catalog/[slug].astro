@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Card from '../../components/Card.astro';
+import Copyright from '../../components/Copyright.astro';
+import knowledge from '../../data/knowledge.json';
 import QuoteForm from '../../components/QuoteForm.astro';
 import { mdAnchored, headings } from '../../lib/md';
 import { balanced } from '../../lib/grid';
@@ -11,6 +13,7 @@ export function getStaticPaths() {
   return categories.map((c) => ({ params: { slug: c.slug }, props: { cat: c } }));
 }
 const { cat } = Astro.props as { cat: Category };
+const hasArticle = knowledge.topics.some((t) => t.articles.some((a) => a.category === cat.id));
 const allKids = childrenOf(cat.id);
 // Subcategories marked «виробник» (brand) get their own row above the other filters.
 const brands = allKids.filter((k) => k.brand);
@@ -62,6 +65,7 @@ const title = cat.seoTitle?.trim() || (products.some((p) => p.name.trim() === ca
       {!cardsOnly && items.length === 0 && <p class="mute">У цьому розділі поки немає позицій. Напишіть нам, і ми підберемо рішення.</p>}
       {/* Опис розділу йде після карток, щоб продукцію було видно одразу; текст лишається на сторінці для пошуковиків. */}
       {cat.description && <div class:list={['prose cat-about', { articles: jumps.length > 0 }]} set:html={mdAnchored(cat.description)} />}
+      {hasArticle && <Copyright />}
     </div>
   </section>
   <QuoteForm />

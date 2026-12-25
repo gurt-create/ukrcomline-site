@@ -344,6 +344,7 @@ collections:
           - { name: title, label: Заголовок сторінки, widget: string }
           - { name: description, label: 'Опис для Google (до 160 символів)', widget: text }
           - { name: lead, label: Текст під заголовком, widget: text, required: false }
+          - { name: copyright, label: 'Рядок про авторські права', hint: 'Стоїть унизу цієї сторінки і під текстом категорій, статті з яких є у списку. Порожньо: не показується.', widget: text, required: false }
           - name: topics
             label: Теми
             label_singular: Тему

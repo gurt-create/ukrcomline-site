@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Card from '../components/Card.astro';
+import Copyright from '../components/Copyright.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { bySlug, catUrl } from '../lib/catalog';
 import { headings, anchor } from '../lib/md';
@@ -33,6 +34,7 @@ const topics = knowledge.topics.map((t) => ({
           <div class="grid articles">{t.articles.map((a) => <Card href={a.href} title={a.title} image={a.image} text={a.text} cta="Читати →" />)}</div>
         </div>
       ))}
+      <Copyright />
     </div>
   </section>
   <QuoteForm />

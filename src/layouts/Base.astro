@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import Lightbox from '../components/Lightbox.astro';
 import '../styles/global.css';
 import { site } from '../lib/site';
@@ -13,7 +14,9 @@ interface Props { title?: string; description?: string; image?: string; jsonld?:
 const { title, description = site.description, image, jsonld, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : seo.homeTitle || site.name;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL(image ?? '/og.png', site.url).href;
+// Social networks and messengers do not show SVG previews: use a PNG of the same name if there is one, else the common picture.
+const ogPng = image?.replace(/\.svg$/i, '.png');
+const ogImage = new URL(ogPng && (ogPng === image || existsSync(`public${ogPng}`)) ? ogPng : '/og.png', site.url).href;
 const path = Astro.url.pathname;
 const org = {
   '@context': 'https://schema.org',

@@ -336,6 +336,32 @@ collections:
           - { name: updated, label: 'Рядок з датою (під заголовком)', widget: string }
           - { name: text, label: Текст, widget: markdown }
           - { name: contactsTitle, label: 'Заголовок над контактами', hint: 'Самі контакти беруться з «Контакти та загальне».', widget: string }
+      - name: knowledge
+        label: Корисно знати (список статей)
+        file: src/data/knowledge.json
+        description: 'Сторінка /korysno-znaty/ з посиланнями на статті. Самі тексти лежать в описах категорій: «Каталог: категорії» → «Опис». Написали нову статтю в категорії? Додайте її сюди, щоб вона з’явилася у списку.'
+        fields:
+          - { name: title, label: Заголовок сторінки, widget: string }
+          - { name: description, label: 'Опис для Google (до 160 символів)', widget: text }
+          - { name: lead, label: Текст під заголовком, widget: text, required: false }
+          - name: topics
+            label: Теми
+            label_singular: Тему
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: title, label: Назва теми, widget: string }
+              - name: articles
+                label: Статті
+                label_singular: Статтю
+                widget: list
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: title, label: Назва, widget: string }
+                  - { name: text, label: 'Про що стаття (одне речення)', widget: text }
+                  - { name: category, label: 'Категорія, де лежить стаття', widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name], display_fields: [name] }
+                  - { name: heading, label: 'Заголовок статті в описі категорії', hint: 'Текст заголовка «## …» (достатньо початку). Якщо такого заголовка немає, посилання веде на початок сторінки категорії.', widget: string }
+                  - { name: image, label: "Картинка (необов'язково)", widget: image, required: false }
       - name: seo
         label: Заголовки й описи сторінок (Google)
         file: src/data/seo.json

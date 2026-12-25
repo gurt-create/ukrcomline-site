@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Card from '../components/Card.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { bySlug, catUrl } from '../lib/catalog';
+import { headings, anchor } from '../lib/md';
+import knowledge from '../data/knowledge.json';
+
+// The articles live in the category descriptions (## sections); this page only links to them, so no text is
+// published twice. A heading that is no longer in the text links to the top of the category page.
+const topics = knowledge.topics.map((t) => ({
+  title: t.title,
+  id: anchor(t.title),
+  articles: t.articles.flatMap((a) => {
+    const cat = bySlug.get(a.category);
+    if (!cat) { console.warn(`[korysno-znaty] no category «${a.category}» for «${a.title}»`); return []; }
+    const want = a.heading.trim().toLowerCase();
+    const h = want && headings(cat.description).find((x) => x.text.toLowerCase().startsWith(want));
+    if (!h) console.warn(`[korysno-znaty] no heading «${a.heading}» in «${cat.name}»`);
+    return [{ ...a, href: h ? `${catUrl(cat)}#${h.id}` : catUrl(cat) }];
+  }),
+})).filter((t) => t.articles.length);
+---
+<Base title={knowledge.title} description={knowledge.description || undefined}>
+  <PageHead title={knowledge.title} lead={knowledge.lead || undefined} crumbs={[{ label: knowledge.title }]} />
+  <section class="band">
+    <div class="wrap">
+      <nav class="sub jumps" aria-label="Теми">{topics.map((t) => <a href={`#${t.id}`}>{t.title}</a>)}</nav>
+      {topics.map((t) => (
+        <div class="topic" id={t.id}>
+          <h2 class="docs-h">{t.title}</h2>
+          <div class="grid articles">{t.articles.map((a) => <Card href={a.href} title={a.title} image={a.image} text={a.text} cta="Читати →" />)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <QuoteForm />
+</Base>

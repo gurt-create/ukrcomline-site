@@ -51,8 +51,10 @@ p{margin:0 0 12px}
 .dd:hover>a::after,.dd:focus-within>a::after{transform:rotate(180deg);border-top-color:var(--redink)}
 .dd>a[aria-current=page]::after{border-top-color:var(--redink)}
 @media(prefers-reduced-motion:reduce){.dd>a::after{transition:none}}
-@media(max-width:1020px){.dd-list,.dd:hover .dd-list,.dd:focus-within .dd-list{display:none}.dd>a::after{display:none}}
-@media(max-width:1020px){.nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:8px var(--gut) 16px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.nav a{padding:10px 0;font-size:17px}.menu{display:block}.hd>.tel{display:none}}
+@media(max-width:1059px){.dd-list,.dd:hover .dd-list,.dd:focus-within .dd-list{display:none}.dd>a::after{display:none}}
+/* six menu items: tighter on small laptops so the menu stays on one line */
+@media(min-width:1060px) and (max-width:1199px){.hd{gap:14px}.nav{gap:4px 13px}.nav>a,.dd>a{font-size:14px}.tel{font-size:14px}.logo img{height:44px}}
+@media(max-width:1059px){.nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:8px var(--gut) 16px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.nav a{padding:10px 0;font-size:17px}.menu{display:block}.hd>.tel{display:none}}
 
 /* hero */
 .hero{background:var(--dark);color:#f4f7fb;padding-bottom:0}
@@ -353,3 +355,18 @@ dl.spec dd{margin:0;font-weight:500}
 .nalipka.big img.lg{width:100px;margin-bottom:7px}
 .nalipka.big.hit{font-size:14.5px}
 @media(max-width:560px){.nalipka.big{top:-20px;right:-8px;width:118px;height:118px;font-size:12.5px}.nalipka.big img.lg{width:80px}}
+
+/* «Корисно знати»: article cards by topic. The illustrations are wide drawings on white, so the frame is wider and
+   white, and three cards fit in a row to keep them readable. */
+.topic{margin-top:32px;scroll-margin-top:20px}
+.topic+.topic{margin-top:48px}
+.grid.articles{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.articles .card .ph{aspect-ratio:16/9;background:#fff;border-bottom:1px solid var(--line)}
+/* phones: picture on the left, so the list of articles is half as long */
+@media(max-width:560px){
+.articles .card{flex-direction:row}
+.articles .card .ph{flex:none;width:112px;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}
+.articles .card .ph img{padding:6px}
+.articles .card .bd{padding:12px 14px;gap:6px}
+.articles .card h3{font-size:17px}
+}

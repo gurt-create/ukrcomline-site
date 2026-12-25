@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" width="760" height="540" role="img" font-family="Archivo,Arial,Helvetica,sans-serif">
+<title>Дисперсія волокна G.652 залежно від довжини хвилі: майже нуль біля 1310 нм і близько 17 пс/(нм·км) на 1550 нм</title>
+<rect width="760" height="540" fill="#fff"/>
+<text x="16.0" y="32.0" font-size="20" font-weight="400" fill="#56677f" text-anchor="start">Дисперсія, пс/(нм·км)</text>
+<rect x="66.0" y="56" width="183.6" height="368" fill="#eef4fb"/>
+<text x="157.8" y="82.0" font-size="22" font-weight="700" fill="#13213a" text-anchor="middle">O</text>
+<rect x="249.6" y="56" width="183.6" height="368" fill="#e2ebf6"/>
+<text x="341.3" y="82.0" font-size="22" font-weight="700" fill="#13213a" text-anchor="middle">E</text>
+<rect x="433.1" y="56" width="128.5" height="368" fill="#eef4fb"/>
+<text x="497.4" y="82.0" font-size="22" font-weight="700" fill="#13213a" text-anchor="middle">S</text>
+<rect x="561.6" y="56" width="64.2" height="368" fill="#cfe0fa"/>
+<text x="593.7" y="82.0" font-size="22" font-weight="700" fill="#13213a" text-anchor="middle">C</text>
+<rect x="625.9" y="56" width="110.1" height="368" fill="#eef4fb"/>
+<text x="680.9" y="82.0" font-size="22" font-weight="700" fill="#13213a" text-anchor="middle">L</text>
+<path d="M66 352.9H736" stroke="#13213a" stroke-width="2"/>
+<text x="56.0" y="359.9" font-size="20" font-weight="400" fill="#56677f" text-anchor="end">0</text>
+<path d="M66 264.0H736" stroke="#b9cbe0" stroke-width="1.5"/>
+<text x="56.0" y="271.0" font-size="20" font-weight="400" fill="#56677f" text-anchor="end">10</text>
+<path d="M66 175.1H736" stroke="#b9cbe0" stroke-width="1.5"/>
+<text x="56.0" y="182.1" font-size="20" font-weight="400" fill="#56677f" text-anchor="end">20</text>
+<path d="M66.0 364.4L75.2 359.8L84.4 355.3L93.5 350.9L102.7 346.5L111.9 342.1L121.1 337.8L130.2 333.6L139.4 329.4L148.6 325.2L157.8 321.1L167.0 317.0L176.1 312.9L185.3 308.9L194.5 304.9L203.7 301.0L212.8 297.1L222.0 293.2L231.2 289.4L240.4 285.6L249.6 281.8L258.7 278.1L267.9 274.4L277.1 270.7L286.3 267.1L295.5 263.5L304.6 259.9L313.8 256.4L323.0 252.9L332.2 249.4L341.3 245.9L350.5 242.5L359.7 239.1L368.9 235.7L378.1 232.3L387.2 229.0L396.4 225.7L405.6 222.4L414.8 219.1L423.9 215.9L433.1 212.7L442.3 209.5L451.5 206.3L460.7 203.2L469.8 200.0L479.0 196.9L488.2 193.8L497.4 190.8L506.5 187.7L515.7 184.7L524.9 181.6L534.1 178.6L543.3 175.7L552.4 172.7L561.6 169.8L570.8 166.8L580.0 163.9L589.2 161.0L598.3 158.1L607.5 155.2L616.7 152.4L625.9 149.5L635.0 146.7L644.2 143.9L653.4 141.1L662.6 138.3L671.8 135.5L680.9 132.8L690.1 130.0L699.3 127.3L708.5 124.6L717.6 121.9L726.8 119.1L736.0 116.5" fill="none" stroke="#0fa3a3" stroke-width="3" stroke-dasharray="9 7"/>
+<path d="M66.0 387.6L75.2 387.5L84.4 387.4L93.5 387.4L102.7 387.3L111.9 387.3L121.1 387.3L130.2 387.2L139.4 387.2L148.6 387.2L157.8 387.2L167.0 387.2L176.1 387.2L185.3 387.2L194.5 387.2L203.7 387.3L212.8 387.3L222.0 387.3L231.2 387.4L240.4 387.4L249.6 387.5L258.7 387.5L267.9 387.6L277.1 387.7L286.3 387.8L295.5 387.8L304.6 387.9L313.8 388.0L323.0 388.1L332.2 388.3L341.3 388.4L350.5 388.5L359.7 388.6L368.9 388.8L378.1 388.9L387.2 389.0L396.4 389.2L405.6 389.3L414.8 389.5L423.9 389.7L433.1 389.9L442.3 390.0L451.5 390.2L460.7 390.4L469.8 390.6L479.0 390.8L488.2 391.0L497.4 391.2L506.5 391.4L515.7 391.7L524.9 391.9L534.1 392.1L543.3 392.4L552.4 392.6L561.6 392.9L570.8 393.1L580.0 393.4L589.2 393.7L598.3 393.9L607.5 394.2L616.7 394.5L625.9 394.8L635.0 395.1L644.2 395.4L653.4 395.7L662.6 396.0L671.8 396.3L680.9 396.7L690.1 397.0L699.3 397.3L708.5 397.7L717.6 398.0L726.8 398.3L736.0 398.7" fill="none" stroke="#7b4fc9" stroke-width="3" stroke-dasharray="9 7"/>
+<path d="M66.0 399.0L75.2 394.4L84.4 389.9L93.5 385.4L102.7 380.9L111.9 376.5L121.1 372.2L130.2 367.9L139.4 363.7L148.6 359.5L157.8 355.4L167.0 351.3L176.1 347.2L185.3 343.2L194.5 339.3L203.7 335.3L212.8 331.5L222.0 327.6L231.2 323.9L240.4 320.1L249.6 316.4L258.7 312.7L267.9 309.1L277.1 305.5L286.3 302.0L295.5 298.4L304.6 295.0L313.8 291.5L323.0 288.1L332.2 284.7L341.3 281.4L350.5 278.1L359.7 274.8L368.9 271.5L378.1 268.3L387.2 265.1L396.4 262.0L405.6 258.9L414.8 255.8L423.9 252.7L433.1 249.6L442.3 246.6L451.5 243.6L460.7 240.7L469.8 237.7L479.0 234.8L488.2 232.0L497.4 229.1L506.5 226.3L515.7 223.4L524.9 220.7L534.1 217.9L543.3 215.2L552.4 212.4L561.6 209.7L570.8 207.1L580.0 204.4L589.2 201.8L598.3 199.2L607.5 196.6L616.7 194.0L625.9 191.5L635.0 188.9L644.2 186.4L653.4 183.9L662.6 181.4L671.8 179.0L680.9 176.5L690.1 174.1L699.3 171.7L708.5 169.3L717.6 167.0L726.8 164.6L736.0 162.3" fill="none" stroke="#e5484d" stroke-width="5"/>
+<circle cx="157.8" cy="355.4" r="8" fill="#e5484d" stroke="#fff" stroke-width="3"/>
+<text x="171.8" y="379.4" font-size="21" font-weight="700" fill="#c22f35" text-anchor="start">майже 0</text>
+<circle cx="598.3" cy="199.2" r="8" fill="#e5484d" stroke="#fff" stroke-width="3"/>
+<text x="610.3" y="233.2" font-size="21" font-weight="700" fill="#c22f35" text-anchor="start">близько 17</text>
+<path d="M66 424H736" stroke="#13213a" stroke-width="2"/>
+<path d="M157.8 424v8" stroke="#13213a" stroke-width="2"/>
+<text x="157.8" y="454.0" font-size="20" font-weight="400" fill="#56677f" text-anchor="middle">1310</text>
+<path d="M291.8 424v8" stroke="#13213a" stroke-width="2"/>
+<text x="291.8" y="454.0" font-size="20" font-weight="400" fill="#56677f" text-anchor="middle">1383</text>
+<path d="M433.1 424v8" stroke="#13213a" stroke-width="2"/>
+<text x="433.1" y="454.0" font-size="20" font-weight="400" fill="#56677f" text-anchor="middle">1460</text>
+<path d="M598.3 424v8" stroke="#13213a" stroke-width="2"/>
+<text x="598.3" y="454.0" font-size="20" font-weight="400" fill="#56677f" text-anchor="middle">1550</text>
+<path d="M736.0 424v8" stroke="#13213a" stroke-width="2"/>
+<text x="728.0" y="454.0" font-size="20" font-weight="400" fill="#56677f" text-anchor="middle">1625</text>
+<text x="66.0" y="482.0" font-size="20" font-weight="400" fill="#56677f" text-anchor="start">Довжина хвилі, нм</text>
+<path d="M20 517h44" stroke="#e5484d" stroke-width="5"/>
+<text x="74.0" y="524.0" font-size="21" font-weight="700" fill="#13213a" text-anchor="start">сумарна</text>
+<path d="M232 517h44" stroke="#0fa3a3" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="286.0" y="524.0" font-size="21" font-weight="400" fill="#13213a" text-anchor="start">матеріальна</text>
+<path d="M492 517h44" stroke="#7b4fc9" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="546.0" y="524.0" font-size="21" font-weight="400" fill="#13213a" text-anchor="start">хвилевідна</text>
+</svg>

@@ -40,3 +40,9 @@ python3 tools/illustrations/polarity.py public/media/illustrations
 ```sh
 python3 tools/illustrations/rj45_t568.py public/media/illustrations
 ```
+
+Розрізи оптичних кабелів із позначеною оболонкою для картки на сторінці «Корисно знати»:
+
+```sh
+python3 tools/illustrations/cable_sheath.py public/media/illustrations
+```

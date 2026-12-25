@@ -51,3 +51,10 @@
   to = "/catalog/opticheskie-mufty/?utm_source=instagram&utm_medium=social&utm_campaign=kdzs#hilzy-dlia-zakhystu-zvarky-kdzs-dovzhyna-i-diametr"
   status = 302
   force = true
+
+# Short address printed on the Instagram picture about CWDM and DWDM. Same rule: change "to", keep the path.
+[[redirects]]
+  from = "/wdm"
+  to = "/catalog/cable-dpc/?utm_source=instagram&utm_medium=social&utm_campaign=wdm#iak-peredaty-bilshe-informatsii-po-isnuiuchykh-optychnykh-voloknakh-tekhnolohii-wdm-cwdm-i-dwdm"
+  status = 302
+  force = true

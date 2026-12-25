@@ -370,3 +370,6 @@ dl.spec dd{margin:0;font-weight:500}
 .articles .card .bd{padding:12px 14px;gap:6px}
 .articles .card h3{font-size:17px}
 }
+.copyright{max-width:78ch;margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--mute)}
+.copyright p{margin:0}
+.copyright a{color:var(--redink)}

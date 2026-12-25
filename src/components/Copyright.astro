@@ -1,0 +1,7 @@
+---
+// Copyright line for our own articles: on «Корисно знати» and under the text of every category that holds one of them.
+// Not for manufacturers' manuals and datasheets (/docs/), even translated ones: those rights are not ours.
+import { md } from '../lib/md';
+import knowledge from '../data/knowledge.json';
+---
+{knowledge.copyright && <div class="copyright" set:html={md(knowledge.copyright)} />}

@@ -46,3 +46,5 @@ python3 tools/illustrations/rj45_t568.py public/media/illustrations
 ```sh
 python3 tools/illustrations/cable_sheath.py public/media/illustrations
 ```
+
+PNG 1200×630 з тією самою назвою показують соцмережі й месенджери, коли хтось надсилає посилання на розділ оптичного кабелю (SVG вони не підтримують). Після зміни схеми оновіть і його.

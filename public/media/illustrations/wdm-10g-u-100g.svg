@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" font-family="Archivo,Arial,Helvetica,sans-serif">
+<title>Три клієнти по 10G в одному каналі 100G: мукспондери на обох кінцях, сім портів вільні</title>
+<rect width="760" height="560" fill="#fff"/>
+<text x="8" y="32" font-size="22" font-weight="700" fill="#13213a" text-anchor="start">Вузол А</text>
+<text x="752" y="32" font-size="22" font-weight="700" fill="#13213a" text-anchor="end">Вузол Б</text>
+<rect x="146" y="66" width="140" height="378" rx="10" fill="#eef4fb" stroke="#13213a" stroke-width="2"/>
+<text x="216" y="94" font-size="20" font-weight="700" fill="#13213a" text-anchor="middle">Мукспондер</text>
+<rect x="170" y="115" width="104" height="24" rx="4" fill="#2a64c8"/>
+<text x="222" y="134" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">10G</text>
+<rect x="138" y="119" width="16" height="16" rx="2" fill="#2a64c8" stroke="#13213a" stroke-width="1.5"/>
+<path d="M96 127H138" stroke="#2a64c8" stroke-width="4"/>
+<rect x="4" y="113" width="92" height="28" rx="6" fill="#fff" stroke="#2a64c8" stroke-width="2.5"/>
+<text x="50" y="133" font-size="18" font-weight="400" fill="#13213a" text-anchor="middle">Клієнт 1</text>
+<rect x="170" y="147" width="104" height="24" rx="4" fill="#0fa3a3"/>
+<text x="222" y="166" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">10G</text>
+<rect x="138" y="151" width="16" height="16" rx="2" fill="#0fa3a3" stroke="#13213a" stroke-width="1.5"/>
+<path d="M96 159H138" stroke="#0fa3a3" stroke-width="4"/>
+<rect x="4" y="145" width="92" height="28" rx="6" fill="#fff" stroke="#0fa3a3" stroke-width="2.5"/>
+<text x="50" y="165" font-size="18" font-weight="400" fill="#13213a" text-anchor="middle">Клієнт 2</text>
+<rect x="170" y="179" width="104" height="24" rx="4" fill="#7b4fc9"/>
+<text x="222" y="198" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">10G</text>
+<rect x="138" y="183" width="16" height="16" rx="2" fill="#7b4fc9" stroke="#13213a" stroke-width="1.5"/>
+<path d="M96 191H138" stroke="#7b4fc9" stroke-width="4"/>
+<rect x="4" y="177" width="92" height="28" rx="6" fill="#fff" stroke="#7b4fc9" stroke-width="2.5"/>
+<text x="50" y="197" font-size="18" font-weight="400" fill="#13213a" text-anchor="middle">Клієнт 3</text>
+<rect x="170" y="211" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="222" y="230" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="138" y="215" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<rect x="170" y="243" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="222" y="262" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="138" y="247" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<rect x="170" y="275" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="222" y="294" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="138" y="279" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<rect x="170" y="307" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="222" y="326" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="138" y="311" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<rect x="170" y="339" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="222" y="358" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="138" y="343" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<rect x="170" y="371" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="222" y="390" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="138" y="375" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<rect x="170" y="403" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="222" y="422" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="138" y="407" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<path d="M286 200H318" stroke="#e5484d" stroke-width="6"/>
+<rect x="318" y="150" width="34" height="200" rx="6" fill="#fff" stroke="#13213a" stroke-width="2"/>
+<text x="335" y="250" font-size="20" font-weight="700" fill="#13213a" text-anchor="middle" transform="rotate(-90 335 250)" dy="7">Mux/Demux</text>
+<path d="M300 275H318" stroke="#9db7d6" stroke-width="4" stroke-dasharray="5 4"/>
+<path d="M300 305H318" stroke="#9db7d6" stroke-width="4" stroke-dasharray="5 4"/>
+<path d="M300 335H318" stroke="#9db7d6" stroke-width="4" stroke-dasharray="5 4"/>
+<rect x="474" y="66" width="140" height="378" rx="10" fill="#eef4fb" stroke="#13213a" stroke-width="2"/>
+<text x="544" y="94" font-size="20" font-weight="700" fill="#13213a" text-anchor="middle">Мукспондер</text>
+<rect x="486" y="115" width="104" height="24" rx="4" fill="#2a64c8"/>
+<text x="538" y="134" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">10G</text>
+<rect x="606" y="119" width="16" height="16" rx="2" fill="#2a64c8" stroke="#13213a" stroke-width="1.5"/>
+<path d="M664 127H622" stroke="#2a64c8" stroke-width="4"/>
+<rect x="664" y="113" width="92" height="28" rx="6" fill="#fff" stroke="#2a64c8" stroke-width="2.5"/>
+<text x="710" y="133" font-size="18" font-weight="400" fill="#13213a" text-anchor="middle">Клієнт 1</text>
+<rect x="486" y="147" width="104" height="24" rx="4" fill="#0fa3a3"/>
+<text x="538" y="166" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">10G</text>
+<rect x="606" y="151" width="16" height="16" rx="2" fill="#0fa3a3" stroke="#13213a" stroke-width="1.5"/>
+<path d="M664 159H622" stroke="#0fa3a3" stroke-width="4"/>
+<rect x="664" y="145" width="92" height="28" rx="6" fill="#fff" stroke="#0fa3a3" stroke-width="2.5"/>
+<text x="710" y="165" font-size="18" font-weight="400" fill="#13213a" text-anchor="middle">Клієнт 2</text>
+<rect x="486" y="179" width="104" height="24" rx="4" fill="#7b4fc9"/>
+<text x="538" y="198" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">10G</text>
+<rect x="606" y="183" width="16" height="16" rx="2" fill="#7b4fc9" stroke="#13213a" stroke-width="1.5"/>
+<path d="M664 191H622" stroke="#7b4fc9" stroke-width="4"/>
+<rect x="664" y="177" width="92" height="28" rx="6" fill="#fff" stroke="#7b4fc9" stroke-width="2.5"/>
+<text x="710" y="197" font-size="18" font-weight="400" fill="#13213a" text-anchor="middle">Клієнт 3</text>
+<rect x="486" y="211" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="538" y="230" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="606" y="215" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<rect x="486" y="243" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="538" y="262" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="606" y="247" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<rect x="486" y="275" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="538" y="294" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="606" y="279" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<rect x="486" y="307" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="538" y="326" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="606" y="311" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<rect x="486" y="339" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="538" y="358" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="606" y="343" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<rect x="486" y="371" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="538" y="390" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="606" y="375" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<rect x="486" y="403" width="104" height="24" rx="4" fill="#fff" stroke="#9db7d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="538" y="422" font-size="18" font-weight="400" fill="#56677f" text-anchor="middle">вільно</text>
+<rect x="606" y="407" width="16" height="16" rx="2" fill="#fff" stroke="#13213a" stroke-width="1.5"/>
+<path d="M474 200H442" stroke="#e5484d" stroke-width="6"/>
+<rect x="408" y="150" width="34" height="200" rx="6" fill="#fff" stroke="#13213a" stroke-width="2"/>
+<text x="425" y="250" font-size="20" font-weight="700" fill="#13213a" text-anchor="middle" transform="rotate(-90 425 250)" dy="7">Mux/Demux</text>
+<path d="M460 275H442" stroke="#9db7d6" stroke-width="4" stroke-dasharray="5 4"/>
+<path d="M460 305H442" stroke="#9db7d6" stroke-width="4" stroke-dasharray="5 4"/>
+<path d="M460 335H442" stroke="#9db7d6" stroke-width="4" stroke-dasharray="5 4"/>
+<path d="M352 250H408" stroke="#f2b705" stroke-width="7"/>
+<text x="380" y="100" font-size="20" font-weight="700" fill="#c22f35" text-anchor="middle">100G</text>
+<text x="380" y="124" font-size="17" font-weight="400" fill="#13213a" text-anchor="middle">один канал</text>
+<text x="380" y="384" font-size="20" font-weight="400" fill="#13213a" text-anchor="middle">лінія</text>
+<path d="M380 366V260" stroke="#56677f" stroke-width="1.5"/>
+<path d="M20 473h40" stroke="#e5484d" stroke-width="6"/>
+<text x="72" y="480" font-size="20" font-weight="400" fill="#13213a" text-anchor="start">канал 100G DWDM: спільний для всіх десяти портів</text>
+<path d="M20 505h40" stroke="#9db7d6" stroke-width="6" stroke-dasharray="5 4"/>
+<text x="72" y="512" font-size="20" font-weight="400" fill="#13213a" text-anchor="start">інші порти мультиплексора: наступні канали DWDM</text>
+<path d="M20 537h40" stroke="#f2b705" stroke-width="6"/>
+<text x="72" y="544" font-size="20" font-weight="400" fill="#13213a" text-anchor="start">волокна лінії</text>
+</svg>

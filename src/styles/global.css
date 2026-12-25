@@ -181,6 +181,7 @@ html{scroll-behavior:smooth}
 .prose figure.pol img{width:100%;margin:0;border:1px solid var(--line);border-radius:8px}
 .prose figure.pol figcaption{font-size:14px;line-height:1.5;color:var(--mute);margin-top:6px}
 .prose figure.pol figcaption b{color:var(--ink)}
+.prose figure.pol video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 .prose .pol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px;margin:14px 0}
 .prose .pol-grid figure.pol{margin:0}
 .prose.wide{max-width:none}

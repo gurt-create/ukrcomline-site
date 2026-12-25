@@ -1,0 +1,153 @@
+{
+  "title": "Корисно знати",
+  "description": "Статті Укрком Лайн про оптичні й мідні мережі: радіус згину, полярність, муфти, гільзи КДЗС, MPO, CWDM і DWDM, обтиск RJ45, плінти KRONE.",
+  "lead": "Статті про оптичні й мідні мережі: як вибрати, з'єднати й не помилитися.",
+  "topics": [
+    {
+      "title": "Волокно, патчкорди й кабель",
+      "articles": [
+        {
+          "title": "Радіус згину оптичного волокна",
+          "text": "Наскільки можна зігнути волокно G.652 і G.657, що буде із сигналом і як не перегнути патчкорд у шафі.",
+          "category": "opticheskie-komponenty",
+          "heading": "Радіус згину",
+          "image": "/media/illustrations/radius-zgynu.svg"
+        },
+        {
+          "title": "Полярність дуплексних патчкордів",
+          "text": "Чим відрізняються патчкорди A–B і A–A та який із них потрібен для вашого з'єднання.",
+          "category": "patchkordy-vnutrishni",
+          "heading": "Полярність дуплексних",
+          "image": "/media/illustrations/polarnist-duplex-a-b.svg"
+        },
+        {
+          "title": "Короткий і гнучкий бут",
+          "text": "Що робити, коли перед панеллю мало місця і двері шафи притискають патчкорди.",
+          "category": "patchkordy-vnutrishni",
+          "heading": "Короткий і гнучкий бут",
+          "image": "/media/illustrations/buty-vydy.svg"
+        },
+        {
+          "title": "Оболонка внутрішніх патчкордів: LSZH чи PVC",
+          "text": "Як матеріал поводиться при згині й пожежі та чому для ЦОД радимо LSZH.",
+          "category": "patchkordy-vnutrishni",
+          "heading": "Матеріал оболонки",
+          "image": "/media/illustrations/patchkord-lc-lc-duplex-2-0mm.svg"
+        },
+        {
+          "title": "Оболонка зовнішніх патчкордів",
+          "text": "PE, TPU, LSZH і PVC на вулиці: що витримує сонце, воду й мороз.",
+          "category": "patchkordy-zovnishni",
+          "heading": "Матеріал оболонки",
+          "image": "/media/illustrations/patchkord-zovnishnij-sc-sc-drop.svg"
+        },
+        {
+          "title": "Оболонка оптичного кабелю",
+          "text": "Що означають літери в маркуванні «Одескабель» і яку оболонку брати для ґрунту, опор чи приміщення.",
+          "category": "opticheskij-kabel-i-opticheskie-komponenty",
+          "heading": "Зовнішня оболонка",
+          "image": "/media/2021/10/2-2.png"
+        }
+      ]
+    },
+    {
+      "title": "Муфти, панелі та сплітери",
+      "articles": [
+        {
+          "title": "Як вибрати ємність муфти із запасом на врізки",
+          "text": "Чому врізка перетворює одну зварку на дві та скільки місць на касетах закладати одразу.",
+          "category": "opticheskie-mufty-commscope",
+          "heading": "Як вибрати ємність муфти",
+          "image": "/media/illustrations/vrizka-zvarky.svg"
+        },
+        {
+          "title": "Гільзи для захисту зварки (КДЗС)",
+          "text": "Яку довжину й діаметр гільзи вибрати та як правильно її встановити.",
+          "category": "opticheskie-mufty-commscope",
+          "heading": "Гільзи для захисту зварки",
+          "image": "/media/illustrations/hilza-budova.svg"
+        },
+        {
+          "title": "На що впливає кут адаптерів у панелі",
+          "text": "Адаптери під 90° чи під кутом: згин патчкордів, глибина шафи та зручність обслуговування.",
+          "category": "opticheskie-paneli-box-shkaf",
+          "heading": "На що впливає кут",
+          "image": "/media/illustrations/kut-adapteriv.svg"
+        },
+        {
+          "title": "Сплітери FBT і PLC: чим відрізняються",
+          "text": "Як вони зроблені, як ділять сигнал і який дешевший для вашого поділу.",
+          "category": "optychni-splittery-pon",
+          "heading": "Чим відрізняються FBT і PLC",
+          "image": "/media/illustrations/splittery/splitter-fbt-1x2-neriv.svg"
+        },
+        {
+          "title": "Навіщо сплітеру два входи (2×N)",
+          "text": "Резервування лінії, два OLT, телевізійний сигнал і моніторинг без відключення абонентів.",
+          "category": "splittery-plc",
+          "heading": "Навіщо сплітеру два входи",
+          "image": "/media/illustrations/splittery/splitter-plc-abs-sc-apc.svg"
+        }
+      ]
+    },
+    {
+      "title": "Дата-центри та ущільнення ліній",
+      "articles": [
+        {
+          "title": "MPO-траса чи зварка в серверній",
+          "text": "Порівняння за затуханням, часом монтажу й вартістю та що перевірити перед замовленням.",
+          "category": "cable-dpc",
+          "heading": "MPO-траса чи зварка",
+          "image": "/media/illustrations/mpo-chy-zvarka.svg"
+        },
+        {
+          "title": "WDM, CWDM і DWDM: більше каналів по тих самих волокнах",
+          "text": "Як додати канали без нового кабелю, що для цього потрібно і чи вистачить оптичного бюджету.",
+          "category": "cable-dpc",
+          "heading": "Як передати більше інформації",
+          "image": "/media/illustrations/wdm-pryntsyp.svg"
+        },
+        {
+          "title": "Стать і полярність MPO",
+          "text": "Конектори male і female, полярність типів A, B і C та кольори волокон за TIA-598.",
+          "category": "patchkordy-mpo",
+          "heading": "Стать і полярність",
+          "image": "/media/illustrations/polarnist-mpo-a.svg"
+        }
+      ]
+    },
+    {
+      "title": "Мідні мережі",
+      "articles": [
+        {
+          "title": "Як обрати категорію витої пари",
+          "text": "Категорії від 5 до 7A: швидкість, відстань і де яку застосовують.",
+          "category": "twisted_pair_cable",
+          "heading": "Яку категорію обрати",
+          "image": "/media/uploads/vyta-para.jpg"
+        },
+        {
+          "title": "Як розпінувати кабель: схеми RJ45",
+          "text": "Порядок кольорів у конекторі за T568A і T568B.",
+          "category": "twisted_pair_cable",
+          "heading": "Кольорове маркування і схеми обтиску",
+          "image": "/media/illustrations/rj45-t568b.svg"
+        },
+        {
+          "title": "Оболонка витої пари: PVC, LSOH чи PE",
+          "text": "Який кабель прокладати в приміщенні, який на вулиці та як перейти з вулиці в будівлю.",
+          "category": "twisted_pair_cable",
+          "heading": "Зовнішня оболонка",
+          "image": "/media/zzkm/zzkm-cat6-f-utp-pe.webp"
+        },
+        {
+          "title": "Плінти KRONE: типи й кросування",
+          "text": "Як розпізнати плінт на місці, правильно скросувати пару та знайти заміну.",
+          "category": "krone",
+          "heading": "Плінти KRONE",
+          "image": "/media/illustrations/krone-typy-plintiv.svg"
+        }
+      ]
+    }
+  ]
+}

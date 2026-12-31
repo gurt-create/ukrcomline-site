@@ -15,10 +15,12 @@ import { md } from '../lib/md';
       <div class="prose" set:html={md(about.text)} />
     </div>
     {about.image && (
-      <figure class="wrap showroom" data-gallery>
-        <a href={about.image}><img src={about.image} alt={about.imageAlt} width="1600" height="1200" loading="lazy" decoding="async" /></a>
-        {about.imageCaption && <figcaption>{about.imageCaption}</figcaption>}
-      </figure>
+      <div class="wrap split">
+        <figure class="showroom" data-gallery>
+          <a href={about.image}><img src={about.image} alt={about.imageAlt} width="1525" height="1105" loading="lazy" decoding="async" /></a>
+          {about.imageCaption && <figcaption>{about.imageCaption}</figcaption>}
+        </figure>
+      </div>
     )}
   </section>
   <section class="band plane">

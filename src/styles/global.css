@@ -270,10 +270,9 @@ dl.spec dd{margin:0;font-weight:500}
 .dl li{padding:9px 0;border-bottom:1px solid var(--line)}
 .dl a{color:var(--redink);font-weight:600}
 
-/* about: showroom photo */
-.showroom{margin:clamp(28px,4vw,48px) auto 0}
-.showroom img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 8%;border-radius:12px}
-@media(max-width:700px){.showroom img{aspect-ratio:auto}}
+/* about: showroom photo, in the text column of .split and a little wider than the text */
+.showroom{grid-column:-2/-1;margin:clamp(24px,3vw,36px) 0 0}
+.showroom img{display:block;width:100%;height:auto;border-radius:12px}
 .showroom figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
 /* photo viewer */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(6,16,32,.94);display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;touch-action:pan-y}
